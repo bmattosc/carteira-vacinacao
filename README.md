@@ -67,7 +67,7 @@ A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer qu
 Não precisa instalar nada nem ter chave de API.
 
 ```bash
-git clone https://github.com/SEU-USUARIO/carteira-vacinacao.git
+git clone https://github.com/bmattosc/carteira-vacinacao.git
 cd carteira-vacinacao
 python3 -m http.server 8000
 ```
