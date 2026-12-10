@@ -1,0 +1,7 @@
+# A API de dados abertos do Ministério da Saúde não libera chamadas direto do navegador (sem CORS).
+# Este redirecionamento faz o Netlify buscar os dados e devolver para o site, sem chave e sem função.
+[[redirects]]
+  from = "/api/cnes/*"
+  to = "https://apidadosabertos.saude.gov.br/cnes/:splat"
+  status = 200
+  force = true

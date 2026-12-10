@@ -297,6 +297,27 @@ a.blk:focus-visible{outline:3px solid var(--color-border-focus);outline-offset:2
 .sug.off{background:var(--color-bg-subtle)}
 .sug.off .form-grid{opacity:.55}
 
+/* ===== Campo com lista (combobox) ===== */
+.combo-list{position:absolute;z-index:45;margin:0;padding:4px;list-style:none;background:var(--color-bg-surface);border:1px solid var(--color-border-default);
+  border-radius:var(--radius-md);box-shadow:var(--elevation-2);max-height:320px;overflow:auto}
+.combo-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;font-size:14px;line-height:20px}
+.combo-list li[aria-selected="true"]{background:var(--color-bg-hover)}
+.combo-list .av{width:30px;height:30px;background:var(--color-bg-subtle)}
+.combo-list .av .illu{width:24px;height:24px}
+.combo-list small{display:block;font-size:12px;line-height:16px;color:var(--color-text-tertiary)}
+.combo-list .use{color:var(--color-text-secondary)}
+.combo-list .use .av{background:transparent;color:var(--color-icon-secondary)}
+.combo-list .empty-opt{padding:10px;font-size:13px;color:var(--color-text-tertiary);cursor:default}
+
+/* ===== Unidades ===== */
+.uni-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.uni{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--color-border-default);border-radius:var(--radius-md)}
+.uni .pin-ic{width:36px;height:36px;border-radius:50%;background:var(--color-bg-accent-subtle);color:var(--color-icon-accent);display:grid;place-items:center;flex:none}
+.uni .body{flex:1;min-width:0}
+.uni h3{font-size:15px}
+.uni-act{flex:none}
+@media (max-width:860px){ .uni{flex-wrap:wrap;align-items:flex-start} .uni-act{width:100%;padding-left:50px} }
+
 /* ===== Diálogo, menu, toast ===== */
 .overlay{position:fixed;inset:0;background:rgba(20,23,28,.45);display:grid;place-items:center;padding:16px;z-index:50}
 .dialog{background:var(--color-bg-surface);border-radius:var(--radius-xl);box-shadow:var(--elevation-3);width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:24px}
@@ -571,8 +592,30 @@ function colorOf(nome){
 /* ================= Dados (LocalStorage) ================= */
 const KEY = 'carteira-vacinacao.v2';
 const DOSES = ['1ª dose','2ª dose','3ª dose','Reforço','Dose única','Dose anual','Outra'];
-const CATALOGO = ['BCG','Covid-19','dT (difteria e tétano)','dTpa','Febre amarela','Hepatite A','Hepatite B','HPV','Influenza (gripe)',
-  'Meningocócica ACWY','Meningocócica C','Pneumocócica 23','Poliomielite','Rotavírus','Tríplice viral (SCR)','Varicela'];
+const VACINAS = [
+  {n:'BCG', a:['tuberculose']},
+  {n:'Hepatite B', a:['hep b','hb','hepatite b recombinante']},
+  {n:'Hepatite A', a:['hep a','hepatite a']},
+  {n:'Pentavalente', a:['penta','dtp hib hepatite b']},
+  {n:'Poliomielite (VIP)', a:['polio','vip','paralisia infantil','poliomielite inativada']},
+  {n:'Rotavírus', a:['rota','vrh','rotavirus humano']},
+  {n:'Pneumocócica 10-valente', a:['pneumo 10','vpc10','pneumococica']},
+  {n:'Pneumocócica 23-valente', a:['pneumo 23','vpp23','pneumococica']},
+  {n:'Meningocócica C', a:['meningo c','meningite c','menc']},
+  {n:'Meningocócica ACWY', a:['meningo acwy','meningite','menacwy']},
+  {n:'Febre amarela', a:['fa','febre']},
+  {n:'Tríplice viral (SCR)', a:['scr','sarampo','caxumba','rubeola','triplice viral']},
+  {n:'Tetraviral (SCRV)', a:['scrv','sarampo','caxumba','rubeola','varicela','catapora']},
+  {n:'Varicela', a:['catapora']},
+  {n:'DTP (tríplice bacteriana)', a:['dtp','triplice bacteriana','difteria','tetano','coqueluche']},
+  {n:'dT (difteria e tétano)', a:['dt','dupla adulto','tetano','antitetanica','difteria']},
+  {n:'dTpa', a:['triplice bacteriana acelular','coqueluche','gestante']},
+  {n:'HPV', a:['papilomavirus','hpv4']},
+  {n:'Influenza (gripe)', a:['gripe','flu','influenza']},
+  {n:'Covid-19', a:['covid','corona','coronavirus']},
+  {n:'Dengue', a:['dengue','qdenga']}
+];
+const CATALOGO = VACINAS.map(v=>v.n);
 const uid = () => Math.random().toString(36).slice(2,10);
 function seed(){
   const r = (vacina,dose,data,extra={}) => ({id:uid(),vacina,dose,data,lote:'',unidade:'',fabricante:'',obs:'',origem:'digitado',status:'registrado',comprovante:'',criadoEm:Date.now(),...extra});
@@ -665,6 +708,61 @@ function openMenu(btn, items){
 function closeMenu(){ document.getElementById('menu')?.remove(); }
 document.addEventListener('click', e => { if(!e.target.closest('#menu') && !e.target.closest('[data-menu]')) closeMenu(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeMenu(); closeDialog(); } });
+
+/* ================= Campo com lista (combobox de vacinas) ================= */
+const norm = t => (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[()\-]/g,' ').replace(/\s+/g,' ').trim();
+function vacMatches(q){
+  const nq = norm(q), mine = [...new Set(db.records.map(r=>r.vacina))];
+  const pool = [...mine.filter(m=>!CATALOGO.includes(m)).map(n=>({n,a:[]})), ...VACINAS];
+  const scored = [];
+  pool.forEach(v => {
+    const nn = norm(v.n); let sc = -1, via = '';
+    if(!nq) sc = 5;
+    else if(nn.startsWith(nq)) sc = 0;
+    else if(nn.split(' ').some(w=>w.startsWith(nq))) sc = 1;
+    else { const al = v.a.find(a=>norm(a).startsWith(nq)) || v.a.find(a=>norm(a).split(' ').some(w=>w.startsWith(nq))); if(al){ sc = 2; via = al; } else if(nn.includes(nq)){ sc = 3; } }
+    if(sc<0) return;
+    const own = mine.includes(v.n);
+    scored.push({n:v.n, via, own, sc: sc - (own?0.5:0)});
+  });
+  return scored.sort((a,b)=>a.sc-b.sc || a.n.localeCompare(b.n,'pt')).slice(0,8);
+}
+let comboSeq = 0;
+function setupCombo(inp){
+  if(inp.dataset.comboReady) return; inp.dataset.comboReady = 1;
+  const id = 'cb'+(++comboSeq), list = document.createElement('ul');
+  list.className = 'combo-list'; list.id = id; list.setAttribute('role','listbox'); list.hidden = true;
+  list.setAttribute('aria-label', 'Sugestões de vacina');
+  inp.setAttribute('role','combobox'); inp.setAttribute('aria-autocomplete','list'); inp.setAttribute('aria-expanded','false'); inp.setAttribute('aria-controls', id);
+  document.body.appendChild(list);
+  let items = [], act = -1;
+  const place = () => { const r = inp.getBoundingClientRect(); list.style.left = (window.scrollX + r.left)+'px'; list.style.top = (window.scrollY + r.bottom + 4)+'px'; list.style.width = Math.max(r.width, 260)+'px'; };
+  const close = () => { list.hidden = true; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); act = -1; };
+  const paint = () => { [...list.children].forEach((li,i)=>li.setAttribute('aria-selected', i===act)); if(act>=0){ inp.setAttribute('aria-activedescendant', id+'-'+act); list.children[act]?.scrollIntoView({block:'nearest'}); } else inp.removeAttribute('aria-activedescendant'); };
+  const open = () => {
+    const q = inp.value.trim(), m = vacMatches(q);
+    items = m.map(x=>({value:x.n, html:`<span class="av">${dIllu(x.n)}</span><span>${esc(x.n)}<small>${x.own?'Na sua carteira':x.via?'Também chamada de “'+esc(x.via)+'”':''}</small></span>`}));
+    if(q && !m.some(x=>norm(x.n)===norm(q))) items.push({value:q, html:`<span class="av">${icon('pencil','sm')}</span><span class="use">Usar “${esc(q)}”<small>Como está na sua carteirinha</small></span>`});
+    list.innerHTML = items.length ? items.map((it,i)=>`<li role="option" id="${id}-${i}" aria-selected="false">${it.html}</li>`).join('') : '<li class="empty-opt" role="presentation">Digite o nome da vacina</li>';
+    act = -1; place(); list.hidden = false; inp.setAttribute('aria-expanded','true'); paint();
+  };
+  const pick = i => { const it = items[i]; if(!it) return; inp.value = it.value; inp.dispatchEvent(new Event('input',{bubbles:true})); close(); inp.closest('.field')?.classList.remove('invalid'); };
+  inp.addEventListener('focus', open);
+  inp.addEventListener('input', e => { if(e.isTrusted) open(); });
+  inp.addEventListener('blur', () => setTimeout(close, 120));
+  inp.addEventListener('keydown', e => {
+    if(e.key==='ArrowDown'){ e.preventDefault(); if(list.hidden) open(); act = Math.min(act+1, items.length-1); paint(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); act = Math.max(act-1, -1); paint(); }
+    else if(e.key==='Enter' && !list.hidden && act>=0){ e.preventDefault(); pick(act); }
+    else if(e.key==='Escape' && !list.hidden){ e.preventDefault(); e.stopPropagation(); close(); }
+    else if(e.key==='Tab') close();
+  });
+  list.addEventListener('mousedown', e => { e.preventDefault(); const li = e.target.closest('li[role=option]'); if(li) pick([...list.children].indexOf(li)); });
+  const obs = new MutationObserver(() => { if(!document.body.contains(inp)){ list.remove(); obs.disconnect(); } });
+  obs.observe(document.getElementById('app'), {childList:true, subtree:true});
+}
+document.addEventListener('focusin', e => { if(e.target.matches?.('input[data-combo]')) { const t = e.target; if(!t.dataset.comboReady){ setupCombo(t); t.dispatchEvent(new Event('focus')); } } });
+window.addEventListener('resize', () => document.querySelectorAll('.combo-list').forEach(l=>l.hidden=true));
 
 /* ================= Navegação ================= */
 const NAV = [
@@ -856,7 +954,7 @@ pages['visao-geral'] = () => {
     ${recent.length ? recordsTable(recent) : `<div class="empty">${illu('carteira-vacinacao')}<h3>Nenhum registro ainda</h3><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div>`}
   </section>`;
 };
-let geoOn = false;
+let geoOn = false, geoPos = null;
 function mapBox(){
   const streets = `<svg class="streets" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="400" height="200" fill="#eef1f4"/><g fill="#e2ecdf"><rect x="250" y="20" width="90" height="60" rx="6"/><rect x="30" y="120" width="70" height="50" rx="6"/></g>
@@ -871,7 +969,7 @@ function mapBox(){
 function askGeo(after){
   if(!('geolocation' in navigator)){ toast('Seu navegador não oferece localização.'); return; }
   navigator.geolocation.getCurrentPosition(
-    () => { geoOn = true; toast('Localização permitida. Ela não é salva.'); render(); after && after(); },
+    pos => { geoOn = true; geoPos = {lat:pos.coords.latitude, lon:pos.coords.longitude}; toast('Localização permitida. Ela não é salva.'); render(); after && after(); },
     () => { toast('Localização não permitida. Você pode buscar por município ou CEP.'); },
     {timeout:10000, maximumAge:600000}
   );
@@ -1071,9 +1169,8 @@ pages['adicionar'] = () => {
       <h2>Dados obrigatórios</h2><p class="muted" style="margin:2px 0 16px">Vacina, data de aplicação e dose</p>
       <div class="form-grid">
         <div class="field full"><label for="f-vac">Vacina (obrigatório)</label>
-          <div class="input-icon">${icon('search','sm')}<input class="input" id="f-vac" name="vacina" list="catalogo" autocomplete="off" value="${esc(v.vacina)}" placeholder="Ex.: Hepatite B" required></div>
-          <datalist id="catalogo">${CATALOGO.map(c=>`<option value="${c}">`).join('')}</datalist>
-          <span class="hint">Digite parte do nome. A lista é um catálogo demonstrativo: confira o nome no comprovante.</span><span class="err">Informe o nome da vacina.</span></div>
+          <div class="input-icon">${icon('search','sm')}<input class="input" id="f-vac" name="vacina" data-combo="vac" autocomplete="off" value="${esc(v.vacina)}" placeholder="Ex.: Hepatite B" required></div>
+          <span class="hint">Digite parte do nome, a sigla ou o nome da doença, como “gripe”. Confira o nome no comprovante.</span><span class="err">Informe o nome da vacina.</span></div>
         <div class="field"><label for="f-data">Data de aplicação (obrigatório)</label><input class="input" type="date" id="f-data" name="data" max="${today()}" value="${esc(v.data)}" required>
           <span class="hint">Não pode ser uma data futura.</span><span class="err">Informe uma data válida, até hoje.</span></div>
         <div class="field"><label for="f-dose">Dose (obrigatório)</label><select class="input" id="f-dose" name="dose" required>
@@ -1164,12 +1261,11 @@ pages['ler-foto'] = () => {
         <div class="row" style="justify-content:space-between;margin-bottom:12px"><label class="check"><input type="checkbox" ${s.on?'checked':''} onchange="sugToggle(${i},this.checked)">Incluir ao salvar</label>
           <span class="row"><span class="xs muted">Registro ${i+1} de ${foto.sugs.length}</span><button type="button" class="icon-btn sm" aria-label="Remover registro ${i+1}" onclick="sugDel(${i})">${icon('trash','sm')}</button></span></div>
         <div class="form-grid">
-          <div class="field"><label for="sv${i}">Vacina (obrigatório)</label><input class="input" id="sv${i}" list="catalogo2" data-k="vacina" value="${esc(s.vacina)}" ${s.on?'':'disabled'}><span class="err">Informe a vacina.</span></div>
+          <div class="field"><label for="sv${i}">Vacina (obrigatório)</label><input class="input" id="sv${i}" data-combo="vac" autocomplete="off" data-k="vacina" value="${esc(s.vacina)}" ${s.on?'':'disabled'}><span class="err">Informe a vacina.</span></div>
           <div class="field"><label for="sd${i}">Data de aplicação</label><input class="input" type="date" id="sd${i}" max="${today()}" data-k="data" value="${esc(s.data)}" ${s.on?'':'disabled'}><span class="hint">Se estiver ilegível, deixe em branco: o registro fica como “Precisa conferir”.</span><span class="err">A data não pode ser futura.</span></div>
           <div class="field"><label for="so${i}">Dose (obrigatório)</label><select class="input" id="so${i}" data-k="dose" ${s.on?'':'disabled'}><option value="">Selecione</option>${DOSES.map(d=>`<option ${s.dose===d?'selected':''}>${d}</option>`).join('')}</select><span class="err">Selecione a dose.</span></div>
           <div class="field"><label for="sl${i}">Lote</label><input class="input" id="sl${i}" data-k="lote" value="${esc(s.lote)}" placeholder="Não identificado" ${s.on?'':'disabled'}></div>
         </div></div>`).join('')}
-      <datalist id="catalogo2">${CATALOGO.map(c=>`<option value="${c}">`).join('')}</datalist>
       <div class="card row" style="margin-top:12px;justify-content:space-between"><span class="xs muted">Você poderá editar os registros depois de salvar.</span>
         <span class="row"><button type="button" class="btn" onclick="resetFoto();go('#/carteira')">Cancelar</button><button class="btn primary" type="submit">${icon('check','sm')}Revisar e salvar ${foto.sugs.filter(s=>s.on).length}</button></span></div>
       </form>
@@ -1294,33 +1390,103 @@ function mountLembretes(){
   };
 }
 
-/* ---- Unidades ---- */
+/* ---- Unidades (CNES, Dados Abertos do Ministério da Saúde) ---- */
 const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
+const CNES_TIPOS = {1:'Posto de saúde', 2:'Centro de saúde / UBS'};
+let uni = {key:'', status:'idle', mun:null, list:[], shown:20, msg:''};
+const munCache = {};
+const SMALL = ['de','da','do','das','dos','e','em','na','no'], KEEP = ['UBS','USF','CS','AMA','ESF','PSF','UPA','CAPS','II','III','IV','VI','SUS','CEU','UBSF','EACS','PACS','CSE'];
+const tidy = t => String(t||'').trim().split(/\s+/).map((w,i)=>{ const u = w.toUpperCase(), l = w.toLowerCase();
+  if(KEEP.includes(u.replace(/[^A-Z]/g,''))) return u; if(i>0 && SMALL.includes(l)) return l; return l.charAt(0).toUpperCase()+l.slice(1); }).join(' ');
+function distKm(a,b){ const R=6371, r=x=>x*Math.PI/180, dLa=r(b.lat-a.lat), dLo=r(b.lon-a.lon);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+async function getJSON(url){ const r = await fetch(url); if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }
+async function findMunicipio(q, uf){
+  const cep = q.replace(/\D/g,'');
+  if(cep.length===8 && /^[\d\s.-]+$/.test(q)){
+    const d = await getJSON(`https://viacep.com.br/ws/${cep}/json/`);
+    if(d.erro || !d.ibge) throw {user:'Não encontramos esse CEP. Confira os números ou busque pelo município.'};
+    return {nome:d.localidade, uf:d.uf, cod:String(d.ibge).slice(0,6)};
+  }
+  if(!q) throw {user: uf ? 'Digite o município ou o CEP. Buscar o estado inteiro traria milhares de unidades.' : 'Digite o município e escolha a UF, ou digite o CEP.'};
+  if(!uf) throw {user:'Escolha a UF para buscar pelo nome do município, ou digite o CEP.'};
+  munCache[uf] = munCache[uf] || await getJSON(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
+  const nq = norm(q), all = munCache[uf];
+  const m = all.find(x=>norm(x.nome)===nq) || (all.filter(x=>norm(x.nome).startsWith(nq)).length===1 ? all.find(x=>norm(x.nome).startsWith(nq)) : null);
+  if(!m){ const opts = all.filter(x=>norm(x.nome).includes(nq)).slice(0,4).map(x=>x.nome);
+    throw {user:`Não encontramos “${q}” em ${uf}.${opts.length?' Você quis dizer: '+opts.join(', ')+'?':' Confira o nome.'}`}; }
+  return {nome:m.nome, uf, cod:String(m.id).slice(0,6)};
+}
+async function fetchTipo(cod, tipo){
+  const out = []; let off = 0;
+  while(off < 1200){
+    const offs = [0,1,2,3,4].map(k=>off+k*20);
+    const pages = await Promise.all(offs.map(o=>getJSON(`/api/cnes/estabelecimentos?codigo_municipio=${cod}&codigo_tipo_unidade=${tipo}&limit=20&offset=${o}`).then(d=>d.estabelecimentos||[])));
+    pages.forEach(p=>out.push(...p));
+    if(pages.some(p=>p.length<20)) break; off += 100;
+  }
+  return out;
+}
+function sortUni(){ if(geoPos) uni.list.forEach(u=>u.km = u.lat!=null ? distKm(geoPos,{lat:u.lat,lon:u.lon}) : null);
+  uni.list.sort((a,b)=> geoPos ? ((a.km??1e9)-(b.km??1e9)) : a.nome.localeCompare(b.nome,'pt')); }
+async function buscarUnidades(q, uf){
+  const key = q+'|'+uf; uni = {key, status:'loading', mun:null, list:[], shown:20, msg:''}; render();
+  try{
+    const mun = await findMunicipio(q, uf); if(uni.key!==key) return;
+    uni.mun = mun; render();
+    const raw = (await Promise.all([1,2].map(t=>fetchTipo(mun.cod,t)))).flat(); if(uni.key!==key) return;
+    const seen = new Set();
+    uni.list = raw.filter(e => e.estabelecimento_faz_atendimento_ambulatorial_sus==='SIM' && !e.codigo_motivo_desabilitacao_estabelecimento && !seen.has(e.codigo_cnes) && seen.add(e.codigo_cnes))
+      .map(e => ({id:e.codigo_cnes, nome:tidy(e.nome_fantasia||e.nome_razao_social), tipo:CNES_TIPOS[e.codigo_tipo_unidade]||'',
+        end:[tidy(e.endereco_estabelecimento), e.numero_estabelecimento&&e.numero_estabelecimento!=='S/N'?e.numero_estabelecimento:'s/n', tidy(e.bairro_estabelecimento)].filter(Boolean).join(', '),
+        cep:e.codigo_cep_estabelecimento ? String(e.codigo_cep_estabelecimento).replace(/^(\d{5})(\d{3})$/,'$1-$2') : '',
+        tel:(e.numero_telefone_estabelecimento||'').trim(), lat:e.latitude_estabelecimento_decimo_grau, lon:e.longitude_estabelecimento_decimo_grau,
+        turno:e.descricao_turno_atendimento||'', atual:e.data_atualizacao||''}));
+    sortUni(); uni.status = 'done';
+  }catch(err){ if(uni.key!==key) return; uni.status = 'error'; uni.msg = err.user || 'Não foi possível consultar o CNES agora. Tente de novo em alguns minutos.'; }
+  render();
+}
+function uniItem(u){
+  const maps = u.lat!=null ? `https://www.google.com/maps/dir/?api=1&destination=${u.lat},${u.lon}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(u.nome+' '+u.end)}`;
+  return `<li class="uni"><span class="pin-ic" aria-hidden="true">${icon('map-pin','sm')}</span>
+    <div class="body"><h3>${esc(u.nome)}</h3><p class="small" style="margin:2px 0 0">${esc(u.end)}${u.cep?' · CEP '+esc(u.cep):''}</p>
+      <p class="xs muted" style="margin:4px 0 0">${[u.tipo, u.km!=null?(u.km<1?Math.round(u.km*1000)+' m de você':u.km.toFixed(1).replace('.',',')+' km de você'):'', u.atual?'Atualizado no CNES em '+fmt(u.atual):''].filter(Boolean).map(esc).join(' · ')}</p></div>
+    <div class="row uni-act">${u.tel?`<a class="btn sm" href="tel:${esc(u.tel.replace(/[^\d+]/g,''))}">${esc(u.tel)}</a>`:''}<a class="btn sm" href="${maps}" target="_blank" rel="noopener">Como chegar</a></div></li>`;
+}
 pages['unidades'] = () => {
   const p = qs(), q = p.get('q')||'', uf = p.get('uf')||'';
+  const shown = uni.list.slice(0, uni.shown);
+  const res = uni.status==='idle' ? `<div class="empty"><span class="pin-ic" style="width:44px;height:44px;border-radius:50%;background:var(--color-bg-muted);display:grid;place-items:center">${icon('map-pin')}</span>
+        <h3>Faça uma busca</h3><p class="muted">Digite o CEP, ou o município e a UF.</p></div>`
+    : uni.status==='loading' ? `<div class="empty" aria-busy="true"><h3>Buscando unidades${uni.mun?' em '+esc(uni.mun.nome)+' – '+esc(uni.mun.uf):''}…</h3><p class="muted">Consultando o CNES. Em cidades grandes pode levar alguns segundos.</p></div>`
+    : uni.status==='error' ? `<div class="alert warn" style="margin:16px 0 0">${icon('alert-triangle')}<p><strong>Não deu para buscar</strong>${esc(uni.msg)}</p></div>`
+    : !uni.list.length ? `<div class="empty"><h3>Nenhuma unidade encontrada</h3><p class="muted">O CNES não lista postos ou centros de saúde que atendem pelo SUS em ${esc(uni.mun.nome)} – ${esc(uni.mun.uf)}.</p></div>`
+    : `<ul class="uni-list">${shown.map(uniItem).join('')}</ul>
+       ${uni.list.length>uni.shown?`<button class="btn" style="margin-top:12px" onclick="uni.shown+=20;render()">Mostrar mais (${uni.list.length-uni.shown})</button>`:''}`;
   return `
-  <div class="page-head"><div><h1>Unidades de saúde</h1><p class="lead">Busque por município, UF ou CEP, ou use a sua localização.</p></div></div>
-  <form class="card" id="uniForm" style="margin-bottom:16px">
+  <div class="page-head"><div><h1>Unidades de saúde</h1><p class="lead">Postos e centros de saúde que atendem pelo SUS, pelo CEP ou pelo município.</p></div></div>
+  <form class="card" id="uniForm" style="margin-bottom:16px" novalidate>
     <div class="row" style="align-items:flex-end;gap:12px">
-      <div class="field" style="flex:1;min-width:220px"><label for="u-q">Município ou CEP</label><div class="input-icon">${icon('search','sm')}<input class="input" id="u-q" name="q" value="${esc(q)}" placeholder="Ex.: Campinas ou 01001-000"></div></div>
-      <div class="field" style="width:130px"><label for="u-uf">UF</label><select class="input" id="u-uf" name="uf"><option value="">Todas</option>${UFS.map(u=>`<option ${u===uf?'selected':''}>${u}</option>`).join('')}</select></div>
+      <div class="field" style="flex:1;min-width:220px"><label for="u-q">Município ou CEP</label><div class="input-icon">${icon('search','sm')}<input class="input" id="u-q" name="q" value="${esc(q)}" placeholder="Ex.: Campinas ou 01001-000" autocomplete="postal-code"></div></div>
+      <div class="field" style="width:130px"><label for="u-uf">UF</label><select class="input" id="u-uf" name="uf"><option value="">Escolha</option>${UFS.map(u=>`<option ${u===uf?'selected':''}>${u}</option>`).join('')}</select></div>
       <button class="btn primary" type="submit">${icon('search','sm')}Buscar</button>
-      <button class="btn" type="button" onclick="askGeo()">${icon('locate','sm')}Usar minha localização</button>
+      <button class="btn" type="button" onclick="askGeo(()=>{ if(uni.list.length){ sortUni(); render(); } })">${icon('locate','sm')}${geoPos?'Ordenando pela distância':'Ordenar pela distância'}</button>
     </div>
-    <p class="xs muted" style="margin:10px 0 0">A localização só é usada com a sua autorização no navegador e não é salva.</p>
+    <p class="xs muted" style="margin:10px 0 0">A UF só é necessária quando você busca pelo nome. A localização serve só para ordenar a lista pela distância, com a sua autorização, e não é salva.</p>
   </form>
-  <div class="alert">${icon('info')}<p><strong>Dados do CNES ainda não conectados</strong>Nesta versão nenhuma unidade é exibida. Com a integração ao CNES (dados abertos do SUS), a lista mostrará nome, endereço, telefone, distância e data de atualização. A disponibilidade de vacinas deve sempre ser confirmada com a unidade.</p></div>
-  <section class="card">
-    <h2>${q||uf||geoOn ? `Resultados para ${geoOn&&!q&&!uf?'a sua localização':'“'+esc([q,uf].filter(Boolean).join(', '))+'”'}` : 'Resultados'}</h2>
-    <p class="muted" style="margin:2px 0 0">Fonte prevista: CNES · Dados Abertos SUS</p>
-    ${geoOn ? `<div style="margin-top:16px">${mapBox()}</div>` : ''}
-    <div class="empty"><span class="pin-ic" style="width:44px;height:44px;border-radius:50%;background:var(--color-bg-muted);display:grid;place-items:center">${icon('map-pin')}</span>
-      <h3>${q||uf||geoOn?'Busca pronta para o CNES':'Faça uma busca'}</h3><p class="muted">Quando a integração estiver ativa, as unidades aparecem aqui. Não exibimos unidades nem estoques inventados.</p></div>
-  </section>`;
+  <section class="card" aria-live="polite">
+    <h2>${uni.status==='done'&&uni.mun ? `${uni.list.length} ${uni.list.length===1?'unidade':'unidades'} em ${esc(uni.mun.nome)} – ${esc(uni.mun.uf)}` : 'Resultados'}</h2>
+    <p class="muted" style="margin:2px 0 0">Fonte: CNES, Dados Abertos do Ministério da Saúde${geoPos&&uni.status==='done'?' · da mais perto para a mais longe':''}</p>
+    ${res}
+  </section>
+  <div class="alert" style="margin:16px 0 0">${icon('info')}<p><strong>Confirme antes de ir</strong>O CNES não informa se a unidade tem sala de vacina nem quais vacinas há no dia. Os dados podem estar desatualizados: ligue para confirmar o horário e a disponibilidade.</p></div>`;
 };
 function mountUnidades(){
   const f = document.getElementById('uniForm'); if(!f) return;
-  f.onsubmit = e => { e.preventDefault(); const p = new URLSearchParams(); if(f.q.value.trim()) p.set('q',f.q.value.trim()); if(f.uf.value) p.set('uf',f.uf.value); go('#/unidades'+(p.toString()?'?'+p:'')); };
+  f.onsubmit = e => { e.preventDefault(); const p = new URLSearchParams(); if(f.q.value.trim()) p.set('q',f.q.value.trim()); if(f.uf.value) p.set('uf',f.uf.value);
+    const h = '#/unidades'+(p.toString()?'?'+p:''); if(location.hash===h) buscarUnidades(f.q.value.trim(), f.uf.value); else go(h); };
+  const p = qs(), q = (p.get('q')||'').trim(), uf = p.get('uf')||'';
+  if((q||uf) && uni.key !== q+'|'+uf) buscarUnidades(q, uf);
 }
 
 /* ---- Perfil ---- */
