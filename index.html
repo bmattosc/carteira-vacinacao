@@ -39,6 +39,7 @@ a{color:var(--color-text-accent);text-decoration:none}
 a:hover{text-decoration:underline}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:none;box-shadow:var(--focus-ring)}
+[hidden]{display:none !important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 svg.i.sm{width:16px;height:16px}
@@ -69,7 +70,6 @@ svg.i.sm{width:16px;height:16px}
 .nav-item .count{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:var(--radius-full);background:var(--color-bg-accent);
   color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
 .nav-item.active .count{background:#fff;color:var(--color-text-primary)}
-.side-bottom{margin-top:auto}
 .sidebar.collapsed{width:68px;padding:16px 10px}
 .sidebar.collapsed .side-top{justify-content:center;padding:0 0 8px}
 .sidebar.collapsed .side-top .lbl,.sidebar.collapsed .nav-item .t,.sidebar.collapsed .nav-item .count{display:none}
@@ -160,15 +160,10 @@ hr.div{border:0;border-top:1px solid var(--color-border-default);margin:20px 0}
 .tab.active .n{background:#fff;color:var(--color-text-primary)}
 
 /* ===== Ilustrações 3D ===== */
-.illu{display:block;mix-blend-mode:multiply;user-select:none;pointer-events:none}
+.illu{display:block;object-fit:contain;user-select:none;pointer-events:none}
 .empty{text-align:center;padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .empty .illu{width:132px;height:132px;margin-bottom:4px}
 .empty p{margin:0;max-width:440px}
-.hero{display:flex;align-items:center;gap:20px;background:var(--color-bg-accent-subtle);border-radius:var(--radius-lg);padding:16px 24px;margin-bottom:16px;overflow:hidden}
-.hero .illu{width:96px;height:96px;flex:none}
-.hero .txt{flex:1}
-.hero strong{display:block;color:var(--color-text-accent);font-weight:600}
-.hero p{margin:2px 0 0;font-size:14px;color:var(--color-text-secondary)}
 
 /* ===== Dashboard ===== */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -211,37 +206,78 @@ td{padding:12px 16px;border-bottom:1px solid var(--color-border-default);vertica
 tr:last-child td{border-bottom:0}
 td .sub{font-size:12px;color:var(--color-text-tertiary)}
 
-/* ===== Carteira quadriculada ===== */
-.wallet{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);overflow:hidden}
-.wrow{display:grid;grid-template-columns:280px repeat(4,minmax(0,1fr)) 88px}
-.wrow + .wrow{border-top:1px solid var(--color-border-default)}
-.wrow > *{border-left:1px solid var(--color-border-default);min-width:0}
-.wrow > *:first-child{border-left:0}
-.whead{background:var(--color-bg-subtle)}
-.whead > div{padding:12px;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--color-text-tertiary);text-transform:uppercase}
-.vac{display:flex;align-items:center;gap:12px;padding:16px;background:var(--color-bg-subtle)}
-.vac .nm{font-weight:500;font-size:15px}
-.vac .dt{font-size:12px;color:var(--color-text-tertiary)}
-.cell{padding:12px;min-height:128px;display:flex;flex-direction:column;gap:6px;text-align:left;border:0;border-left:1px solid var(--color-border-default);background:var(--color-bg-surface);cursor:pointer;font-size:14px;width:100%}
-a.cell{color:var(--color-text-primary)}
-.cell:hover{background:var(--color-bg-subtle);text-decoration:none}
-.cell.empty-cell{align-items:center;justify-content:center;color:var(--color-text-disabled);font-size:13px}
-.cell.empty-cell .add{display:none;align-items:center;gap:4px;color:var(--color-text-secondary)}
-.cell.empty-cell:hover .lbl{display:none}
-.cell.empty-cell:hover .add{display:inline-flex}
-.cell .date{font-weight:500;margin-top:auto}
-.cell .det{font-size:12px;color:var(--color-text-tertiary)}
-.cell .more{font-size:12px;color:var(--color-text-accent);font-weight:500}
-.hist{display:grid;place-items:center;background:var(--color-bg-subtle)}
-.stamp{align-self:flex-start;display:inline-block;padding:3px 9px;border:2px solid var(--color-bg-accent);border-radius:var(--radius-xs);color:var(--color-bg-accent);
-  font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-5deg);line-height:1.2}
-.stamp.warn{border-style:dashed;border-color:var(--color-icon-warning);color:var(--color-text-warning)}
+/* ===== Atalhos coloridos (dashboard) ===== */
+.shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.sc{display:flex;align-items:center;gap:16px;padding:20px 24px;border-radius:32px;color:#fff;min-height:132px}
+.sc:hover{text-decoration:none;filter:brightness(1.04)}
+.sc .illu{width:96px;height:96px;flex:none}
+.sc h2{font-size:18px;line-height:24px}
+.sc p{margin:4px 0 12px;font-size:13px;line-height:18px}
+.sc .btn{background:#fff;border-color:#fff;color:var(--color-text-primary)}
+.sc.lime{background:#b4f01e;color:var(--color-text-primary)}
+.sc.lime .btn{background:var(--color-bg-inverse);border-color:var(--color-bg-inverse);color:#fff}
+.sc.purple{background:#8b3cf6}
+.sc.orange{background:#ff7a1a;color:var(--color-text-primary)}
+/* ===== Ilustração da doença ===== */
+.av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.av .illu{width:32px;height:32px}
+td .illu.dz{width:40px;height:40px}
+td a{color:var(--color-text-primary);font-weight:500}
+/* ===== Carteira em blocos ===== */
+.pile-card{padding:20px 20px 16px}
+.pile-cap{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--color-text-secondary);margin:0 0 10px}
+.pile{display:flex;flex-direction:column;gap:8px}
+.prow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.blk{grid-column:span var(--c);display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;
+  background:var(--bc);color:var(--bt);box-shadow:inset 0 -3px 0 rgba(0,0,0,.16),0 2px 4px rgba(20,23,28,.12)}
+a.blk:hover{text-decoration:none;filter:brightness(1.05)}
+a.blk:focus-visible{outline:3px solid var(--color-border-focus);outline-offset:2px}
+.bc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:88px;padding:8px 4px;border-radius:10px;
+  background:rgba(27,30,60,.14);font-size:12px;line-height:16px;text-align:center;min-width:0;overflow-wrap:break-word;hyphens:auto}
+.bc.nm{background:rgba(27,30,60,.22);font-weight:500;gap:6px}
+.bc b{font-weight:500}
+.bc .lb{font-weight:600}
+.bc.next{background:rgba(255,255,255,.72);color:var(--color-text-primary);outline:1.5px dashed rgba(20,23,28,.45);outline-offset:-4px}
+.bc.warn{background:#fff6e5;color:var(--color-text-warning)}
+.free{border:1.5px dashed var(--color-border-strong);border-radius:14px;min-height:96px;opacity:.6}
+.pile-floor{height:6px;border-radius:3px;background:var(--color-bg-muted);margin:12px 0 10px}
 .legend{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--color-text-secondary)}
 .legend .items{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.legend .it{display:flex;gap:10px;align-items:center}
+.legend .it{display:flex;gap:8px;align-items:center}
+.sw{width:16px;height:16px;border-radius:4px;display:inline-block;flex:none}
 .filters{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .filters .f{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
-.vcards{display:none}
+/* ===== Detalhes da imunização ===== */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:16px}
+.sum{display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-bottom:16px}
+.sum .blk{grid-column:auto;width:calc(var(--c) * 92px);max-width:100%}
+.nums{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:280px}
+.nums b{display:block;font-size:20px;line-height:28px;font-weight:600}
+.nums span{font-size:12px;color:var(--color-text-tertiary)}
+.about{margin-bottom:16px}
+.about-h{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.about-h .av{width:48px;height:48px;background:var(--color-bg-subtle)}
+.about-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.about-cols h4{font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--color-text-secondary);margin:0 0 8px}
+.about-cols p{margin:0 0 10px;font-size:14px;line-height:20px}
+.about .src{margin:16px 0 0;font-size:12px;color:var(--color-text-secondary)}
+.dose + .dose{margin-top:12px}
+.dose-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dose-top .ok-dot{width:28px;height:28px;border-radius:50%;background:#ff7a1a;color:var(--color-text-primary);display:grid;place-items:center;flex:none}
+.dose-top .ok-dot.warn{background:var(--color-bg-warning-subtle);color:var(--color-text-warning)}
+.dose-top .ok-dot.next{background:var(--color-bg-accent-subtle);color:var(--color-icon-accent)}
+.dose-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.dose-f dt{font-size:12px;color:var(--color-text-tertiary)}
+.dose-f dd{margin:2px 0 0;font-size:14px;font-weight:500}
+.comp{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--radius-md);background:var(--color-bg-subtle);margin-bottom:14px}
+.comp .illu{width:36px;height:36px}
+.comp b{display:block;font-weight:500;font-size:14px}
+.ev + .ev{margin-top:12px}
+.ev .xs{color:var(--color-text-tertiary)}
+.ev p{margin:0;font-size:14px}
+/* ===== Perfil ===== */
+.prof-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.avatar.lg{width:56px;height:56px;font-size:18px;background:var(--color-bg-accent-subtle);color:var(--color-text-accent)}
 
 /* ===== Leitura por foto ===== */
 .steps{display:flex;align-items:center;gap:12px;font-size:14px;margin-bottom:20px;flex-wrap:wrap}
@@ -277,14 +313,139 @@ a.cell{color:var(--color-text-primary)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--color-bg-inverse);color:#fff;padding:12px 16px;border-radius:var(--radius-md);
   box-shadow:var(--elevation-3);display:flex;gap:10px;align-items:center;font-size:14px;z-index:60}
 
+/* ===== Site público: abertura, criar conta, entrar ===== */
+body.pub .topbar,body.pub .sidebar,body.pub .bottom-nav{display:none}
+body.pub .layout{display:block;padding:0}
+body.pub main{padding:0}
+.lp{max-width:1208px;margin:0 auto;padding:24px 24px 40px}
+.lp-nav{display:flex;align-items:center;gap:8px;margin-bottom:32px}
+.lp-nav .brand{margin-right:auto}
+.lp-nav .lnk{background:none;border:0;cursor:pointer;font-size:14px;font-weight:500;padding:8px 12px;border-radius:var(--radius-md);color:var(--color-text-primary)}
+.lp-nav .lnk:hover{background:var(--color-bg-hover);text-decoration:none}
+.lp h1{font-size:64px;line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0}
+.lp-card{border-radius:32px;padding:40px;position:relative;overflow:hidden}
+.lp-hero{background:#1f4bf2;color:var(--color-text-primary);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:56px;margin-bottom:24px}
+.lp-hero .tags{display:flex;gap:8px;align-items:center;margin-bottom:24px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:var(--radius-full);padding:6px 12px;font-size:13px;font-weight:500}
+.pill svg{color:var(--color-icon-accent)}
+.pill-ic{width:32px;height:32px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;color:#fff}
+.lp-hero p{font-size:16px;line-height:24px;margin:24px 0;max-width:460px;font-weight:500}
+.lp .illu,.auth .illu{height:auto}
+.lp-hero .illu{width:100%;max-width:500px;justify-self:center}
+.lp .btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.light{background:#fff;border-color:#fff;color:var(--color-text-primary)}
+.btn.light:hover{background:#f1f3f6}
+.btn.onblue{background:transparent;border-color:transparent;color:#fff}
+.btn.onblue:hover{background:rgba(255,255,255,.14)}
+.lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:24px}
+.lp-step{min-height:300px;display:flex;flex-direction:column;color:#fff;padding:32px}
+.lp-step .n{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--color-text-primary);display:grid;place-items:center;font-size:14px;font-weight:600}
+.lp-step .stk{position:absolute;top:32px;right:32px}
+.lp-step h2{margin-top:auto;font-size:20px;line-height:28px}
+.lp-step p{margin:16px 0 0;font-size:14px;line-height:20px}
+.lp-step.purple{background:#8b3cf6}
+.lp-step.lime{background:#b4f01e;color:var(--color-text-primary)}
+.lp-step.orange{background:#ff7a1a;color:var(--color-text-primary)}
+.stk{background:#fff;border-radius:22px;padding:8px;box-shadow:0 6px 18px rgba(20,23,28,.14);transform:rotate(-4deg);display:grid;place-items:center}
+.stk .illu{width:96px;height:96px}
+.stk.sm .illu{width:48px;height:48px}
+.stk.sm{border-radius:14px;padding:6px}
+.lp-row{display:grid;gap:24px;margin-bottom:24px}
+.lp-row.a{grid-template-columns:380px minmax(0,1fr)}
+.lp-row.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dark{background:#1b1e3c;color:#fff}
+.white{background:#fff;box-shadow:var(--elevation-1)}
+.lp-card h2{font-size:20px;line-height:28px}
+.album{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.album span{aspect-ratio:1;border-radius:16px;display:grid;place-items:center}
+.album .t{background:#fff}
+.album .t .illu{width:72%;height:72%}
+.album .e{border:1.5px dashed rgba(255,255,255,.35)}
+.dark p{color:rgba(255,255,255,.86);font-size:14px;line-height:20px;margin:0}
+.marcos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px;text-align:center}
+.ring{width:120px;height:120px;max-width:100%;aspect-ratio:1;border-radius:50%;border:10px solid var(--rc);margin:0 auto 12px;display:grid;place-items:center;background:#fff}
+.ring .illu{width:68%;height:68%}
+.marcos b{display:block;font-size:14px;font-weight:500}
+.marcos span{font-size:12px;color:var(--color-text-tertiary)}
+.card-h{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.nope{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;font-size:14px}
+.nope li{display:flex;gap:10px;align-items:flex-start}
+.nope svg{color:var(--color-icon-secondary);margin-top:1px}
+.lp-cta{background:#8b3cf6;color:#fff;display:flex;align-items:center;gap:32px;padding:32px 56px;margin-bottom:48px}
+.lp-cta .illu{width:200px;flex:none}
+.lp-cta h2{font-size:24px;line-height:32px}
+.lp-cta p{margin:6px 0 0;font-size:15px;max-width:440px}
+.lp-cta .btns{margin-left:auto}
+.lp-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--color-text-tertiary)}
+.lp-foot a{color:var(--color-text-secondary)}
+.lp-doc{max-width:720px}
+.lp-doc h2{margin:28px 0 8px}
+.lp-doc p,.lp-doc li{font-size:15px;line-height:24px;color:var(--color-text-secondary)}
+/* Criar conta / Entrar */
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.auth-side{background:#b4f01e;padding:56px;display:flex;flex-direction:column}
+.auth-side > .illu{width:360px;max-width:80%;margin:40px 0 24px}
+.auth-side h1{font-size:64px;line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:auto 0 24px}
+.benefs{display:flex;flex-direction:column;gap:12px}
+.benef{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:12px 16px}
+.benef b{display:block;font-weight:500;font-size:15px}
+.benef span{font-size:13px;color:var(--color-text-secondary)}
+.auth-main{background:#1f4bf2;padding:56px 100px;display:flex;flex-direction:column;align-items:center}
+.auth-main .back-btn{align-self:flex-end;margin-bottom:48px}
+.auth-card{background:#fff;border-radius:32px;padding:40px;width:min(480px,100%);box-shadow:var(--elevation-3)}
+.auth-card h2{font-size:24px;line-height:32px}
+.auth-card .lead{font-size:15px;margin:6px 0 24px}
+.auth-card form{display:flex;flex-direction:column;gap:16px}
+.pw{position:relative}
+.pw .input{padding-right:44px}
+.pw .eye{position:absolute;right:4px;top:4px;width:32px;height:32px}
+.auth-card .btn.wide{width:100%;height:44px}
+.or{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--color-text-tertiary);margin:20px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--color-border-default)}
+.auth-alt{text-align:center;font-size:14px;color:var(--color-text-secondary);margin:20px 0 0}
+.auth-alt a{color:var(--color-text-primary);font-weight:500;margin-left:6px}
+@media (max-width:1180px){
+  .lp-row.a,.lp-row.b{grid-template-columns:1fr}
+  .auth-main{padding:40px 32px}
+  .auth-side{padding:40px 32px}
+  .auth-side h1{font-size:48px}
+}
+@media (max-width:860px){
+  .lp{padding:16px 16px 32px}
+  .lp-nav .lnk,.lp-nav .hide-sm{display:none}
+  .lp h1,.auth-side h1{font-size:40px}
+  .lp-card{padding:24px;border-radius:24px}
+  .lp-hero{grid-template-columns:1fr;padding:28px 24px;background:#b4f01e}
+  .lp-hero .illu{order:2;max-width:320px}
+  .lp-hero .btns .btn{width:100%}
+  .lp-hero .btns .btn.light{background:#fff}
+  .lp-steps{grid-template-columns:1fr;gap:16px}
+  .lp-step{min-height:240px}
+  .lp-step.lime{background:#ff7a1a}
+  .lp-step.orange{background:#1f4bf2;color:#fff}
+  .marcos{grid-template-columns:1fr 1fr;row-gap:24px;margin-top:24px}
+  .ring{width:96px;height:96px;border-width:8px}
+  .lp-cta{flex-direction:column;align-items:stretch;padding:28px 24px;text-align:left}
+  .lp-cta .illu{width:160px;align-self:center}
+  .lp-cta .btns{margin:0;flex-direction:column}
+  .lp-row{gap:16px;margin-bottom:16px}
+  .auth{grid-template-columns:1fr}
+  .auth-side{padding:24px 20px 28px}
+  .auth-side > .illu{width:200px;margin:16px 0}
+  .auth-side h1{margin:0 0 16px}
+  .auth-main{padding:24px 16px 40px;order:-1}
+  .auth-main .back-btn{margin-bottom:24px}
+  .auth-card{padding:28px 20px;border-radius:24px}
+}
+
 /* ===== Navegação inferior (mobile) ===== */
 .bottom-nav{display:none}
 
 /* ===== Responsivo ===== */
 @media (max-width:1180px){
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shortcuts{grid-template-columns:1fr}
   .grid-dash,.grid-2{grid-template-columns:1fr}
-  .wrow{grid-template-columns:220px repeat(4,minmax(0,1fr)) 64px}
 }
 @media (max-width:860px){
   .sidebar{display:none}
@@ -297,23 +458,23 @@ a.cell{color:var(--color-text-primary)}
   .hide-m{display:none !important}
   h1{font-size:24px;line-height:32px}
   .form-grid{grid-template-columns:1fr}
-  .wallet{display:none}
-  .vcards{display:flex;flex-direction:column;gap:12px}
-  .vcard{background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);overflow:hidden}
-  .vcard .vac{border-bottom:1px solid var(--color-border-default)}
-  .vcard .doses{display:grid;grid-template-columns:1fr 1fr}
-  .vcard .doses > *{border-left:0;border-top:1px solid var(--color-border-default)}
-  .vcard .doses > *:nth-child(even){border-left:1px solid var(--color-border-default)}
-  .vcard .doses > *:nth-child(-n+2){border-top:0}
-  .vcard .cell{min-height:104px}
-  .vcard .lbl-dose{font-size:11px;font-weight:500;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.04em}
+  .shortcuts{grid-template-columns:1fr}
+  .sc{border-radius:24px;padding:16px 20px;min-height:0}
+  .sc .illu{width:72px;height:72px}
+  .prow,.pile{gap:6px}
+  .bc{min-height:76px;font-size:11px;line-height:14px;padding:6px 2px}
+  .bc .av{width:30px;height:30px}
+  .bc .av .illu{width:24px;height:24px}
+  .free{min-height:84px}
+  .sum .blk{width:100%}
+  .about-cols{grid-template-columns:1fr;gap:12px}
+  .dose-f{grid-template-columns:1fr}
   .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--color-bg-surface);
     border-top:1px solid var(--color-border-default);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
   .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--color-text-tertiary);padding:6px 0;position:relative}
   .bottom-nav a.active{color:var(--color-text-primary);font-weight:600}
   .bottom-nav a:hover{text-decoration:none}
   .bottom-nav .dot{position:absolute;top:4px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--color-bg-accent)}
-  .hero .illu{width:72px;height:72px}
   .stat .num{font-size:28px}
 }
 @media (max-width:520px){ .stats{grid-template-columns:1fr 1fr;gap:10px} .stat{padding:14px} .page-head .row{width:100%} .page-head .row .btn{flex:1} }
@@ -372,41 +533,44 @@ const ICONS = {
   'x':'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
   'shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'pencil':'<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/>',
+  'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  'arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+  'chevron-left':'<path d="m15 18-6-6 6-6"/>',
+  'lock':'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  'eye':'<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  'eye-off':'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+  'mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>',
+  'flask':'<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
   'rotate':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
 };
 const icon = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('[data-icon]').forEach(el=>{ if(!el.dataset.done){ el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); el.dataset.done=1; } }); }
 
-/* ================= Medalhas (selos por vacina) ================= */
-const MEDALS = {
-  HB:{c:'#1F5BD6',d:'#1747AD'}, FLU:{c:'#1E8A4C',d:'#166B3A'}, FA:{c:'#E8A317',d:'#B07A06'},
-  SCR:{c:'#D23C3C',d:'#A82828'}, C19:{c:'#14171C',d:'#353C47'}, GEN:{c:'#9AA2AD',d:'#6B7380'}
-};
-function medalKey(nome){
+/* ================= Ilustração e cor por vacina (mesmas do Figma) ================= */
+function diseaseKey(nome){
   const n = (nome||'').toLowerCase();
-  if (n.includes('hepatite b')) return 'HB';
-  if (n.includes('influenza') || n.includes('gripe')) return 'FLU';
-  if (n.includes('febre amarela')) return 'FA';
-  if (n.includes('tríplice viral') || n.includes('triplice viral') || n.includes('scr')) return 'SCR';
-  if (n.includes('covid')) return 'C19';
-  return 'GEN';
+  if (n.includes('hepatite b')) return 'hepatite-b';
+  if (n.includes('influenza') || n.includes('gripe')) return 'influenza';
+  if (n.includes('febre amarela')) return 'febre-amarela';
+  if (n.includes('covid')) return 'covid';
+  if (n.startsWith('dt') || n.includes('difteria')) return 'difteria';
+  if (n.includes('hpv')) return 'hpv';
+  if (n.includes('mening')) return 'meningite';
+  return '';
 }
-function medal(nome, size=44){
-  const k = medalKey(nome), m = MEDALS[k];
-  let pts=[]; for(let i=0;i<32;i++){ const a=Math.PI*2*i/32 - Math.PI/2, r=i%2?18.5:21.5; pts.push((28+r*Math.cos(a)).toFixed(2)+','+(26+r*Math.sin(a)).toFixed(2)); }
-  const label = k==='GEN'
-    ? `<g transform="translate(20 18) scale(.68)" stroke="${m.d}" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONS.syringe}</g>`
-    : `<text x="28" y="29.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="${k.length>2?9:10.5}" font-weight="700" fill="${m.d}">${k}</text>`;
-  return `<svg width="${size}" height="${size*68/56}" viewBox="0 0 56 68" aria-hidden="true" style="flex:none">
-    <path d="M17 36 11 64l8-5 6 7 4-26Z" fill="${m.d}"/><path d="M39 36l6 28-8-5-6 7-4-26Z" fill="${m.d}"/>
-    <polygon points="${pts.join(' ')}" fill="${m.c}" stroke="${m.c}" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="28" cy="26" r="13" fill="#fff" opacity=".95"/>${label}</svg>`;
+const dIllu = (nome, cls='') => { const k = diseaseKey(nome);
+  return `<img class="illu ${cls}" src="assets/illustrations/${k?'doenca-'+k:'carteira-vacinacao'}.png" alt="" width="256" height="256" loading="lazy">`; };
+const PALETTE = {blue:['#1f4bf2','#ffffff'], lime:['#b4f01e','#14171c'], purple:['#8b3cf6','#ffffff'], orange:['#ff7a1a','#14171c']};
+const COLOR_BY = {influenza:'blue', difteria:'blue', 'febre-amarela':'lime', meningite:'lime', covid:'purple', 'hepatite-b':'orange', hpv:'orange'};
+function colorOf(nome){
+  const k = diseaseKey(nome); if(COLOR_BY[k]) return COLOR_BY[k];
+  let h = 0; for(const c of nome||'') h = (h*31 + c.charCodeAt(0)) >>> 0;
+  return ['purple','blue','orange','lime'][h % 4];
 }
 
 /* ================= Dados (LocalStorage) ================= */
-const KEY = 'carteira-vacinacao.v1';
-const DOSES = ['1ª dose','2ª dose','3ª dose','Reforço','Dose única','Outra'];
-const COLS = ['1ª dose','2ª dose','3ª dose','Reforço'];
+const KEY = 'carteira-vacinacao.v2';
+const DOSES = ['1ª dose','2ª dose','3ª dose','Reforço','Dose única','Dose anual','Outra'];
 const CATALOGO = ['BCG','Covid-19','dT (difteria e tétano)','dTpa','Febre amarela','Hepatite A','Hepatite B','HPV','Influenza (gripe)',
   'Meningocócica ACWY','Meningocócica C','Pneumocócica 23','Poliomielite','Rotavírus','Tríplice viral (SCR)','Varicela'];
 const uid = () => Math.random().toString(36).slice(2,10);
@@ -415,22 +579,27 @@ function seed(){
   let t = Date.now() - 1e8; const s = o => ({...o, criadoEm: (t += 1e6)});
   return {
     records:[
-      s(r('Hepatite B','1ª dose','2023-01-10',{lote:'HB0921',unidade:'UBS Centro'})),
-      s(r('Hepatite B','2ª dose','2023-02-10',{lote:'HB0921',unidade:'UBS Centro'})),
-      s(r('Febre amarela','Dose única','2019-08-05',{fabricante:'Bio-Manguinhos',origem:'foto'})),
-      s(r('Covid-19','1ª dose','2021-06-15',{obs:'Fabricante não informado'})),
-      s(r('Covid-19','2ª dose','2021-09-15',{obs:'Fabricante não informado'})),
-      s(r('Covid-19','Reforço','2022-11-10',{obs:'Lote não informado'})),
-      s(r('dT (difteria e tétano)','Reforço','2015-06-03',{origem:'foto',status:'conferir',obs:'Lote não identificado na foto'})),
+      s(r('Hepatite B','1ª dose','2005-02-10',{lote:'HB05-0210',unidade:'UBS Centro'})),
+      s(r('Hepatite B','2ª dose','2005-03-12',{lote:'HB05-0312',unidade:'UBS Centro'})),
+      s(r('Hepatite B','3ª dose','2005-08-14',{lote:'HB05-0814',fabricante:'Butantan',comprovante:'comprovante-hb.jpg'})),
       s(r('Tríplice viral (SCR)','2ª dose','2001-01-20',{origem:'foto',status:'conferir',obs:'Data lida da foto, não confirmada'})),
-      s(r('Influenza (gripe)','1ª dose','2024-04-15',{unidade:'UBS Centro',obs:'Campanha 2024'})),
-      s(r('Hepatite B','3ª dose','2024-03-12',{lote:'AB1234',fabricante:'Butantan',comprovante:'comprovante-hb.jpg'}))
+      s(r('dT (difteria e tétano)','1ª dose','2012-04-05')),
+      s(r('dT (difteria e tétano)','2ª dose','2012-06-07')),
+      s(r('dT (difteria e tétano)','3ª dose','2012-10-09',{origem:'foto',status:'conferir',obs:'Lote não identificado na foto'})),
+      s(r('Febre amarela','Dose única','2018-03-22',{fabricante:'Bio-Manguinhos',origem:'foto'})),
+      s(r('Covid-19','1ª dose','2021-06-15',{obs:'Fabricante não informado'})),
+      s(r('Covid-19','2ª dose','2021-09-10')),
+      s(r('Covid-19','Reforço','2022-01-20',{obs:'Lote não informado'})),
+      s(r('HPV','Dose única','2024-09-12',{lote:'HP24-0917',origem:'foto',comprovante:'carteirinha-hpv.jpg'})),
+      s(r('Influenza (gripe)','Dose anual','2025-04-28',{unidade:'UBS Centro',obs:'Campanha 2025'})),
+      s(r('Meningocócica ACWY','1ª dose','2026-06-03',{unidade:'UBS Centro'}))
     ],
     reminders:[
-      {id:uid(),titulo:'Levar a carteirinha na unidade de saúde',data:'2027-01-14',vacina:'',obs:'',done:false},
-      {id:uid(),titulo:'Conferir data da 2ª dose da tríplice viral',data:'2027-02-02',vacina:'Tríplice viral (SCR)',obs:'',done:false},
-      {id:uid(),titulo:'Perguntar na unidade sobre a campanha de gripe',data:'2027-04-20',vacina:'Influenza (gripe)',obs:'',done:false},
-      {id:uid(),titulo:'Tomar vacina da gripe',data:'2024-04-15',vacina:'Influenza (gripe)',obs:'',done:true,doneAt:'2024-04-15'}
+      {id:uid(),titulo:'Levar a carteirinha na unidade de saúde',data:'2027-01-14',vacina:'',dose:'',obs:'',done:false},
+      {id:uid(),titulo:'Conferir data da 2ª dose da tríplice viral',data:'2027-02-02',vacina:'Tríplice viral (SCR)',dose:'',obs:'',done:false},
+      {id:uid(),titulo:'Perguntar na unidade sobre o reforço da dT',data:'2027-05-20',vacina:'dT (difteria e tétano)',dose:'Reforço',obs:'',done:false},
+      {id:uid(),titulo:'Perguntar na unidade sobre a 2ª dose',data:'2027-06-10',vacina:'Meningocócica ACWY',dose:'2ª dose',obs:'',done:false},
+      {id:uid(),titulo:'Tomar vacina da gripe',data:'2025-04-28',vacina:'Influenza (gripe)',dose:'',obs:'',done:true,doneAt:'2025-04-28'}
     ],
     ui:{collapsed:false}
   };
@@ -460,7 +629,10 @@ function vaccinesGrouped(list){
   [...list].sort((a,b)=>a.criadoEm-b.criadoEm).forEach(r => { if(!map.has(r.vacina)) map.set(r.vacina, []); map.get(r.vacina).push(r); });
   return [...map.entries()].map(([nome, recs]) => ({nome, recs: recs.sort((a,b)=>(a.data||'').localeCompare(b.data||''))}));
 }
-const colOf = r => r.dose==='Dose única' ? '1ª dose' : (COLS.includes(r.dose) ? r.dose : 'Reforço');
+const fmtS = iso => { if(!iso) return ''; const [y,m,d] = iso.split('-'); return `${d}/${m}/${y.slice(2)}`; };
+const userName = () => db.ui.nome || 'Pessoa Demo';
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('') || 'PD';
+const notYet = () => toast('Ainda não conectado: isso chega junto com o login.');
 
 let toastTimer;
 function toast(msg){
@@ -502,8 +674,9 @@ const NAV = [
   {h:'lembretes',t:'Lembretes',i:'bell'},
   {h:'unidades',t:'Unidades de saúde',i:'map-pin'}
 ];
-function routeName(){ return (location.hash.replace(/^#\/?/,'').split('?')[0]) || 'visao-geral'; }
-function activeNav(r){ return ({adicionar:'carteira','ler-foto':'carteira'})[r] || r; }
+function routeName(){ return (location.hash.replace(/^#\/?/,'').split('?')[0]) || 'inicio'; }
+const PUBLIC = ['inicio','criar-conta','entrar','privacidade'];
+function activeNav(r){ return ({adicionar:'carteira','ler-foto':'carteira',vacina:'carteira'})[r] || r; }
 function renderNav(){
   const r = activeNav(routeName()), n = pending().length, c = db.ui.collapsed;
   const sb = document.getElementById('sidebar');
@@ -512,8 +685,7 @@ function renderNav(){
     <div class="side-top"><span class="lbl">MENU</span>
       <button class="icon-btn sm" id="toggleSide" aria-label="${c?'Expandir menu':'Recolher menu'}" aria-expanded="${!c}">${icon(c?'panel-left-open':'panel-left-close')}</button></div>
     ${NAV.map(x=>`<a class="nav-item ${r===x.h?'active':''}" href="#/${x.h}" data-label="${x.t}" ${r===x.h?'aria-current="page"':''} ${c?`aria-label="${x.t}${x.h==='lembretes'&&n?`, ${n} pendentes`:''}"`:''}>
-      ${icon(x.i)}<span class="t">${x.t}</span>${x.h==='lembretes'&&n?`<span class="count">${n}</span><span class="dot"></span>`:''}</a>`).join('')}
-    <div class="side-bottom"><a class="nav-item ${r==='perfil'?'active':''}" href="#/perfil" data-label="Perfil">${icon('user')}<span class="t">Perfil</span></a></div>`;
+      ${icon(x.i)}<span class="t">${x.t}</span>${x.h==='lembretes'&&n?`<span class="count">${n}</span><span class="dot"></span>`:''}</a>`).join('')}`;
   document.getElementById('toggleSide').onclick = () => { db.ui.collapsed = !db.ui.collapsed; save(); renderNav(); document.getElementById('toggleSide').focus(); };
   document.getElementById('bottomNav').innerHTML = NAV.map(x=>`<a href="#/${x.h}" class="${r===x.h?'active':''}" ${r===x.h?'aria-current="page"':''}>${icon(x.i)}<span>${x.t==='Unidades de saúde'?'Unidades':x.t==='Minha carteira'?'Carteira':x.t}</span>${x.h==='lembretes'&&n?'<span class="dot"></span>':''}</a>`).join('');
 }
@@ -521,31 +693,155 @@ function renderNav(){
 /* ================= Telas ================= */
 const pages = {};
 
+/* ---- Site de abertura ---- */
+const brandLink = () => `<a class="brand" href="#/inicio" aria-label="Carteira — início"><span class="brand-mark">${icon('shield-check')}</span><span>Carteira</span></a>`;
+const lpFoot = () => `<footer class="lp-foot"><span>Projeto do curso Vibe Coding · Beatriz Matos</span>
+  <span><a href="https://github.com/bmattosc/carteira-vacinacao" target="_blank" rel="noopener">GitHub</a> · <a href="#/privacidade">Privacidade</a></span></footer>`;
+const scrollToId = id => document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'});
+const stk = (name, sm) => `<span class="stk ${sm?'sm':''}" aria-hidden="true">${illu(name)}</span>`;
+pages['inicio'] = () => `
+<div class="lp">
+  <header class="lp-nav">${brandLink()}
+    <button class="lnk" onclick="scrollToId('como-funciona')">Como funciona</button>
+    <button class="lnk" onclick="scrollToId('privacidade')">Privacidade</button>
+    <a class="btn sm" href="#/entrar">Entrar</a><a class="btn primary sm hide-sm" href="#/criar-conta">Criar conta</a></header>
+  <section class="lp-card lp-hero">
+    <div>
+      <div class="tags"><span class="pill">${icon('shield-check','sm')}Seus dados, só seus</span><span class="pill-ic" aria-hidden="true">${icon('circle-check','sm')}</span></div>
+      <h1>Sua carteirinha de vacinas, organizada.</h1>
+      <p>Registre as doses, veja tudo numa grade igual à de papel e crie lembretes. Leve e sem complicação.</p>
+      <div class="btns"><a class="btn primary" href="#/criar-conta">Criar conta grátis</a><a class="btn light" href="#/visao-geral">${icon('flask','sm')}Experimentar com dados de teste</a></div>
+    </div>
+    <img class="illu" src="assets/illustrations/mascote-abertura.png" alt="" width="800" height="600">
+  </section>
+  <div class="lp-steps" id="como-funciona">
+    <section class="lp-card lp-step purple"><span class="n">1</span>${stk('scanner-celular')}<h2>Registre do seu jeito</h2><p>Digite os dados ou envie a foto da carteirinha e preencha olhando a imagem. Nada é salvo sem você revisar.</p></section>
+    <section class="lp-card lp-step lime"><span class="n">2</span>${stk('carteira-vacinacao')}<h2>Veja como na de papel</h2><p>Cada bloco é uma vacina e cada casa é uma dose que você registrou.</p></section>
+    <section class="lp-card lp-step orange"><span class="n">3</span>${stk('lembrete-sino')}<h2>Lembretes que você cria</h2><p>Anote quando levar a carteirinha ou perguntar sobre uma campanha. O app não recomenda doses.</p></section>
+  </div>
+  <div class="lp-row a">
+    <section class="lp-card dark"><h2>Sua carteira vira um álbum</h2>
+      <div class="album" aria-hidden="true">${['hepatite-b','','covid','','meningite','','hpv','','influenza'].map(k=>k?`<span class="t">${illu('doenca-'+k)}</span>`:'<span class="e"></span>').join('')}</div>
+      <p>Doses, comprovantes e lembretes num lugar só. Os quadros vazios são só espaço livre, não doses pendentes.</p></section>
+    <section class="lp-card white"><h2>Marcos da sua carteira</h2>
+      <p class="muted" style="font-size:14px;margin:8px 0 0">Pequenas comemorações por manter a carteira organizada. Nunca por tomar ou deixar de tomar uma vacina.</p>
+      <div class="marcos">${[['#b4f01e','covid','Primeiro registro','Você começou a carteira.'],['#8b3cf6','hpv','Comprovante anexado','Foto ou PDF guardado.'],['#ff7a1a','meningite','Lembrete criado','Uma data a menos para lembrar.'],['#1f4bf2','tetano','Carteira revisada','Todos os registros revisados.']]
+        .map(([c,k,t,d])=>`<div><span class="ring" style="--rc:${c}">${illu('doenca-'+k)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
+  </div>
+  <div class="lp-row b" id="privacidade">
+    <section class="lp-card white"><div class="card-h">${stk('doenca-coqueluche')}<h2>O que o app não faz</h2></div>
+      <ul class="nope">${['Não é registro oficial e não substitui a carteirinha.','Não recomenda vacinas nem calcula intervalos.','A leitura automática da foto e a busca de unidades ainda não estão conectadas.','Na dúvida, confirme numa unidade de saúde.'].map(t=>`<li>${icon('info','sm')}${t}</li>`).join('')}</ul></section>
+    <section class="lp-card dark"><div class="card-h">${stk('privacidade')}<h2>Seus dados de saúde são seus</h2></div>
+      <p>Só você vê o que registra. Baixe ou apague a conta e todos os dados quando quiser. O modo de teste não envia nada: fica só no seu navegador.</p>
+      <a class="btn light sm" style="margin-top:20px" href="#/privacidade">Ler a política de privacidade</a></section>
+  </div>
+  <section class="lp-card lp-cta"><img class="illu" src="assets/illustrations/mascote-chamada.png" alt="" width="640" height="480">
+    <div><h2>Pronta(o) para organizar a sua carteira?</h2><p>Leva menos de um minuto para criar a conta. Ou experimente antes com vacinas fictícias.</p></div>
+    <div class="btns"><a class="btn light" href="#/criar-conta">Criar conta grátis</a><a class="btn onblue" href="#/visao-geral">${icon('flask','sm')}Experimentar</a></div></section>
+  ${lpFoot()}
+</div>`;
+pages['privacidade'] = () => `
+<div class="lp">
+  <header class="lp-nav">${brandLink()}<a class="btn sm" href="#/inicio">${icon('chevron-left','sm')}Voltar para o início</a></header>
+  <article class="card lp-doc" style="padding:40px;border-radius:32px">
+    <h1 style="font-size:40px">Privacidade</h1>
+    <p>Esta página descreve o que o protótipo faz hoje. Ela será completada quando as contas forem conectadas.</p>
+    <h2>Modo de teste</h2>
+    <p>Os registros, lembretes e o nome que você digita ficam só no armazenamento deste navegador (LocalStorage). Nada é enviado a um servidor. Imagens da carteirinha ficam só na tela e não são salvas.</p>
+    <h2>Contas</h2>
+    <p>A criação de conta e o login ainda não estão conectados. Nenhum e-mail ou senha digitado nas telas de conta é guardado ou enviado.</p>
+    <h2>Apagar os dados</h2>
+    <p>No Perfil, use “Apagar todos os dados” para remover tudo deste navegador.</p>
+  </article>
+  <div style="margin-top:32px">${lpFoot()}</div>
+</div>`;
+
+/* ---- Criar conta e entrar ---- */
+const authSide = () => `<aside class="auth-side">${brandLink()}
+  <img class="illu" src="assets/illustrations/mascote-conta.png" alt="" width="800" height="600">
+  <h1>Sua carteira, sempre com você.</h1>
+  <div class="benefs">
+    <div class="benef">${stk('scanner-celular',1)}<div><b>Registre pela foto</b><span>Você preenche olhando a imagem e revisa antes de salvar.</span></div></div>
+    <div class="benef">${stk('lembrete-sino',1)}<div><b>Lembretes seus</b><span>Datas que você escolhe, sem recomendação médica.</span></div></div>
+    <div class="benef">${stk('privacidade',1)}<div><b>Só você vê</b><span>Seus dados ficam protegidos na sua conta. Apague quando quiser.</span></div></div>
+  </div></aside>`;
+const pwField = (id, label, ph, hint, auto) => `<div class="field"><label for="${id}">${label}</label>
+  <div class="input-icon pw">${icon('lock','sm')}<input class="input" type="password" id="${id}" name="senha" placeholder="${ph}" autocomplete="${auto}" ${hint?`aria-describedby="${id}-h"`:''}>
+  <button type="button" class="icon-btn eye" aria-label="Mostrar senha" aria-pressed="false" onclick="togglePw(this)">${icon('eye','sm')}</button></div>
+  ${hint?`<span class="hint" id="${id}-h">${hint}</span>`:''}<span class="err" id="${id}-e"></span></div>`;
+const authNotice = () => `<div class="alert warn" id="authMsg" role="status" tabindex="-1" hidden style="margin:0">${icon('alert-triangle')}<p><strong>Contas ainda não conectadas</strong>Por enquanto nenhuma conta é criada e nada do que você digitou foi guardado. Você pode experimentar a carteira com dados de teste.</p></div>`;
+const authAlt = () => `<div class="or">ou</div><a class="btn wide" href="#/visao-geral">${icon('flask','sm')}Experimentar com dados de teste</a>`;
+pages['criar-conta'] = () => `<div class="auth">${authSide()}
+  <section class="auth-main"><a class="btn light back-btn" href="#/inicio">${icon('chevron-left','sm')}Voltar para o início</a>
+    <div class="auth-card"><h2 id="authT">Criar conta</h2><p class="lead">Seus registros ficam salvos na sua conta e abrem em qualquer aparelho.</p>
+      <form id="authForm" novalidate aria-labelledby="authT">
+        <div class="field"><label for="a-nome">Nome</label><div class="input-icon">${icon('user','sm')}<input class="input" id="a-nome" name="nome" placeholder="Como quer ser chamada(o)?" autocomplete="name"></div><span class="err">Informe como quer ser chamada(o).</span></div>
+        <div class="field"><label for="a-mail">E-mail</label><div class="input-icon">${icon('mail','sm')}<input class="input" type="email" id="a-mail" name="email" placeholder="voce@exemplo.com" autocomplete="email"></div><span class="err">Informe um e-mail válido, como voce@exemplo.com.</span></div>
+        ${pwField('a-senha','Senha','Mínimo de 8 caracteres','Use pelo menos 8 caracteres.','new-password')}
+        <div class="field"><label class="check"><input type="checkbox" name="aceite">Aceito guardar meus dados de vacinação.</label>
+          <span class="xs muted" style="margin-left:26px">Leia a <a href="#/privacidade">política de privacidade</a></span><span class="err">Para criar a conta, marque que aceita guardar seus dados.</span></div>
+        ${authNotice()}
+        <button class="btn primary wide" type="submit">Criar conta</button>
+      </form>
+      ${authAlt()}
+      <p class="auth-alt">Já tem conta?<a href="#/entrar">Entrar</a></p></div>
+  </section></div>`;
+pages['entrar'] = () => `<div class="auth">${authSide()}
+  <section class="auth-main"><a class="btn light back-btn" href="#/inicio">${icon('chevron-left','sm')}Voltar para o início</a>
+    <div class="auth-card"><h2 id="authT">Entrar</h2><p class="lead">Use o e-mail e a senha da sua conta.</p>
+      <form id="authForm" novalidate aria-labelledby="authT">
+        <div class="field"><label for="a-mail">E-mail</label><div class="input-icon">${icon('mail','sm')}<input class="input" type="email" id="a-mail" name="email" placeholder="voce@exemplo.com" autocomplete="email"></div><span class="err">Informe um e-mail válido, como voce@exemplo.com.</span></div>
+        ${pwField('a-senha','Senha','Sua senha','','current-password')}
+        <button type="button" class="btn ghost sm" style="align-self:flex-start;margin-top:-8px" onclick="forgotPw()">Esqueceu a senha?</button>
+        ${authNotice()}
+        <button class="btn primary wide" type="submit">Entrar</button>
+      </form>
+      ${authAlt()}
+      <p class="auth-alt">Ainda não tem conta?<a href="#/criar-conta">Criar conta</a></p></div>
+  </section></div>`;
+function togglePw(b){ const i = b.parentElement.querySelector('input'), show = i.type==='password';
+  i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', show); b.setAttribute('aria-label', show?'Ocultar senha':'Mostrar senha'); b.innerHTML = icon(show?'eye-off':'eye','sm'); }
+function forgotPw(){ toast('Ainda não conectado: a troca de senha chega junto com o login.'); }
+function mountAuth(){
+  const f = document.getElementById('authForm'); if(!f) return;
+  const signup = !!f.nome;
+  f.onsubmit = e => {
+    e.preventDefault(); let first = null;
+    const mark = (el, bad, msg) => { const fd = el.closest('.field'); fd.classList.toggle('invalid', bad); el.setAttribute('aria-invalid', bad);
+      if(msg){ fd.querySelector('.err').textContent = msg; } if(bad && !first) first = el; };
+    if(signup) mark(f.nome, !f.nome.value.trim());
+    mark(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()));
+    const pw = f.senha.value;
+    mark(f.senha, signup ? pw.length < 8 : !pw, signup ? 'A senha precisa ter pelo menos 8 caracteres.' : 'Informe a sua senha.');
+    if(signup) mark(f.aceite, !f.aceite.checked);
+    const msg = document.getElementById('authMsg');
+    if(first){ msg.hidden = true; first.focus(); return; }
+    f.senha.value = ''; msg.hidden = false; msg.focus();
+  };
+}
+
 /* ---- Visão geral ---- */
 pages['visao-geral'] = () => {
   const R = db.records, conferir = R.filter(r=>r.status==='conferir').length, foto = R.filter(r=>r.origem==='foto').length;
   const comp = R.filter(r=>r.comprovante).length, pend = pending();
-  const h = new Date().getHours(), saud = h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
   const recent = [...R].sort((a,b)=>b.criadoEm-a.criadoEm).slice(0,3);
   return `
-  <div class="page-head">
-    <div><h1>${saud}, Pessoa Demo</h1><p class="lead">Você tem ${R.length} ${R.length===1?'dose registrada':'doses registradas'}${conferir?` e ${conferir} ${conferir===1?'registro aguardando':'registros aguardando'} revisão`:''}.</p></div>
-    <div class="row"><a class="btn" href="#/ler-foto">${icon('camera','sm')}Ler carteirinha</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div>
-  </div>
-  <div class="hero">
-    ${illu('carimbo')}
-    <div class="txt"><strong>Dados fictícios</strong><p>Este protótipo usa dados de demonstração salvos só neste navegador. Nenhum registro aqui é oficial.</p></div>
-  </div>
+  <h1 class="sr-only">Visão geral</h1>
   <div class="stats">
     <a class="stat" href="#/carteira"><div class="top">Doses registradas<span class="ic">${icon('syringe','sm')}</span></div><div class="num">${R.length}<small>registros</small></div><div class="foot">${foto} com origem “lido da foto”</div></a>
     <a class="stat" href="#/carteira?view=lista"><div class="top">Comprovantes<span class="ic">${icon('paperclip','sm')}</span></div><div class="num">${comp}<small>anexados</small></div><div class="foot">${R.length-comp} registros sem comprovante</div></a>
     <a class="stat" href="#/lembretes"><div class="top">Lembretes ativos<span class="ic">${icon('bell','sm')}</span></div><div class="num">${pend.length}<small>pendentes</small></div><div class="foot">${pend[0]?'Próximo em '+fmt(pend[0].data):'Nenhum pendente'}</div></a>
-    <a class="stat dark" href="#/carteira?status=conferir"><div class="top">Aguardando revisão<span class="ic">${icon('alert-triangle','sm')}</span></div><div class="num">${conferir}<small>registros</small></div><div class="foot">Confira os dados na sua carteira</div></a>
+    <a class="stat dark" href="#/carteira?status=conferir&view=lista"><div class="top">Aguardando revisão<span class="ic">${icon('alert-triangle','sm')}</span></div><div class="num">${conferir}<small>registros</small></div><div class="foot">Confira os dados na sua carteira</div></a>
+  </div>
+  <div class="shortcuts">
+    <a class="sc lime" href="#/adicionar">${illu('carteira-vacinacao')}<div><h2>Adicionar vacina</h2><p>Digite os dados que estão na carteirinha.</p><span class="btn sm">${icon('arrow-right','sm')}Adicionar vacina</span></div></a>
+    <a class="sc purple" href="#/ler-foto">${illu('scanner-celular')}<div><h2>Ler carteirinha</h2><p>Envie a foto e confira os dados antes de salvar.</p><span class="btn sm">${icon('arrow-right','sm')}Ler carteirinha</span></div></a>
+    <a class="sc orange" href="#/lembretes">${illu('lembrete-sino')}<div><h2>Próximos lembretes</h2><p>${pend.length ? `${pend.length} ${pend.length===1?'pendente':'pendentes'}. O próximo é em ${fmt(pend[0].data)}.` : 'Nenhum lembrete pendente.'}</p><span class="btn sm">${icon('arrow-right','sm')}Ver lembretes</span></div></a>
   </div>
   <div class="grid-dash" style="margin-bottom:16px">
     <section class="card">
       <div class="card-head"><div><h2>Próximos lembretes</h2><p class="muted">Lembretes criados por você</p></div><a class="btn ghost sm" href="#/lembretes">Ver lembretes</a></div>
-      ${pend.length ? pend.slice(0,3).map(remItem).join('') : `<div class="empty">${illu('germe')}<h3>Nenhum lembrete pendente</h3><p class="muted">Crie um lembrete para não esquecer de levar a carteirinha ou conferir uma data.</p></div>`}
+      ${pend.length ? pend.slice(0,3).map(remItem).join('') : `<div class="empty">${illu('lembrete-sino')}<h3>Nenhum lembrete pendente</h3><p class="muted">Crie um lembrete para não esquecer de levar a carteirinha ou conferir uma data.</p></div>`}
     </section>
     <section class="card">
       <div class="card-head"><div><h2>Unidades de saúde</h2><p class="muted">Encontre uma unidade perto de você</p></div><a class="btn ghost sm" href="#/unidades">Ver todas</a></div>
@@ -557,7 +853,7 @@ pages['visao-geral'] = () => {
   </div>
   <section class="card">
     <div class="card-head"><div><h2>Histórico recente</h2><p class="muted">Últimos registros adicionados à carteira</p></div><a class="btn ghost sm" href="#/carteira">Ver minha carteira</a></div>
-    ${recent.length ? recordsTable(recent) : `<div class="empty">${illu('medalha')}<h3>Nenhum registro ainda</h3><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div>`}
+    ${recent.length ? recordsTable(recent) : `<div class="empty">${illu('carteira-vacinacao')}<h3>Nenhum registro ainda</h3><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div>`}
   </section>`;
 };
 let geoOn = false;
@@ -605,7 +901,7 @@ function recordsTable(list){
   return `<div class="table-wrap"><table>
     <thead><tr><th>Vacina</th><th>Aplicação</th><th>Dose</th><th class="hide-m">Origem</th><th>Status</th><th><span class="sr-only">Ações</span></th></tr></thead>
     <tbody>${list.map(r=>`<tr>
-      <td><div style="display:flex;gap:10px;align-items:center">${medal(r.vacina,24)}<div><div>${esc(r.vacina)}</div><div class="sub">${esc(detalhe(r))||'&nbsp;'}</div></div></div></td>
+      <td><div style="display:flex;gap:12px;align-items:center">${dIllu(r.vacina,'dz')}<div><div><a href="#/vacina?n=${encodeURIComponent(r.vacina)}">${esc(r.vacina)}</a></div><div class="sub">${esc(detalhe(r))||'&nbsp;'}</div></div></div></td>
       <td>${r.data?fmt(r.data):'<span class="sub">Não informada</span>'}</td><td>${esc(r.dose)}</td><td class="hide-m">${origemTxt(r)}</td><td>${statusBadge(r)}</td>
       <td style="text-align:right"><button class="icon-btn sm" data-menu aria-label="Mais ações para ${esc(r.vacina)}, ${esc(r.dose)}" onclick="recMenu(this,'${r.id}')">${icon('more')}</button></td></tr>`).join('')}
     </tbody></table></div>`;
@@ -628,8 +924,8 @@ pages['carteira'] = () => {
   const filtered = db.records.filter(r => (!ql || r.vacina.toLowerCase().includes(ql) || (r.lote||'').toLowerCase().includes(ql)) && (st==='todos' || r.status===st));
   const groups = vaccinesGrouped(filtered);
   const empty = !db.records.length
-    ? `<div class="card empty">${illu('medalha')}<h3>Sua carteira ainda está vazia</h3><p class="muted">Adicione a primeira vacina digitando os dados ou lendo uma foto da carteirinha.</p><div class="row" style="justify-content:center;margin-top:8px"><a class="btn" href="#/ler-foto">${icon('camera','sm')}Ler carteirinha</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div></div>`
-    : `<div class="card empty">${illu('virus')}<h3>Nenhuma vacina encontrada</h3><p class="muted">Tente outro nome, sigla ou lote, ou limpe os filtros.</p><a class="btn" href="#/carteira">Limpar filtros</a></div>`;
+    ? `<div class="card empty">${illu('carteira-vacinacao')}<h3>Sua carteira ainda está vazia</h3><p class="muted">Adicione a primeira vacina digitando os dados ou lendo uma foto da carteirinha.</p><div class="row" style="justify-content:center;margin-top:8px"><a class="btn" href="#/ler-foto">${icon('camera','sm')}Ler carteirinha</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div></div>`
+    : `<div class="card empty">${illu('microrganismo-busca')}<h3>Nenhuma vacina encontrada</h3><p class="muted">Tente outro nome, sigla ou lote, ou limpe os filtros.</p><a class="btn" href="#/carteira">Limpar filtros</a></div>`;
   return `
   <div class="page-head">
     <div><h1>Minha carteira</h1><p class="lead">Suas vacinas organizadas como na carteirinha de papel.</p></div>
@@ -646,45 +942,113 @@ pages['carteira'] = () => {
         <option value="todos">Todos</option><option value="registrado" ${st==='registrado'?'selected':''}>Registrado</option><option value="conferir" ${st==='conferir'?'selected':''}>Precisa conferir</option></select></div>
     </form>
   </div>
-  ${!groups.length ? empty : walletView==='lista' ? recordsTable([...filtered].sort((a,b)=>(b.data||'').localeCompare(a.data||''))) : walletGrid(groups)}
+  ${!groups.length ? empty : walletView==='lista' ? recordsTable([...filtered].sort((a,b)=>(b.data||'').localeCompare(a.data||''))) : pile(groups)}
   ${groups.length && walletView==='carteira' ? `<div class="legend">
-    <div class="items"><span class="it"><span class="stamp">Registrado</span>Dose que você adicionou (não é registro oficial)</span>
-      <span class="it"><span class="stamp warn">Conferir</span>Lida da foto ou com dados incompletos</span>
-      <span class="it">${medal('Febre amarela',22)}Medalhas identificam a vacina, não indicam esquema completo</span></div>
-    <span class="muted">${groups.length} ${groups.length===1?'vacina':'vacinas'} · dados fictícios</span></div>` : ''}`;
+    <div class="items"><span class="it"><span class="sw" style="background:#1f4bf2"></span>Dose registrada</span>
+      <span class="it"><span class="sw" style="background:#dfe5ff;outline:1.5px dashed #1f4bf2;outline-offset:-2px"></span>Próxima dose: lembrete que você criou</span>
+      <span class="it"><span class="sw" style="background:#fff6e5;border:1px solid #e8a317"></span>Precisa conferir</span>
+      <span class="it"><span class="sw" style="border:1.5px dashed var(--color-border-strong)"></span>Espaço livre</span></div>
+    <span class="muted">O tamanho de cada bloco vem do que você registra. O app não calcula doses nem datas.</span></div>` : ''}`;
 };
-function walletCell(recs, vacina, col, mobile){
-  const lbl = mobile ? `<span class="lbl-dose">${col}</span>` : '';
-  if(!recs.length) return `<a class="cell empty-cell" href="#/adicionar?vacina=${encodeURIComponent(vacina)}&dose=${encodeURIComponent(col)}" aria-label="Adicionar ${esc(col)} de ${esc(vacina)}">${lbl}<span class="lbl">Sem registro</span><span class="add">${icon('plus','sm')}Adicionar</span></a>`;
-  const r = recs[recs.length-1];
-  return `<a class="cell" href="#/adicionar?id=${r.id}" aria-label="${esc(vacina)}, ${esc(r.dose)}, ${r.data?fmt(r.data):'data não informada'}. Editar">
-    ${lbl}<span class="stamp ${r.status==='conferir'?'warn':''}">${r.status==='conferir'?'Conferir':'Registrado'}</span>
-    <span class="date">${r.data?fmt(r.data):'Data não informada'}</span><span class="det">${esc(detalhe(r))||(r.dose==='Dose única'?'Dose única':'&nbsp;')}</span>
-    ${recs.length>1?`<span class="more">+${recs.length-1} ${recs.length-1===1?'registro':'registros'}</span>`:''}</a>`;
+const bp = () => window.matchMedia('(max-width:520px)').matches ? 's' : window.matchMedia('(max-width:860px)').matches ? 'm' : 'l';
+const remsOf = nome => pending().filter(x=>x.vacina===nome);
+const shortName = (nome, mob) => mob ? nome.replace(/\s*\(.*\)\s*/,'') : nome;
+function blockCells(g, max){
+  let cells = [...g.recs.map(r=>({k:r.status==='conferir'?'warn':'reg', dose:r.dose, data:r.data})),
+               ...remsOf(g.nome).map(x=>({k:'next', dose:x.dose||'', data:x.data}))];
+  if(cells.length > max){ const extra = cells.length - max + 1; cells = cells.slice(0, max-1).concat({k:'more', n:extra}); }
+  return cells;
 }
-function vacHead(g){
-  const det = g.recs.length===1 && g.recs[0].dose==='Dose única' ? 'Dose única' : `${g.recs.length} ${g.recs.length===1?'dose registrada':'doses registradas'}`;
-  return `<div class="vac">${medal(g.nome,44)}<div><div class="nm">${esc(g.nome)}</div><div class="dt">${det}</div></div></div>`;
+function blockHTML(g, n, link=true){
+  const mob = bp()!=='l', [bg,fg] = PALETTE[colorOf(g.nome)], cells = blockCells(g, n-1);
+  const d = iso => iso ? (mob ? fmtS(iso) : fmt(iso)) : 'Sem data';
+  const cell = c => c.k==='more' ? `<span class="bc"><b>+${c.n}</b><span>${c.n===1?'registro':'registros'}</span></span>`
+    : c.k==='next' ? `<span class="bc next">${c.dose?`<span>${esc(c.dose)}</span>`:''}<span class="lb">Lembrete</span><b>${d(c.data)}</b></span>`
+    : `<span class="bc ${c.k}">${icon(c.k==='warn'?'alert-triangle':'check','sm')}<span>${esc(c.dose)}</span>${c.k==='warn'?'<span class="lb">Conferir</span>':''}<b>${d(c.data)}</b></span>`;
+  const n2 = g.recs.length, nr = remsOf(g.nome).length;
+  const label = `${g.nome}: ${n2} ${n2===1?'dose registrada':'doses registradas'}${nr?`, ${nr} ${nr===1?'lembrete':'lembretes'}`:''}. Ver detalhes`;
+  const inner = `<span class="bc nm"><span class="av">${dIllu(g.nome)}</span><span>${esc(shortName(g.nome, mob))}</span></span>${cells.map(cell).join('')}`;
+  const st = `--c:${cells.length+1};--bc:${bg};--bt:${fg}`;
+  return link ? `<a class="blk" href="#/vacina?n=${encodeURIComponent(g.nome)}" style="${st}" aria-label="${esc(label)}">${inner}</a>`
+              : `<div class="blk" style="${st}" role="img" aria-label="${esc(label.replace('. Ver detalhes',''))}">${inner}</div>`;
 }
-function walletGrid(groups){
-  const desk = `<div class="wallet" role="table" aria-label="Carteira de vacinação">
-    <div class="wrow whead" role="row"><div role="columnheader">Vacina</div>${COLS.map(c=>`<div role="columnheader">${c}</div>`).join('')}<div role="columnheader">Histórico</div></div>
-    ${groups.map((g,gi)=>`<div class="wrow" role="row">${vacHead(g)}
-      ${COLS.map(c=>walletCell(g.recs.filter(r=>colOf(r)===c), g.nome, c)).join('')}
-      <div class="hist"><button class="icon-btn outline" aria-label="Ver todas as doses de ${esc(g.nome)}" onclick="historyDialog(${gi})">${icon('chevron-right')}</button></div></div>`).join('')}
+function pile(groups){
+  const n = ({s:4, m:5, l:9})[bp()];
+  const first = g => g.recs.find(r=>r.data)?.data || '9999';
+  const rows = [];
+  [...groups].sort((a,b)=>first(a).localeCompare(first(b))).forEach(g => {
+    const c = Math.min(1 + g.recs.length + remsOf(g.nome).length, n);
+    let row = rows.find(r => r.used + c <= n);
+    if(!row){ row = {used:0, items:[]}; rows.push(row); }
+    row.items.push(blockHTML(g, n)); row.used += c;
+  });
+  return `<section class="card pile-card" aria-label="Carteira em blocos">
+    <p class="pile-cap">${icon('arrow-up','sm')}Mais recente</p>
+    <div class="pile" style="--n:${n}">${rows.slice().reverse().map(r=>`<div class="prow">${r.items.join('')}${'<span class="free" aria-hidden="true"></span>'.repeat(n-r.used)}</div>`).join('')}</div>
+    <div class="pile-floor"></div>
+    <p class="pile-cap" style="margin:0">Mais antigo · cada bloco é uma vacina, empilhada pela data da primeira dose</p></section>`;
+}
+
+/* ---- Detalhes da imunização ---- */
+const VAC_INFO = {
+  hpv: {sub:'Vacina contra o papilomavírus humano',
+    vacina:'Vacina HPV quadrivalente, disponível no SUS. Protege contra os tipos 6, 11, 16 e 18 do papilomavírus humano.',
+    doenca:'O HPV é um vírus transmitido principalmente pelo contato sexual. Muitas infecções somem sozinhas, mas alguns tipos causam verrugas genitais e cânceres, como o de colo do útero, ânus, pênis e garganta.',
+    doses:[['9 a 14 anos','Dose única.'],['Imunossuprimidos, de 9 a 45 anos','3 doses, com prescrição médica: a 2ª dois meses depois da 1ª e a 3ª seis meses depois da 1ª.'],['Tomar de novo','Não há dose de reforço no calendário atual.']],
+    fonte:['Ministério da Saúde, nota técnica da dose única do HPV (abril de 2024)','https://familia.sbim.org.br/images/files/notas-tecnicas/ms-svsa-dpni-cgici-nt-hpv-dose-unica-240402.pdf'],
+    extra:'O calendário pode mudar e há outros grupos com esquema próprio: confirme numa unidade de saúde.'},
+  'hepatite-b': {sub:'Vacina hepatite B (recombinante)',
+    vacina:'Vacina hepatite B (recombinante), disponível no SUS para todas as pessoas não vacinadas, de qualquer idade. Também protege contra a hepatite D.',
+    doenca:'A hepatite B é causada por um vírus que ataca o fígado. Passa por relação sexual, sangue contaminado e da mãe para o bebê. Costuma não dar sintomas e, sem tratamento, pode levar a cirrose e câncer de fígado.',
+    doses:[['Adultos sem esquema completo','3 doses: a 2ª um mês depois da 1ª e a 3ª seis meses depois da 1ª.'],['Bebês','Uma dose ao nascer e mais três na vacina pentavalente, aos 2, 4 e 6 meses.'],['Tomar de novo','O calendário não prevê reforço para quem completou as 3 doses.']],
+    fonte:['Ministério da Saúde, Calendário Nacional de Vacinação 2026 (adulto)','https://www.gov.br/saude/pt-br/composicao/svsa/pni/calendario-tecnico/calendario-tecnico-nacional-de-vacinacao-adulto'],
+    extra:'O calendário pode mudar e há esquemas especiais para alguns grupos: confirme numa unidade de saúde.'}
+};
+pages['vacina'] = () => {
+  const nome = qs().get('n') || '';
+  const recs = db.records.filter(r=>r.vacina===nome).sort((a,b)=>(a.data||'9999').localeCompare(b.data||'9999'));
+  if(!recs.length) return `<a class="back" href="#/carteira">${icon('chevron-left','sm')}Minha carteira</a>
+    <div class="card empty">${illu('microrganismo-busca')}<h3>Vacina não encontrada</h3><p class="muted">Ela pode ter sido excluída desta carteira.</p><a class="btn" href="#/carteira">Voltar para a carteira</a></div>`;
+  const rems = remsOf(nome), info = VAC_INFO[diseaseKey(nome)], last = recs.filter(r=>r.data).pop();
+  const hist = [...recs].sort((a,b)=>a.criadoEm-b.criadoEm);
+  const dia = t => { const d = new Date(t); return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; };
+  const doseCard = r => `<article class="card dose">
+      <div class="dose-top"><span class="ok-dot ${r.status==='conferir'?'warn':''}">${icon(r.status==='conferir'?'alert-triangle':'check','sm')}</span><h3>${esc(r.dose)}</h3><span class="spacer"></span>${statusBadge(r)}</div>
+      <dl class="dose-f"><div><dt>Data de aplicação</dt><dd>${r.data?fmt(r.data):'Não informada'}</dd></div><div><dt>Lote</dt><dd>${esc(r.lote)||'Não informado'}</dd></div><div><dt>Local</dt><dd>${esc(r.unidade)||'Não informado'}</dd></div></dl>
+      ${r.comprovante?`<div class="comp">${illu('carteira-vacinacao')}<div><b>${r.origem==='foto'?'Foto da carteirinha':'Comprovante'}</b><span class="xs muted">${esc(r.comprovante)} · ${r.origem==='foto'?'você revisou os dados':'anexado por você'}</span></div></div>`:''}
+      ${r.obs||r.fabricante?`<p class="small muted" style="margin:0 0 14px">${esc([r.fabricante,r.obs].filter(Boolean).join(' · '))}</p>`:''}
+      <div class="row"><a class="btn sm" href="#/adicionar?id=${r.id}">Editar dose</a>${r.status==='conferir'?`<button class="btn sm" onclick="markOk('${r.id}')">${icon('check','sm')}Marcar como conferido</button>`:''}</div></article>`;
+  const remCard = x => `<article class="card dose">
+      <div class="dose-top"><span class="ok-dot next">${icon('clock','sm')}</span><h3>${esc(x.dose||x.titulo)}</h3><span class="spacer"></span><span class="badge accent">Lembrete</span></div>
+      <dl class="dose-f"><div><dt>Data do lembrete</dt><dd>${fmt(x.data)}</dd></div><div style="grid-column:span 2"><dt>Lembrete</dt><dd>${esc(x.titulo)}</dd></div></dl>
+      <p class="xs muted" style="margin:0 0 14px">Data escolhida por você. O app não calcula a próxima dose.</p>
+      <a class="btn sm" href="#/lembretes?edit=${x.id}">Editar lembrete</a></article>`;
+  return `
+  <a class="back" href="#/carteira">${icon('chevron-left','sm')}Minha carteira</a>
+  <div class="page-head"><div><h1>${esc(nome)}</h1><p class="lead">${info?info.sub+' · ':''}registrada por você</p></div>
+    <div class="row"><a class="btn" href="#/adicionar?vacina=${encodeURIComponent(nome)}">${icon('plus','sm')}Adicionar dose</a><button class="btn ghost" onclick="delVac()">${icon('trash','sm')}Excluir</button></div></div>
+  <section class="card sum">${blockHTML({nome,recs}, ({s:4,m:5,l:9})[bp()], false)}
+    <div class="nums"><div><b>${recs.length}</b><span>${recs.length===1?'dose registrada':'doses registradas'}</span></div>
+      <div><b>${rems.length}</b><span>${rems.length===1?'lembrete ativo':'lembretes ativos'}</span></div>
+      <div><b>${last?fmt(last.data):'—'}</b><span>última dose</span></div></div></section>
+  ${info?`<section class="card about"><div class="about-h"><span class="av">${dIllu(nome)}</span><div><h2>Sobre a vacina e a doença</h2><p class="muted" style="margin:0">Informação geral do calendário do SUS. Não é uma orientação para o seu caso.</p></div></div>
+    <div class="about-cols"><div><h4>A vacina</h4><p>${info.vacina}</p></div><div><h4>A doença</h4><p>${info.doenca}</p></div>
+      <div><h4>Quantas doses e quando</h4>${info.doses.map(([t,d])=>`<p><strong style="font-weight:600">${t}</strong><br>${d}</p>`).join('')}</div></div>
+    <p class="src">Fonte: <a href="${info.fonte[1]}" target="_blank" rel="noopener">${info.fonte[0]}</a>. ${info.extra}</p></section>`:''}
+  <div class="grid-2">
+    <section><h2 style="margin-bottom:12px">Doses</h2>${recs.map(doseCard).join('')}${rems.map(remCard).join('')}
+      <a class="btn ghost" style="margin-top:12px" href="#/adicionar?vacina=${encodeURIComponent(nome)}">${icon('plus','sm')}Adicionar outra dose</a></section>
+    <aside class="stack">
+      <section class="card"><h3 style="margin-bottom:12px">Histórico do registro</h3>${hist.map(r=>`<div class="ev"><span class="xs">${dia(r.criadoEm)}</span><p>${esc(r.dose)} ${r.origem==='foto'?'lida da foto, revisada por você':'registrada por você'}</p></div>`).join('')}</section>
+      <div class="alert" style="margin:0">${icon('info')}<p><strong>Registro feito por você</strong>Não é um registro oficial e não substitui a carteirinha. Na dúvida, confirme numa unidade de saúde.</p></div>
+    </aside>
   </div>`;
-  const mob = `<div class="vcards">${groups.map((g,gi)=>`<div class="vcard"><div class="vac" style="justify-content:space-between"><div style="display:flex;gap:12px;align-items:center">${medal(g.nome,40)}<div><div class="nm">${esc(g.nome)}</div><div class="dt">${g.recs.length} ${g.recs.length===1?'registro':'registros'}</div></div></div>
-      <button class="icon-btn outline sm" aria-label="Ver todas as doses de ${esc(g.nome)}" onclick="historyDialog(${gi})">${icon('chevron-right')}</button></div>
-      <div class="doses">${COLS.map(c=>walletCell(g.recs.filter(r=>colOf(r)===c), g.nome, c, true)).join('')}</div></div>`).join('')}</div>`;
-  window._groups = groups;
-  return desk + mob;
-}
-function historyDialog(gi){
-  const g = window._groups[gi];
-  dialog(`<div style="display:flex;gap:14px;align-items:center;margin-bottom:8px">${medal(g.nome,40)}<div><h2 style="margin:0">${esc(g.nome)}</h2><p class="muted" style="margin:0">Todas as doses que você registrou</p></div></div>
-    <div class="summary">${g.recs.map(r=>`<div><span><strong style="font-weight:500">${esc(r.dose)}</strong><br><span class="muted">${esc(detalhe(r))||origemTxt(r)}</span></span>
-      <span style="text-align:right">${r.data?fmt(r.data):'Sem data'}<br>${statusBadge(r)}</span></div>`).join('')}</div>
-    <div class="actions"><button class="btn" data-close>Fechar</button><a class="btn primary" href="#/adicionar?vacina=${encodeURIComponent(g.nome)}" onclick="closeDialog()">${icon('plus','sm')}Adicionar dose</a></div>`);
+};
+function markOk(id){ const r = db.records.find(x=>x.id===id); if(!r) return; r.status='registrado'; save(); toast('Registro conferido por você.'); render(); }
+function delVac(){
+  const nome = qs().get('n'), n = db.records.filter(r=>r.vacina===nome).length;
+  confirmDelete('Excluir vacina?', `${nome} e ${n===1?'a dose registrada':'as '+n+' doses registradas'} serão removidas deste navegador.`, () => {
+    db.records = db.records.filter(r=>r.vacina!==nome); save(); toast('Vacina excluída.'); go('#/carteira'); });
 }
 function setView(v){ walletView = v; const p = qs(); p.set('view', v); history.replaceState(null,'','#/carteira?'+p); render(); }
 let filterTimer;
@@ -785,7 +1149,7 @@ pages['ler-foto'] = () => {
   <div class="steps">${step(1,'Enviar imagem')}<span class="step-line"></span>${step(2,'Revisar dados')}<span class="step-line"></span>${step(3,'Confirmar e salvar')}</div>
   <div class="alert warn">${icon('alert-triangle')}<p><strong>Leitura automática ainda não conectada</strong>A imagem fica só na tela, não é enviada nem salva. Por enquanto você preenche os campos olhando a foto. Quando o OCR for integrado, os campos chegarão pré-preenchidos e continuarão exigindo a sua revisão.</p></div>
   ${!foto.img ? `<div class="card"><label class="drop" id="fdrop" for="fimg" style="padding:40px 16px">
-      ${illu('carimbo')}<strong style="font-weight:500">Arraste a foto da carteirinha</strong><span class="xs muted">ou selecione do computador · JPG ou PNG até 10 MB</span>
+      ${illu('scanner-celular')}<strong style="font-weight:500">Arraste a foto da carteirinha</strong><span class="xs muted">ou selecione do computador · JPG ou PNG até 10 MB</span>
       <span class="btn primary sm">${icon('upload','sm')}Selecionar imagem</span></label>
       <input type="file" id="fimg" accept="image/jpeg,image/png" class="sr-only"></div>`
   : `<div class="grid-2" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">
@@ -890,7 +1254,7 @@ pages['lembretes'] = () => {
   const pend = pending(), done = db.reminders.filter(r=>r.done).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
   const list = remTab==='pend' ? pend : done;
   const vacs = [...new Set(db.records.map(r=>r.vacina))];
-  const e = edit || {titulo:'',data:'',vacina:'',obs:''};
+  const e = edit || {titulo:'',data:'',vacina:'',dose:'',obs:''};
   return `
   <div class="page-head"><div><h1>Lembretes</h1><p class="lead">Lembretes que você criou. Eles não são recomendações médicas.</p></div><button class="btn primary" onclick="document.getElementById('r-t').focus()">${icon('plus','sm')}Novo lembrete</button></div>
   <div class="grid-2">
@@ -898,7 +1262,7 @@ pages['lembretes'] = () => {
       <div class="tabs" role="tablist" style="margin-bottom:16px">
         <button class="tab ${remTab==='pend'?'active':''}" role="tab" aria-selected="${remTab==='pend'}" onclick="remTab='pend';render()">Pendentes<span class="n">${pend.length}</span></button>
         <button class="tab ${remTab==='done'?'active':''}" role="tab" aria-selected="${remTab==='done'}" onclick="remTab='done';render()">Concluídos<span class="n">${done.length}</span></button></div>
-      ${list.length ? list.map(remItem).join('') : `<div class="card empty">${illu(remTab==='pend'?'germe':'medalha')}<h3>${remTab==='pend'?'Nenhum lembrete pendente':'Nenhum lembrete concluído'}</h3><p class="muted">${remTab==='pend'?'Use o formulário para criar um lembrete.':'Os lembretes marcados como concluídos aparecem aqui.'}</p></div>`}
+      ${list.length ? list.map(remItem).join('') : `<div class="card empty">${illu(remTab==='pend'?'lembrete-sino':'calendario')}<h3>${remTab==='pend'?'Nenhum lembrete pendente':'Nenhum lembrete concluído'}</h3><p class="muted">${remTab==='pend'?'Use o formulário para criar um lembrete.':'Os lembretes marcados como concluídos aparecem aqui.'}</p></div>`}
     </div>
     <form class="card" id="remForm" novalidate>
       <h2>${edit?'Editar lembrete':'Novo lembrete'}</h2><p class="muted" style="margin:2px 0 16px">Campos com “(obrigatório)” são necessários</p>
@@ -906,6 +1270,7 @@ pages['lembretes'] = () => {
         <div class="field"><label for="r-t">Título (obrigatório)</label><input class="input" id="r-t" name="titulo" value="${esc(e.titulo)}" placeholder="Ex.: Levar a carteirinha na unidade"><span class="hint">Ex.: levar comprovante, perguntar sobre campanha.</span><span class="err">Informe um título.</span></div>
         <div class="field"><label for="r-d">Data (obrigatório)</label><input class="input" type="date" id="r-d" name="data" value="${esc(e.data)}"><span class="hint">Lembretes podem ter datas futuras.</span><span class="err">Informe a data.</span></div>
         <div class="field"><label for="r-v">Vacina relacionada</label><select class="input" id="r-v" name="vacina"><option value="">Nenhuma</option>${vacs.map(v=>`<option ${e.vacina===v?'selected':''}>${esc(v)}</option>`).join('')}</select><span class="hint">Opcional. Escolha um registro da sua carteira.</span></div>
+        <div class="field"><label for="r-dz">Dose</label><select class="input" id="r-dz" name="dose"><option value="">Nenhuma</option>${DOSES.map(d=>`<option ${e.dose===d?'selected':''}>${d}</option>`).join('')}</select><span class="hint">Opcional. Aparece no bloco da vacina como próxima dose.</span></div>
         <div class="field"><label for="r-o">Observações</label><input class="input" id="r-o" name="obs" value="${esc(e.obs)}" placeholder="Ex.: levar documento com foto"><span class="hint">Opcional.</span></div>
       </div>
       <div class="row" style="justify-content:flex-end;margin-top:20px">${edit?`<a class="btn" href="#/lembretes">Cancelar</a>`:`<button type="reset" class="btn">Limpar</button>`}<button class="btn primary" type="submit">${icon('check','sm')}${edit?'Salvar alterações':'Salvar lembrete'}</button></div>
@@ -960,38 +1325,60 @@ function mountUnidades(){
 
 /* ---- Perfil ---- */
 pages['perfil'] = () => `
-  <div class="page-head"><div><h1>Perfil</h1><p class="lead">Este protótipo não tem login. Os dados ficam só neste navegador.</p></div></div>
+  <div class="page-head"><div><h1>Perfil</h1><p class="lead">Sua conta, o seu acesso e os seus dados.</p></div></div>
+  <div class="alert warn">${icon('alert-triangle')}<p><strong>Login ainda não conectado</strong>Os dados da conta são fictícios. Trocar senha e excluir conta passam a funcionar quando o login for integrado.</p></div>
+  <section class="card prof-head"><span class="avatar lg">${esc(initials(userName()))}</span><div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">pessoa.demo@exemplo.com</p></div>
+    <span class="spacer"></span><span class="badge ok">Conta ativa</span><a class="btn" href="#/inicio">Sair da conta</a></section>
   <div class="grid-2">
-    <section class="card">
-      <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><span class="avatar" style="width:56px;height:56px;font-size:18px">PD</span><div><h2>Pessoa Demo</h2><p class="muted" style="margin:0">Perfil fictício de demonstração</p></div></div>
-      <dl class="summary"><div><dt>Doses registradas</dt><dd style="margin:0">${db.records.length}</dd></div><div><dt>Lembretes</dt><dd style="margin:0">${db.reminders.length}</dd></div><div><dt>Onde ficam os dados</dt><dd style="margin:0">LocalStorage deste navegador</dd></div></dl>
-    </section>
-    <aside class="card stack">
-      <div><h3>Gerenciar dados</h3><p class="small muted" style="margin:4px 0 0">Útil para apresentar o protótipo do zero.</p></div>
-      <button class="btn" onclick="resetDemo()">${icon('rotate','sm')}Restaurar dados de exemplo</button>
-      <button class="btn danger" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button>
+    <div class="stack">
+      <form class="card" id="contaForm" novalidate><h2>Dados da conta</h2><p class="muted" style="margin:2px 0 16px">O nome aparece só para você. O e-mail é usado para entrar e não pode ser trocado por aqui.</p>
+        <div class="stack" style="gap:12px">
+          <div class="field"><label for="p-nome">Nome</label><input class="input" id="p-nome" name="nome" value="${esc(userName())}" autocomplete="name"><span class="err">Informe um nome.</span></div>
+          <div class="field"><label for="p-mail">E-mail</label><input class="input" id="p-mail" value="pessoa.demo@exemplo.com" disabled></div></div>
+        <button class="btn primary" type="submit" style="margin-top:16px">Salvar alterações</button></form>
+      <section class="card"><h2>Senha</h2><p class="muted" style="margin:2px 0 16px">Para trocar, mandamos um link para pessoa.demo@exemplo.com. Pelo link você cria uma senha nova.</p>
+        <div class="field"><label for="p-senha">Senha</label><div class="input-icon">${icon('lock','sm')}<input class="input" id="p-senha" value="••••••••" disabled aria-describedby="p-senha-h"></div><span class="hint" id="p-senha-h">A senha não aparece aqui.</span></div>
+        <button class="btn" style="margin-top:16px" onclick="notYet()">Trocar senha</button></section>
+    </div>
+    <aside class="stack">
+      <section class="card"><h3>Confirmação do e-mail</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">O e-mail pessoa.demo@exemplo.com foi confirmado pelo link enviado.</p>
+        <span class="badge ok">E-mail confirmado</span> <span class="xs muted">em 10/12/2026</span></section>
+      <section class="card stack"><div><h3>Dados deste navegador</h3><p class="small muted" style="margin:4px 0 0">Os registros ficam só neste navegador. Útil para apresentar o protótipo do zero.</p></div>
+        <button class="btn" onclick="resetDemo()">${icon('rotate','sm')}Restaurar dados de exemplo</button>
+        <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>
+      <section class="card"><h3>Excluir conta</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Apaga a conta, os registros, os comprovantes e os lembretes. Não dá para desfazer.</p>
+        <button class="btn danger" onclick="notYet()">Excluir minha conta</button></section>
     </aside>
   </div>`;
+function mountPerfil(){
+  const f = document.getElementById('contaForm'); if(!f) return;
+  f.onsubmit = e => { e.preventDefault(); const v = f.nome.value.trim(); f.nome.closest('.field').classList.toggle('invalid', !v); if(!v){ f.nome.focus(); return; }
+    db.ui.nome = v; save(); toast('Nome atualizado.'); render(); };
+}
 function resetDemo(){ dialog(`<h2>Restaurar dados de exemplo?</h2><p class="lead" style="font-size:15px">Seus registros e lembretes atuais serão substituídos pelos dados fictícios iniciais.</p><div class="actions"><button class="btn" data-close autofocus>Cancelar</button><button class="btn primary" id="okR">Restaurar</button></div>`,
   ov => ov.querySelector('#okR').onclick = () => { const ui = db.ui; db = seed(); db.ui = ui; save(); closeDialog(); toast('Dados de exemplo restaurados.'); render(); }); }
 function clearAll(){ confirmDelete('Apagar todos os dados?','Todos os registros e lembretes serão removidos deste navegador. Isso não pode ser desfeito.', () => { db.records = []; db.reminders = []; save(); toast('Dados apagados.'); render(); }); }
 
 /* ================= Render ================= */
-const MOUNT = {adicionar:mountAdicionar, 'ler-foto':mountFoto, lembretes:mountLembretes, unidades:mountUnidades};
+const MOUNT = {'criar-conta':mountAuth, entrar:mountAuth, adicionar:mountAdicionar, 'ler-foto':mountFoto, lembretes:mountLembretes, unidades:mountUnidades, perfil:mountPerfil};
 let lastRoute = '';
 function render(){
-  const r = routeName(), fn = pages[r] || pages['visao-geral'];
+  const r = routeName(), fn = pages[r] || pages['inicio'];
+  document.body.classList.toggle('pub', PUBLIC.includes(r) || !pages[r]);
   closeMenu();
   const app = document.getElementById('app');
   app.innerHTML = fn();
   renderNav(); hydrateIcons(app);
+  document.querySelector('.profile-pill .n').textContent = userName(); document.querySelector('.profile-pill .avatar').textContent = initials(userName());
   MOUNT[r] && MOUNT[r]();
-  const titles = {'visao-geral':'Visão geral','carteira':'Minha carteira','adicionar':'Adicionar vacina','ler-foto':'Ler carteirinha','calendario':'Calendário','lembretes':'Lembretes','unidades':'Unidades de saúde','perfil':'Perfil'};
-  document.title = (titles[r]||'Visão geral') + ' · Carteira de Vacinação Digital';
+  const titles = {'visao-geral':'Visão geral','carteira':'Minha carteira','adicionar':'Adicionar vacina','ler-foto':'Ler carteirinha','calendario':'Calendário','lembretes':'Lembretes','unidades':'Unidades de saúde','perfil':'Perfil','vacina':'Detalhes da imunização','inicio':'Início','criar-conta':'Criar conta','entrar':'Entrar','privacidade':'Privacidade'};
+  document.title = (titles[r]||'Início') + ' · Carteira de Vacinação Digital';
   if(r !== lastRoute){ window.scrollTo(0,0); if(lastRoute) app.focus({preventScroll:true}); lastRoute = r; }
   if(r==='carteira' && qs().get('focus')==='busca') document.getElementById('busca')?.focus();
 }
 window.addEventListener('hashchange', render);
+let lastBp = bp();
+window.addEventListener('resize', () => { const b = bp(); if(b!==lastBp){ lastBp = b; if(['carteira','vacina'].includes(routeName())) render(); } });
 hydrateIcons(document.querySelector('.topbar'));
 render();
 </script>
