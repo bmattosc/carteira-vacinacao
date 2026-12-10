@@ -2,7 +2,7 @@
 
 Protótipo de uma carteira de vacinação no navegador, para quem já perdeu (ou tem medo de perder) a carteirinha de papel. Você registra as doses e elas aparecem num quadriculado parecido com o da carteirinha. Também dá para criar lembretes e conferir registros lidos de uma foto. Tudo com dados fictícios, salvos só no seu navegador.
 
-**[Ver online](https://SEU-SITE.netlify.app)** · _link a preencher depois do deploy_
+**[Ver online](https://carteira-vacinacao-fqdh.netlify.app)** · [Repositório](https://github.com/bmattosc/carteira-vacinacao)
 
 ![Minha carteira](assets/illustrations/medalha.png)
 
