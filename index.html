@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carteira de Vacinação Digital</title>
 <meta name="description" content="Protótipo de carteira de vacinação digital. Dados fictícios, salvos só no seu navegador.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -149,6 +149,9 @@ hr.div{border:0;border-top:1px solid var(--color-border-default);margin:20px 0}
 .alert svg{color:var(--color-icon-accent);margin-top:1px}
 .alert strong{display:block;color:var(--color-text-accent);font-weight:500}
 .alert.warn{background:var(--color-bg-warning-subtle)}
+.alert.ok{background:var(--color-bg-success-subtle)}
+.alert.ok svg{color:var(--color-icon-success)}
+.alert.ok strong{color:var(--color-text-success)}
 .alert.warn svg{color:var(--color-icon-warning)}
 .alert.warn strong{color:var(--color-text-warning)}
 .alert p{margin:0}
@@ -270,7 +273,11 @@ a.blk:focus-visible{outline:3px solid var(--color-border-focus);outline-offset:2
 .dose-f dt{font-size:12px;color:var(--color-text-tertiary)}
 .dose-f dd{margin:2px 0 0;font-size:14px;font-weight:500}
 .comp{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--radius-md);background:var(--color-bg-subtle);margin-bottom:14px}
-.comp .illu{width:36px;height:36px}
+.comp .illu{width:44px;height:44px}
+.card-ill{display:flex;gap:12px;align-items:flex-start}
+.card-ill > .illu{width:64px;height:64px;flex:none;margin:-6px 0 0 -6px}
+.dialog .illu{width:88px;height:88px;display:block;margin:-8px 0 4px -8px}
+.drop > .illu{width:96px;height:96px}
 .comp b{display:block;font-weight:500;font-size:14px}
 .ev + .ev{margin-top:12px}
 .ev .xs{color:var(--color-text-tertiary)}
@@ -297,17 +304,67 @@ a.blk:focus-visible{outline:3px solid var(--color-border-focus);outline-offset:2
 .sug.off{background:var(--color-bg-subtle)}
 .sug.off .form-grid{opacity:.55}
 
-/* ===== Campo com lista (combobox) ===== */
-.combo-list{position:absolute;z-index:45;margin:0;padding:4px;list-style:none;background:var(--color-bg-surface);border:1px solid var(--color-border-default);
-  border-radius:var(--radius-md);box-shadow:var(--elevation-2);max-height:320px;overflow:auto}
-.combo-list li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;font-size:14px;line-height:20px}
-.combo-list li[aria-selected="true"]{background:var(--color-bg-hover)}
-.combo-list .av{width:30px;height:30px;background:var(--color-bg-subtle)}
-.combo-list .av .illu{width:24px;height:24px}
-.combo-list small{display:block;font-size:12px;line-height:16px;color:var(--color-text-tertiary)}
-.combo-list .use{color:var(--color-text-secondary)}
-.combo-list .use .av{background:transparent;color:var(--color-icon-secondary)}
-.combo-list .empty-opt{padding:10px;font-size:13px;color:var(--color-text-tertiary);cursor:default}
+/* ===== Seletor de vacina ===== */
+.vp-btn{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;padding:0 10px 0 8px;color:var(--color-text-primary)}
+.vp-btn .vp-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vp-btn .vp-ph{flex:1;color:var(--color-text-tertiary);padding-left:4px}
+.vp-btn .av,.vp-list .av{width:28px;height:28px;border-radius:50%;background:var(--color-bg-subtle);display:grid;place-items:center;flex:none}
+.vp-btn .av .illu,.vp-list .av .illu{width:24px;height:24px}
+.vp-btn > .i{flex:none;color:var(--color-icon-secondary)}
+.vp-btn[aria-expanded="true"]{border-color:var(--color-border-focus);box-shadow:0 0 0 3px var(--color-bg-accent-subtle)}
+.field.invalid .vp-btn{border-color:var(--color-border-danger,#d23c3c)}
+.vp-pop{position:absolute;z-index:60;background:var(--color-bg-surface);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);box-shadow:var(--elevation-3);display:flex;flex-direction:column;max-height:420px;overflow:hidden}
+.vp-pop.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:78vh;max-height:78dvh;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+.vp-back{position:fixed;inset:0;background:rgba(20,23,28,.4);z-index:59}
+.vp-head{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--color-border-default)}
+.vp-head .input-icon{flex:1}
+.vp-list{list-style:none;margin:0;padding:6px;overflow:auto;overscroll-behavior:contain}
+.vp-list .vp-g{font-size:12px;font-weight:600;color:var(--color-text-tertiary);padding:10px 10px 4px;text-transform:uppercase;letter-spacing:.04em}
+.vp-list [role=option]{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius-sm);cursor:pointer;font-size:14px;line-height:20px}
+.vp-list [role=option][aria-selected="true"],.vp-list [role=option]:hover{background:var(--color-bg-hover)}
+.vp-list [role=option].cur{font-weight:600}
+.vp-list .vp-t{flex:1;min-width:0}
+.vp-list small{display:block;font-size:12px;line-height:16px;color:var(--color-text-tertiary);font-weight:400}
+.vp-list .use .av{background:var(--color-bg-accent-subtle);color:var(--color-icon-accent)}
+/* ===== Dose em botões ===== */
+.dose-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dose-chips label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--color-border-strong);border-radius:var(--radius-full);cursor:pointer;font-size:14px;font-weight:500;background:var(--color-bg-surface)}
+.dose-chips label small{font-size:11px;font-weight:400;color:var(--color-text-success);line-height:14px}
+.dose-chips input{position:absolute;opacity:0;pointer-events:none}
+.dose-chips label:has(input:checked){background:var(--color-bg-inverse);border-color:var(--color-bg-inverse);color:#fff}
+.dose-chips label:has(input:checked) small{color:#cfe9da}
+.dose-chips label:has(input:focus-visible){outline:2px solid var(--color-border-focus);outline-offset:2px}
+.dose-wait{font-size:14px;color:var(--color-text-tertiary);padding:10px 0}
+.dose-had{font-size:13px;color:var(--color-text-secondary);margin:0 0 8px}
+/* ===== Lista em cards (celular) e linha clicável ===== */
+tr.rowlink{cursor:pointer}
+tr.rowlink:hover td{background:var(--color-bg-subtle)}
+.rec-cards{display:none;list-style:none;margin:0;padding:0;flex-direction:column;gap:8px}
+.rec-card a{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--color-border-default);border-radius:var(--radius-md);color:var(--color-text-primary);background:var(--color-bg-surface)}
+.rec-card a:hover{text-decoration:none;background:var(--color-bg-subtle)}
+.rec-card .av{width:44px;height:44px;border-radius:50%;background:var(--color-bg-subtle);display:grid;place-items:center;flex:none}
+.rec-card .av .illu{width:38px;height:38px}
+.rec-card .rc-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rec-card .rc-b b{font-weight:600;font-size:15px}
+.rec-card .rc-b .s{font-size:13px;color:var(--color-text-secondary)}
+.rec-card .rc-b .badge{align-self:flex-start;margin-top:4px}
+.rec-card > a > .i{color:var(--color-icon-secondary);flex:none}
+/* ===== Mapa real ===== */
+.map.leaf{display:block;isolation:isolate;z-index:0;height:260px}
+.map.leaf.tall{height:340px}
+.map.leaf .leaflet-container{font:inherit}
+.map-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* ===== Dicas ===== */
+.tip-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tip-list li{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:var(--radius-md);background:var(--color-bg-subtle)}
+.tip-list .ti{width:32px;height:32px;border-radius:50%;background:var(--color-bg-accent-subtle);color:var(--color-icon-accent);display:grid;place-items:center;flex:none}
+.tip-list b{display:block;font-size:14px;font-weight:600}
+.tip-list span{font-size:13px;color:var(--color-text-secondary)}
+.tip-list li.main{background:#b4f01e}
+.tip-list li.main .ti{background:#14171c;color:#b4f01e}
+.tip-list li.main span{color:#14171c}
+@media (max-width:1180px){ .tip-list{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .tip-list{grid-template-columns:1fr} }
 
 /* ===== Unidades ===== */
 .uni-list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -317,6 +374,26 @@ a.blk:focus-visible{outline:3px solid var(--color-border-focus);outline-offset:2
 .uni h3{font-size:15px}
 .uni-act{flex:none}
 @media (max-width:860px){ .uni{flex-wrap:wrap;align-items:flex-start} .uni-act{width:100%;padding-left:50px} }
+
+/* ===== iPhone / celular ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+input[type=date].input{-webkit-appearance:none;appearance:none;display:flex;align-items:center;min-height:40px}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+@media (max-width:860px){
+  .input,select.input,textarea.input{font-size:16px}
+  .topbar{padding:10px 10px 10px 12px;gap:8px}
+  .brand{min-width:0;font-size:15px}
+  .brand > span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .top-actions{flex:none}
+  .profile-pill{padding:2px;border-color:transparent}
+  .nums{min-width:0;gap:8px}
+  .nums b{font-size:16px;line-height:24px}
+  .rec-table{display:none}
+  .rec-cards{display:flex}
+  .map.leaf{height:240px}
+  .auth{min-height:100dvh}
+  #nl-badge-frame{bottom:calc(76px + env(safe-area-inset-bottom)) !important}
+}
 
 /* ===== Diálogo, menu, toast ===== */
 .overlay{position:fixed;inset:0;background:rgba(20,23,28,.45);display:grid;place-items:center;padding:16px;z-index:50}
@@ -384,8 +461,8 @@ body.pub main{padding:0}
 .album .e{border:1.5px dashed rgba(255,255,255,.35)}
 .dark p{color:rgba(255,255,255,.86);font-size:14px;line-height:20px;margin:0}
 .marcos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px;text-align:center}
-.ring{width:120px;height:120px;max-width:100%;aspect-ratio:1;border-radius:50%;border:10px solid var(--rc);margin:0 auto 12px;display:grid;place-items:center;background:#fff}
-.ring .illu{width:68%;height:68%}
+.ring{width:132px;height:132px;max-width:100%;aspect-ratio:1;margin:0 auto 8px;display:grid;place-items:center}
+.ring .illu{width:100%;height:100%}
 .marcos b{display:block;font-size:14px;font-weight:500}
 .marcos span{font-size:12px;color:var(--color-text-tertiary)}
 .card-h{display:flex;align-items:center;gap:16px;margin-bottom:24px}
@@ -400,6 +477,7 @@ body.pub main{padding:0}
 .lp-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--color-text-tertiary)}
 .lp-foot a{color:var(--color-text-secondary)}
 .lp-doc{max-width:720px}
+.lp-doc > .illu{width:120px;height:120px;margin:-8px 0 8px -8px}
 .lp-doc h2{margin:28px 0 8px}
 .lp-doc p,.lp-doc li{font-size:15px;line-height:24px;color:var(--color-text-secondary)}
 /* Criar conta / Entrar */
@@ -445,7 +523,7 @@ body.pub main{padding:0}
   .lp-step.lime{background:#ff7a1a}
   .lp-step.orange{background:#1f4bf2;color:#fff}
   .marcos{grid-template-columns:1fr 1fr;row-gap:24px;margin-top:24px}
-  .ring{width:96px;height:96px;border-width:8px}
+  .ring{width:108px;height:108px}
   .lp-cta{flex-direction:column;align-items:stretch;padding:28px 24px;text-align:left}
   .lp-cta .illu{width:160px;align-self:center}
   .lp-cta .btns{margin:0;flex-direction:column}
@@ -568,19 +646,29 @@ const icon = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidd
 function hydrateIcons(root=document){ root.querySelectorAll('[data-icon]').forEach(el=>{ if(!el.dataset.done){ el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); el.dataset.done=1; } }); }
 
 /* ================= Ilustração e cor por vacina (mesmas do Figma) ================= */
+const ILLU_OK = ['hepatite-b','influenza','febre-amarela','covid','difteria','hpv','meningite','coqueluche','tetano','pneumococo','poliomielite','tuberculose'];
+const normV = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function vacEntry(nome){ const n = normV(nome).trim(); return VACINAS.find(v=>normV(v.n)===n) || VACINAS.find(v=>v.a.some(a=>normV(a)===n)); }
 function diseaseKey(nome){
-  const n = (nome||'').toLowerCase();
+  const e = vacEntry(nome); if(e) return e.k;
+  const n = normV(nome);
   if (n.includes('hepatite b')) return 'hepatite-b';
   if (n.includes('influenza') || n.includes('gripe')) return 'influenza';
   if (n.includes('febre amarela')) return 'febre-amarela';
   if (n.includes('covid')) return 'covid';
+  if (n.includes('triplice viral') || n.includes('sarampo')) return 'sarampo';
   if (n.startsWith('dt') || n.includes('difteria')) return 'difteria';
   if (n.includes('hpv')) return 'hpv';
   if (n.includes('mening')) return 'meningite';
+  if (n.includes('pneumo')) return 'pneumococo';
+  if (n.includes('polio')) return 'poliomielite';
+  if (n.includes('bcg') || n.includes('tuberc')) return 'tuberculose';
+  if (n.includes('coqueluche')) return 'coqueluche';
+  if (n.includes('tetano')) return 'tetano';
   return '';
 }
 const dIllu = (nome, cls='') => { const k = diseaseKey(nome);
-  return `<img class="illu ${cls}" src="assets/illustrations/${k?'doenca-'+k:'carteira-vacinacao'}.png" alt="" width="256" height="256" loading="lazy">`; };
+  return `<img class="illu ${cls}" src="assets/illustrations/${ILLU_OK.includes(k)?'doenca-'+k:'carteira-vacinacao'}.png" alt="" width="256" height="256" loading="lazy">`; };
 const PALETTE = {blue:['#1f4bf2','#ffffff'], lime:['#b4f01e','#14171c'], purple:['#8b3cf6','#ffffff'], orange:['#ff7a1a','#14171c']};
 const COLOR_BY = {influenza:'blue', difteria:'blue', 'febre-amarela':'lime', meningite:'lime', covid:'purple', 'hepatite-b':'orange', hpv:'orange'};
 function colorOf(nome){
@@ -592,29 +680,46 @@ function colorOf(nome){
 /* ================= Dados (LocalStorage) ================= */
 const KEY = 'carteira-vacinacao.v2';
 const DOSES = ['1ª dose','2ª dose','3ª dose','Reforço','Dose única','Dose anual','Outra'];
+const DOSE_SETS = {unica:['Dose única','Reforço'], multi:['1ª dose','2ª dose','3ª dose','Reforço'], anual:['Dose anual'], hpv:['Dose única','1ª dose','2ª dose','3ª dose'], covid:['1ª dose','2ª dose','3ª dose','Reforço','Dose anual']};
+function dosesFor(nome, keep){ const e = vacEntry(nome); const base = e ? DOSE_SETS[e.d] : DOSES.filter(d=>d!=='Outra');
+  const out = [...base]; if(keep && !out.includes(keep) && keep!=='Outra') out.push(keep); out.push('Outra'); return out; }
+/* g: 'comum' = mais usadas | 'outra'. k: chave da ilustração (doenca-<k>.png). d: conjunto de nomes de dose.
+   Os conjuntos são só os nomes que aparecem nas carteirinhas: não dizem quantas doses cada pessoa precisa. */
 const VACINAS = [
-  {n:'BCG', a:['tuberculose']},
-  {n:'Hepatite B', a:['hep b','hb','hepatite b recombinante']},
-  {n:'Hepatite A', a:['hep a','hepatite a']},
-  {n:'Pentavalente', a:['penta','dtp hib hepatite b']},
-  {n:'Poliomielite (VIP)', a:['polio','vip','paralisia infantil','poliomielite inativada']},
-  {n:'Rotavírus', a:['rota','vrh','rotavirus humano']},
-  {n:'Pneumocócica 10-valente', a:['pneumo 10','vpc10','pneumococica']},
-  {n:'Pneumocócica 23-valente', a:['pneumo 23','vpp23','pneumococica']},
-  {n:'Meningocócica C', a:['meningo c','meningite c','menc']},
-  {n:'Meningocócica ACWY', a:['meningo acwy','meningite','menacwy']},
-  {n:'Febre amarela', a:['fa','febre']},
-  {n:'Tríplice viral (SCR)', a:['scr','sarampo','caxumba','rubeola','triplice viral']},
-  {n:'Tetraviral (SCRV)', a:['scrv','sarampo','caxumba','rubeola','varicela','catapora']},
-  {n:'Varicela', a:['catapora']},
-  {n:'DTP (tríplice bacteriana)', a:['dtp','triplice bacteriana','difteria','tetano','coqueluche']},
-  {n:'dT (difteria e tétano)', a:['dt','dupla adulto','tetano','antitetanica','difteria']},
-  {n:'dTpa', a:['triplice bacteriana acelular','coqueluche','gestante']},
-  {n:'HPV', a:['papilomavirus','hpv4']},
-  {n:'Influenza (gripe)', a:['gripe','flu','influenza']},
-  {n:'Covid-19', a:['covid','corona','coronavirus']},
-  {n:'Dengue', a:['dengue','qdenga']}
-];
+  {n:'BCG', p:'Formas graves de tuberculose', k:'tuberculose', d:'unica', a:['tuberculose']},
+  {n:'Hepatite B', p:'Hepatite B', k:'hepatite-b', d:'multi', a:['hep b','hb']},
+  {n:'Pentavalente', p:'Difteria, tétano, coqueluche, Hib e hepatite B', k:'difteria', d:'multi', a:['penta','dtp hib hb']},
+  {n:'Poliomielite (VIP)', p:'Poliomielite (paralisia infantil)', k:'poliomielite', d:'multi', a:['polio','vip','paralisia infantil','vop']},
+  {n:'Rotavírus', p:'Diarreia por rotavírus', k:'rotavirus', d:'multi', a:['rota','vrh']},
+  {n:'Pneumocócica 10-valente', p:'Pneumonia, meningite e otite por pneumococo', k:'pneumococo', d:'multi', a:['pneumo 10','vpc10','pneumonia']},
+  {n:'Meningocócica C', p:'Meningite C', k:'meningite', d:'multi', a:['meningo c','menc','meningite']},
+  {n:'Meningocócica ACWY', p:'Meningites A, C, W e Y', k:'meningite', d:'multi', a:['meningo acwy','menacwy','meningite']},
+  {n:'Febre amarela', p:'Febre amarela', k:'febre-amarela', d:'unica', a:['fa','febre']},
+  {n:'Tríplice viral (SCR)', p:'Sarampo, caxumba e rubéola', k:'sarampo', d:'multi', a:['scr','sarampo','caxumba','rubeola','triplice viral']},
+  {n:'Tetraviral (SCRV)', p:'Sarampo, caxumba, rubéola e catapora', k:'sarampo', d:'multi', a:['scrv','sarampo','varicela','catapora']},
+  {n:'Varicela', p:'Catapora', k:'varicela', d:'multi', a:['catapora']},
+  {n:'Hepatite A', p:'Hepatite A', k:'hepatite-a', d:'multi', a:['hep a']},
+  {n:'DTP (tríplice bacteriana)', p:'Difteria, tétano e coqueluche', k:'coqueluche', d:'multi', a:['dtp','triplice bacteriana','coqueluche','tetano']},
+  {n:'dT (difteria e tétano)', p:'Difteria e tétano', k:'difteria', d:'multi', a:['dt','dupla adulto','antitetanica','tetano','difteria']},
+  {n:'dTpa', p:'Difteria, tétano e coqueluche', k:'coqueluche', d:'multi', a:['triplice bacteriana acelular','coqueluche','gestante']},
+  {n:'HPV', p:'Papilomavírus humano', k:'hpv', d:'hpv', a:['papilomavirus','hpv4']},
+  {n:'Influenza (gripe)', p:'Gripe', k:'influenza', d:'anual', a:['gripe','flu']},
+  {n:'Covid-19', p:'Covid-19', k:'covid', d:'covid', a:['covid','corona','coronavirus']},
+  {n:'Dengue', p:'Dengue', k:'dengue', d:'multi', a:['qdenga']},
+  {n:'Pneumocócica 23-valente', p:'Doenças por pneumococo', k:'pneumococo', d:'multi', a:['pneumo 23','vpp23','pneumonia']},
+  {n:'Hexavalente', p:'Difteria, tétano, coqueluche, Hib, hepatite B e pólio', k:'difteria', d:'multi', a:['hexa'], g:'outra'},
+  {n:'Meningocócica B', p:'Meningite B', k:'meningite', d:'multi', a:['meningo b','menb','meningite'], g:'outra'},
+  {n:'Pneumocócica 13-valente', p:'Doenças por pneumococo', k:'pneumococo', d:'multi', a:['pneumo 13','vpc13','pneumonia'], g:'outra'},
+  {n:'Pneumocócica 15-valente', p:'Doenças por pneumococo', k:'pneumococo', d:'multi', a:['pneumo 15','vpc15','pneumonia'], g:'outra'},
+  {n:'Pneumocócica 20-valente', p:'Doenças por pneumococo', k:'pneumococo', d:'multi', a:['pneumo 20','vpc20','pneumonia'], g:'outra'},
+  {n:'Herpes-zóster', p:'Herpes-zóster (cobreiro)', k:'herpes-zoster', d:'multi', a:['zoster','cobreiro','herpes']},
+  {n:'VSR (vírus sincicial respiratório)', p:'Bronquiolite e pneumonia por VSR', k:'vsr', d:'unica', a:['vsr','bronquiolite','sincicial']},
+  {n:'Raiva', p:'Raiva', k:'raiva', d:'multi', a:['antirrabica']},
+  {n:'Chikungunya', p:'Chikungunya', k:'chikungunya', d:'unica', a:['chiku']},
+  {n:'Febre tifoide', p:'Febre tifoide', k:'febre-tifoide', d:'unica', a:['tifoide']},
+  {n:'Mpox', p:'Mpox', k:'mpox', d:'multi', a:['monkeypox','variola dos macacos']}
+].map(v=>({g:'comum', ...v}));
+VACINAS.filter(v=>['Herpes-zóster','VSR (vírus sincicial respiratório)','Raiva','Chikungunya','Febre tifoide','Mpox'].includes(v.n)).forEach(v=>v.g='outra');
 const CATALOGO = VACINAS.map(v=>v.n);
 const uid = () => Math.random().toString(36).slice(2,10);
 function seed(){
@@ -709,62 +814,81 @@ function closeMenu(){ document.getElementById('menu')?.remove(); }
 document.addEventListener('click', e => { if(!e.target.closest('#menu') && !e.target.closest('[data-menu]')) closeMenu(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeMenu(); closeDialog(); } });
 
-/* ================= Campo com lista (combobox de vacinas) ================= */
-const norm = t => (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[()\-]/g,' ').replace(/\s+/g,' ').trim();
+/* ================= Seletor de vacina: lista com campo de busca no topo ================= */
+const norm = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[()\-]/g,' ').replace(/\s+/g,' ').trim();
 function vacMatches(q){
   const nq = norm(q), mine = [...new Set(db.records.map(r=>r.vacina))];
-  const pool = [...mine.filter(m=>!CATALOGO.includes(m)).map(n=>({n,a:[]})), ...VACINAS];
-  const scored = [];
+  const pool = [...mine.filter(m=>!vacEntry(m)).map(n=>({n,a:[],p:'',g:'comum'})), ...VACINAS];
+  const out = [];
   pool.forEach(v => {
     const nn = norm(v.n); let sc = -1, via = '';
     if(!nq) sc = 5;
     else if(nn.startsWith(nq)) sc = 0;
     else if(nn.split(' ').some(w=>w.startsWith(nq))) sc = 1;
-    else { const al = v.a.find(a=>norm(a).startsWith(nq)) || v.a.find(a=>norm(a).split(' ').some(w=>w.startsWith(nq))); if(al){ sc = 2; via = al; } else if(nn.includes(nq)){ sc = 3; } }
+    else { const al = v.a.find(a=>norm(a).startsWith(nq)) || v.a.find(a=>norm(a).split(' ').some(w=>w.startsWith(nq)));
+      if(al){ sc = 2; via = al; } else if(nn.includes(nq) || norm(v.p).includes(nq)){ sc = 3; } }
     if(sc<0) return;
-    const own = mine.includes(v.n);
-    scored.push({n:v.n, via, own, sc: sc - (own?0.5:0)});
+    const own = mine.some(m=>norm(m)===nn);
+    out.push({n:v.n, p:v.p, via, own, g: own?'mine':v.g, sc: sc - (own?0.5:0)});
   });
-  return scored.sort((a,b)=>a.sc-b.sc || a.n.localeCompare(b.n,'pt')).slice(0,8);
+  return out.sort((a,b)=>a.sc-b.sc || a.n.localeCompare(b.n,'pt'));
 }
-let comboSeq = 0;
-function setupCombo(inp){
-  if(inp.dataset.comboReady) return; inp.dataset.comboReady = 1;
-  const id = 'cb'+(++comboSeq), list = document.createElement('ul');
-  list.className = 'combo-list'; list.id = id; list.setAttribute('role','listbox'); list.hidden = true;
-  list.setAttribute('aria-label', 'Sugestões de vacina');
-  inp.setAttribute('role','combobox'); inp.setAttribute('aria-autocomplete','list'); inp.setAttribute('aria-expanded','false'); inp.setAttribute('aria-controls', id);
-  document.body.appendChild(list);
+function vacField({id, name='', k='', value='', disabled=false}){
+  return `<div class="vpick"><input type="hidden" ${name?`name="${name}"`:''} ${k?`data-k="${k}"`:''} value="${esc(value)}">
+    <button type="button" class="input vp-btn" id="${id}" aria-haspopup="dialog" aria-expanded="false" ${disabled?'disabled':''} onclick="openVacPicker(this)">${vpLabel(value)}</button></div>`;
+}
+const vpLabel = v => (v ? `<span class="av">${dIllu(v)}</span><span class="vp-v">${esc(v)}</span>` : `<span class="vp-ph">Escolha ou digite a vacina</span>`) + icon('chevron-down','sm');
+let vp = null;
+function closeVacPicker(focus=true){ if(!vp) return; const b = vp.btn; vp.pop.remove(); vp.back.remove(); document.removeEventListener('mousedown', vp.out, true); vp = null; b.setAttribute('aria-expanded','false'); if(focus) b.focus(); }
+function openVacPicker(btn){
+  if(vp){ const same = vp.btn===btn; closeVacPicker(false); if(same) return; }
+  const hidden = btn.previousElementSibling, mobile = matchMedia('(max-width:860px)').matches;
+  const back = document.createElement('div'); back.className = 'vp-back'; back.hidden = !mobile;
+  const pop = document.createElement('div'); pop.className = 'vp-pop'+(mobile?' sheet':''); pop.setAttribute('role','dialog'); pop.setAttribute('aria-label','Escolher vacina');
+  pop.innerHTML = `<div class="vp-head"><div class="input-icon">${icon('search','sm')}<input class="input vp-q" type="search" placeholder="Buscar por nome, sigla ou doença" aria-label="Buscar vacina" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="vpList" autocomplete="off" enterkeyhint="done"></div>
+    <button type="button" class="icon-btn sm" aria-label="Fechar" data-x>${icon('x')}</button></div><ul class="vp-list" id="vpList" role="listbox" aria-label="Vacinas"></ul>`;
+  document.body.append(back, pop);
+  if(!mobile){ const r = btn.getBoundingClientRect(); pop.style.left = (scrollX + r.left)+'px'; pop.style.top = (scrollY + r.bottom + 6)+'px'; pop.style.width = Math.max(r.width, 360)+'px'; }
+  const q = pop.querySelector('.vp-q'), list = pop.querySelector('.vp-list');
   let items = [], act = -1;
-  const place = () => { const r = inp.getBoundingClientRect(); list.style.left = (window.scrollX + r.left)+'px'; list.style.top = (window.scrollY + r.bottom + 4)+'px'; list.style.width = Math.max(r.width, 260)+'px'; };
-  const close = () => { list.hidden = true; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); act = -1; };
-  const paint = () => { [...list.children].forEach((li,i)=>li.setAttribute('aria-selected', i===act)); if(act>=0){ inp.setAttribute('aria-activedescendant', id+'-'+act); list.children[act]?.scrollIntoView({block:'nearest'}); } else inp.removeAttribute('aria-activedescendant'); };
-  const open = () => {
-    const q = inp.value.trim(), m = vacMatches(q);
-    items = m.map(x=>({value:x.n, html:`<span class="av">${dIllu(x.n)}</span><span>${esc(x.n)}<small>${x.own?'Na sua carteira':x.via?'Também chamada de “'+esc(x.via)+'”':''}</small></span>`}));
-    if(q && !m.some(x=>norm(x.n)===norm(q))) items.push({value:q, html:`<span class="av">${icon('pencil','sm')}</span><span class="use">Usar “${esc(q)}”<small>Como está na sua carteirinha</small></span>`});
-    list.innerHTML = items.length ? items.map((it,i)=>`<li role="option" id="${id}-${i}" aria-selected="false">${it.html}</li>`).join('') : '<li class="empty-opt" role="presentation">Digite o nome da vacina</li>';
-    act = -1; place(); list.hidden = false; inp.setAttribute('aria-expanded','true'); paint();
+  const GROUPS = {mine:'Na sua carteira', comum:'Mais usadas', outra:'Outras vacinas'};
+  const paint = () => { list.querySelectorAll('[role=option]').forEach((li,i)=>li.setAttribute('aria-selected', i===act));
+    if(act>=0){ q.setAttribute('aria-activedescendant','vpo'+act); list.querySelector('#vpo'+act)?.scrollIntoView({block:'nearest'}); } else q.removeAttribute('aria-activedescendant'); };
+  const draw = () => {
+    const t = q.value.trim(), m = vacMatches(t);
+    items = []; let html = '', last = '';
+    const ordered = t ? m : ['mine','comum','outra'].flatMap(g=>m.filter(x=>x.g===g));
+    ordered.forEach(x => { if(!t && x.g!==last){ html += `<li class="vp-g" role="presentation">${GROUPS[x.g]}</li>`; last = x.g; }
+      const i = items.push(x.n)-1; const sub = x.via ? 'Também chamada de “'+esc(x.via)+'”' : x.p ? 'Protege contra: '+esc(x.p) : (x.own ? 'Na sua carteira' : '');
+      html += `<li role="option" id="vpo${i}" aria-selected="false" class="${hidden.value===x.n?'cur':''}"><span class="av">${dIllu(x.n)}</span><span class="vp-t">${esc(x.n)}<small>${sub}</small></span>${hidden.value===x.n?icon('check','sm'):''}</li>`; });
+    if(t && !m.some(x=>norm(x.n)===norm(t))){ const i = items.push(t)-1;
+      html += `<li role="option" id="vpo${i}" aria-selected="false" class="use"><span class="av">${icon('pencil','sm')}</span><span class="vp-t">Usar “${esc(t)}”<small>Como está escrito na sua carteirinha</small></span></li>`; }
+    if(!items.length) html = '<li class="vp-g" role="presentation">Digite o nome da vacina</li>';
+    list.innerHTML = html; act = t ? 0 : -1; paint();
   };
-  const pick = i => { const it = items[i]; if(!it) return; inp.value = it.value; inp.dispatchEvent(new Event('input',{bubbles:true})); close(); inp.closest('.field')?.classList.remove('invalid'); };
-  inp.addEventListener('focus', open);
-  inp.addEventListener('input', e => { if(e.isTrusted) open(); });
-  inp.addEventListener('blur', () => setTimeout(close, 120));
-  inp.addEventListener('keydown', e => {
-    if(e.key==='ArrowDown'){ e.preventDefault(); if(list.hidden) open(); act = Math.min(act+1, items.length-1); paint(); }
-    else if(e.key==='ArrowUp'){ e.preventDefault(); act = Math.max(act-1, -1); paint(); }
-    else if(e.key==='Enter' && !list.hidden && act>=0){ e.preventDefault(); pick(act); }
-    else if(e.key==='Escape' && !list.hidden){ e.preventDefault(); e.stopPropagation(); close(); }
-    else if(e.key==='Tab') close();
+  const pick = i => { const v = items[i]; if(v==null) return; hidden.value = v; btn.innerHTML = vpLabel(v);
+    hidden.dispatchEvent(new Event('input',{bubbles:true})); hidden.dispatchEvent(new Event('change',{bubbles:true}));
+    btn.closest('.field')?.classList.remove('invalid'); closeVacPicker(); };
+  q.addEventListener('input', draw);
+  q.addEventListener('keydown', e => {
+    if(e.key==='ArrowDown'){ e.preventDefault(); act = Math.min(act+1, items.length-1); paint(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); act = Math.max(act-1, 0); paint(); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(act>=0) pick(act); }
+    else if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); closeVacPicker(); }
+    else if(e.key==='Tab'){ closeVacPicker(false); }
   });
-  list.addEventListener('mousedown', e => { e.preventDefault(); const li = e.target.closest('li[role=option]'); if(li) pick([...list.children].indexOf(li)); });
-  const obs = new MutationObserver(() => { if(!document.body.contains(inp)){ list.remove(); obs.disconnect(); } });
-  obs.observe(document.getElementById('app'), {childList:true, subtree:true});
+  list.addEventListener('click', e => { const li = e.target.closest('[role=option]'); if(li) pick(+li.id.slice(3)); });
+  pop.querySelector('[data-x]').onclick = () => closeVacPicker();
+  back.onclick = () => closeVacPicker();
+  const out = e => { if(!pop.contains(e.target) && e.target!==btn && !btn.contains(e.target)) closeVacPicker(false); };
+  document.addEventListener('mousedown', out, true);
+  vp = {pop, back, btn, out}; btn.setAttribute('aria-expanded','true');
+  draw(); q.focus({preventScroll:true});
 }
-document.addEventListener('focusin', e => { if(e.target.matches?.('input[data-combo]')) { const t = e.target; if(!t.dataset.comboReady){ setupCombo(t); t.dispatchEvent(new Event('focus')); } } });
-window.addEventListener('resize', () => document.querySelectorAll('.combo-list').forEach(l=>l.hidden=true));
+window.addEventListener('hashchange', () => closeVacPicker(false));
+window.addEventListener('resize', () => { if(vp && !vp.pop.classList.contains('sheet')) closeVacPicker(false); });
 
-/* ================= Navegação ================= */
+/* ================= Navegação ================= *//* ================= Navegação ================= */
 const NAV = [
   {h:'visao-geral',t:'Visão geral',i:'layout-grid'},
   {h:'carteira',t:'Minha carteira',i:'syringe'},
@@ -823,13 +947,13 @@ pages['inicio'] = () => `
       <p>Doses, comprovantes e lembretes num lugar só. Os quadros vazios são só espaço livre, não doses pendentes.</p></section>
     <section class="lp-card white"><h2>Marcos da sua carteira</h2>
       <p class="muted" style="font-size:14px;margin:8px 0 0">Pequenas comemorações por manter a carteira organizada. Nunca por tomar ou deixar de tomar uma vacina.</p>
-      <div class="marcos">${[['#b4f01e','covid','Primeiro registro','Você começou a carteira.'],['#8b3cf6','hpv','Comprovante anexado','Foto ou PDF guardado.'],['#ff7a1a','meningite','Lembrete criado','Uma data a menos para lembrar.'],['#1f4bf2','tetano','Carteira revisada','Todos os registros revisados.']]
-        .map(([c,k,t,d])=>`<div><span class="ring" style="--rc:${c}">${illu('doenca-'+k)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
+      <div class="marcos">${[['primeiro-registro','Primeiro registro','Você começou a carteira.'],['comprovante','Comprovante anexado','Foto ou PDF guardado.'],['lembrete','Lembrete criado','Uma data a menos para lembrar.'],['conferida','Carteira revisada','Todos os registros revisados.']]
+        .map(([k,t,d])=>`<div><span class="ring">${illu('marco-'+k)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
   </div>
   <div class="lp-row b" id="privacidade">
-    <section class="lp-card white"><div class="card-h">${stk('doenca-coqueluche')}<h2>O que o app não faz</h2></div>
-      <ul class="nope">${['Não é registro oficial e não substitui a carteirinha.','Não recomenda vacinas nem calcula intervalos.','A leitura automática da foto e a busca de unidades ainda não estão conectadas.','Na dúvida, confirme numa unidade de saúde.'].map(t=>`<li>${icon('info','sm')}${t}</li>`).join('')}</ul></section>
-    <section class="lp-card dark"><div class="card-h">${stk('privacidade')}<h2>Seus dados de saúde são seus</h2></div>
+    <section class="lp-card white"><div class="card-h">${stk('limites-do-app')}<h2>O que o app não faz</h2></div>
+      <ul class="nope">${['Não é registro oficial e não substitui a carteirinha.','Não recomenda vacinas nem calcula intervalos.','A leitura automática da foto ainda não está conectada.','Na dúvida, confirme numa unidade de saúde.'].map(t=>`<li>${icon('info','sm')}${t}</li>`).join('')}</ul></section>
+    <section class="lp-card dark"><div class="card-h">${stk('escudo-privacidade')}<h2>Seus dados de saúde são seus</h2></div>
       <p>Só você vê o que registra. Baixe ou apague a conta e todos os dados quando quiser. O modo de teste não envia nada: fica só no seu navegador.</p>
       <a class="btn light sm" style="margin-top:20px" href="#/privacidade">Ler a política de privacidade</a></section>
   </div>
@@ -838,14 +962,23 @@ pages['inicio'] = () => `
     <div class="btns"><a class="btn light" href="#/criar-conta">Criar conta grátis</a><a class="btn onblue" href="#/visao-geral">${icon('flask','sm')}Experimentar</a></div></section>
   ${lpFoot()}
 </div>`;
+pages['nao-encontrada'] = () => `
+<div class="lp">
+  <header class="lp-nav">${brandLink()}<a class="btn sm" href="#/inicio">${icon('chevron-left','sm')}Voltar para o início</a></header>
+  <section class="card empty" style="padding:56px 24px;border-radius:32px">${illu('pagina-nao-encontrada')}<h1 style="font-size:32px;margin-top:8px">Esta página não existe</h1>
+    <p class="muted">O endereço pode estar errado ou a página mudou de lugar.</p>
+    <div class="row" style="justify-content:center;margin-top:12px"><a class="btn primary" href="#/inicio">Ir para o início</a><a class="btn" href="#/visao-geral">Abrir a carteira de teste</a></div></section>
+</div>`;
 pages['privacidade'] = () => `
 <div class="lp">
   <header class="lp-nav">${brandLink()}<a class="btn sm" href="#/inicio">${icon('chevron-left','sm')}Voltar para o início</a></header>
   <article class="card lp-doc" style="padding:40px;border-radius:32px">
-    <h1 style="font-size:40px">Privacidade</h1>
+    ${illu('escudo-privacidade')}<h1 style="font-size:40px">Privacidade</h1>
     <p>Esta página descreve o que o protótipo faz hoje. Ela será completada quando as contas forem conectadas.</p>
     <h2>Modo de teste</h2>
     <p>Os registros, lembretes e o nome que você digita ficam só no armazenamento deste navegador (LocalStorage). Nada é enviado a um servidor. Imagens da carteirinha ficam só na tela e não são salvas.</p>
+    <h2>Localização e mapa</h2>
+    <p>A localização só é pedida quando você toca em “Usar minha localização”. Com a sua permissão, as coordenadas são enviadas ao serviço Nominatim, do OpenStreetMap, só para descobrir o seu município. O mapa é carregado do OpenStreetMap. A localização não é salva.</p>
     <h2>Contas</h2>
     <p>A criação de conta e o login ainda não estão conectados. Nenhum e-mail ou senha digitado nas telas de conta é guardado ou enviado.</p>
     <h2>Apagar os dados</h2>
@@ -861,7 +994,7 @@ const authSide = () => `<aside class="auth-side">${brandLink()}
   <div class="benefs">
     <div class="benef">${stk('scanner-celular',1)}<div><b>Registre pela foto</b><span>Você preenche olhando a imagem e revisa antes de salvar.</span></div></div>
     <div class="benef">${stk('lembrete-sino',1)}<div><b>Lembretes seus</b><span>Datas que você escolhe, sem recomendação médica.</span></div></div>
-    <div class="benef">${stk('privacidade',1)}<div><b>Só você vê</b><span>Seus dados ficam protegidos na sua conta. Apague quando quiser.</span></div></div>
+    <div class="benef">${stk('escudo-privacidade',1)}<div><b>Só você vê</b><span>Seus dados ficam protegidos na sua conta. Apague quando quiser.</span></div></div>
   </div></aside>`;
 const pwField = (id, label, ph, hint, auto) => `<div class="field"><label for="${id}">${label}</label>
   <div class="input-icon pw">${icon('lock','sm')}<input class="input" type="password" id="${id}" name="senha" placeholder="${ph}" autocomplete="${auto}" ${hint?`aria-describedby="${id}-h"`:''}>
@@ -946,9 +1079,10 @@ pages['visao-geral'] = () => {
       <form class="input-icon" style="margin-bottom:12px" onsubmit="event.preventDefault();go('#/unidades?q='+encodeURIComponent(this.q.value))">
         ${icon('search','sm')}<label class="sr-only" for="dq">Município, UF ou CEP</label><input class="input" id="dq" name="q" placeholder="Município, UF ou CEP"></form>
       ${mapBox()}
-      <p class="xs muted" style="margin:10px 0 0">A localização só é usada com a sua permissão no navegador e não é salva.</p>
+      <p class="xs muted" style="margin:10px 0 0">A localização só é usada com a sua permissão e não é salva.</p>
     </section>
   </div>
+  ${tipsCard()}
   <section class="card">
     <div class="card-head"><div><h2>Histórico recente</h2><p class="muted">Últimos registros adicionados à carteira</p></div><a class="btn ghost sm" href="#/carteira">Ver minha carteira</a></div>
     ${recent.length ? recordsTable(recent) : `<div class="empty">${illu('carteira-vacinacao')}<h3>Nenhum registro ainda</h3><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div>`}
@@ -956,15 +1090,50 @@ pages['visao-geral'] = () => {
 };
 let geoOn = false, geoPos = null;
 function mapBox(){
+  if(geoOn) return `<div class="map leaf" id="dashMap" role="img" aria-label="Mapa perto de você"></div>
+    <div class="map-cta"><button class="btn primary sm" onclick="go('#/unidades?perto=1')">${icon('map-pin','sm')}Ver postos de vacinação próximos a mim</button></div>`;
   const streets = `<svg class="streets" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="400" height="200" fill="#eef1f4"/><g fill="#e2ecdf"><rect x="250" y="20" width="90" height="60" rx="6"/><rect x="30" y="120" width="70" height="50" rx="6"/></g>
     <g stroke="#fff" stroke-width="10" fill="none"><path d="M0 70h400"/><path d="M0 150h400"/><path d="M120 0v200"/><path d="M220 0 300 200"/></g>
     <g stroke="#fff" stroke-width="5" fill="none"><path d="M0 110h400"/><path d="M60 0v200"/><path d="M350 0v200"/><path d="M160 70 200 150"/></g>
     <path d="M0 30 C 80 50 140 10 200 35 S 330 60 400 40" stroke="#cfe0f7" stroke-width="8" fill="none"/></svg>`;
-  return `<div class="map ${geoOn?'on':''}" id="map">${streets}
-    ${geoOn ? `<div class="you"><span class="dotp"></span><span>Você está aqui</span></div>`
-      : `<div class="over"><span class="pin-ic">${icon('map-pin','sm')}</span><span>Ative a localização para ver o mapa perto de você</span>
-         <button class="btn sm" onclick="askGeo()">${icon('locate','sm')}Habilitar localização</button></div>`}</div>`;
+  return `<div class="map" id="map">${streets}
+    <div class="over"><span class="pin-ic">${icon('map-pin','sm')}</span><span>Permita a localização para ver o mapa e os postos perto de você</span>
+      <button class="btn sm" onclick="askGeo()">${icon('locate','sm')}Usar minha localização</button></div></div>`;
+}
+/* Mapa: Leaflet (código aberto) + mapa do OpenStreetMap. Carregado só quando um mapa aparece. */
+let leafP = null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(window.L); if(leafP) return leafP;
+  leafP = new Promise((ok, no) => {
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    c.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; c.crossOrigin = ''; document.head.appendChild(c);
+    const sc = document.createElement('script'); sc.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    sc.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; sc.crossOrigin = '';
+    sc.onload = () => ok(window.L); sc.onerror = () => { leafP = null; no(new Error('leaflet')); }; document.head.appendChild(sc);
+  });
+  return leafP;
+}
+function makeMap(el, center, zoom){
+  const map = L.map(el, {scrollWheelZoom:false, zoomControl:true}).setView(center, zoom);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19,
+    attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+  return map;
+}
+const youMarker = (map) => geoPos && L.circleMarker([geoPos.lat, geoPos.lon], {radius:9, color:'#14171c', weight:3, fillColor:'#b4f01e', fillOpacity:1}).addTo(map).bindTooltip('Você está aqui');
+function mapFail(el){ el.innerHTML = '<p class="small muted" style="padding:16px;text-align:center">Não foi possível carregar o mapa agora.</p>'; el.classList.remove('leaf'); }
+function mountDash(){
+  const el = document.getElementById('dashMap'); if(!el || !geoPos) return;
+  loadLeaflet().then(() => { if(!document.body.contains(el)) return; const m = makeMap(el, [geoPos.lat, geoPos.lon], 14); youMarker(m); }).catch(() => mapFail(el));
+}
+function tipsCard(){
+  return `<section class="card" style="margin-bottom:16px"><div class="card-head"><div><h2>Vai tomar vacina?</h2><p class="muted">Dicas para o dia da vacina</p></div></div>
+    <ul class="tip-list">
+      <li class="main"><span class="ti">${icon('paperclip','sm')}</span><div><b>Peça o comprovante</b><span>Peça o comprovante de vacinação e anexe a foto aqui, junto da dose.</span></div></li>
+      <li><span class="ti">${icon('user','sm')}</span><div><b>Leve a carteirinha</b><span>E um documento com foto. Se tiver, leve o cartão do SUS.</span></div></li>
+      <li><span class="ti">${icon('check','sm')}</span><div><b>Confira antes de sair</b><span>Nome da vacina, dose, data e lote anotados certinho.</span></div></li>
+      <li><span class="ti">${icon('bell','sm')}</span><div><b>Precisa voltar?</b><span>Se a unidade indicar uma data, crie um lembrete.</span></div></li>
+    </ul></section>`;
 }
 function askGeo(after){
   if(!('geolocation' in navigator)){ toast('Seu navegador não oferece localização.'); return; }
@@ -995,14 +1164,18 @@ function confirmDelete(title, text, ok){
     <div class="actions"><button class="btn" data-close autofocus>Cancelar</button><button class="btn danger" id="okDel">${icon('trash','sm')}Excluir</button></div>`,
     ov => ov.querySelector('#okDel').onclick = () => { closeDialog(); ok(); });
 }
+function rowGo(e, el){ if(e.target.closest('button,a,input,label')) return; go(el.dataset.href); }
 function recordsTable(list){
-  return `<div class="table-wrap"><table>
+  const href = r => '#/vacina?n='+encodeURIComponent(r.vacina);
+  return `<div class="table-wrap rec-table"><table>
     <thead><tr><th>Vacina</th><th>Aplicação</th><th>Dose</th><th class="hide-m">Origem</th><th>Status</th><th><span class="sr-only">Ações</span></th></tr></thead>
-    <tbody>${list.map(r=>`<tr>
-      <td><div style="display:flex;gap:12px;align-items:center">${dIllu(r.vacina,'dz')}<div><div><a href="#/vacina?n=${encodeURIComponent(r.vacina)}">${esc(r.vacina)}</a></div><div class="sub">${esc(detalhe(r))||'&nbsp;'}</div></div></div></td>
+    <tbody>${list.map(r=>`<tr class="rowlink" data-href="${esc(href(r))}" onclick="rowGo(event,this)">
+      <td><div style="display:flex;gap:12px;align-items:center">${dIllu(r.vacina,'dz')}<div><div><a href="${esc(href(r))}">${esc(r.vacina)}</a></div><div class="sub">${esc(detalhe(r))||'&nbsp;'}</div></div></div></td>
       <td>${r.data?fmt(r.data):'<span class="sub">Não informada</span>'}</td><td>${esc(r.dose)}</td><td class="hide-m">${origemTxt(r)}</td><td>${statusBadge(r)}</td>
       <td style="text-align:right"><button class="icon-btn sm" data-menu aria-label="Mais ações para ${esc(r.vacina)}, ${esc(r.dose)}" onclick="recMenu(this,'${r.id}')">${icon('more')}</button></td></tr>`).join('')}
-    </tbody></table></div>`;
+    </tbody></table></div>
+  <ul class="rec-cards">${list.map(r=>`<li class="rec-card"><a href="${esc(href(r))}"><span class="av">${dIllu(r.vacina)}</span>
+    <span class="rc-b"><b>${esc(r.vacina)}</b><span class="s">${esc(r.dose)} · ${r.data?fmt(r.data):'data não informada'}</span>${statusBadge(r)}</span>${icon('chevron-right','sm')}</a></li>`).join('')}</ul>`;
 }
 function recMenu(btn,id){
   const r = db.records.find(x=>x.id===id);
@@ -1023,7 +1196,7 @@ pages['carteira'] = () => {
   const groups = vaccinesGrouped(filtered);
   const empty = !db.records.length
     ? `<div class="card empty">${illu('carteira-vacinacao')}<h3>Sua carteira ainda está vazia</h3><p class="muted">Adicione a primeira vacina digitando os dados ou lendo uma foto da carteirinha.</p><div class="row" style="justify-content:center;margin-top:8px"><a class="btn" href="#/ler-foto">${icon('camera','sm')}Ler carteirinha</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div></div>`
-    : `<div class="card empty">${illu('microrganismo-busca')}<h3>Nenhuma vacina encontrada</h3><p class="muted">Tente outro nome, sigla ou lote, ou limpe os filtros.</p><a class="btn" href="#/carteira">Limpar filtros</a></div>`;
+    : `<div class="card empty">${illu('lupa-busca')}<h3>Nenhuma vacina encontrada</h3><p class="muted">Tente outro nome, sigla ou lote, ou limpe os filtros.</p><a class="btn" href="#/carteira">Limpar filtros</a></div>`;
   return `
   <div class="page-head">
     <div><h1>Minha carteira</h1><p class="lead">Suas vacinas organizadas como na carteirinha de papel.</p></div>
@@ -1106,14 +1279,14 @@ pages['vacina'] = () => {
   const nome = qs().get('n') || '';
   const recs = db.records.filter(r=>r.vacina===nome).sort((a,b)=>(a.data||'9999').localeCompare(b.data||'9999'));
   if(!recs.length) return `<a class="back" href="#/carteira">${icon('chevron-left','sm')}Minha carteira</a>
-    <div class="card empty">${illu('microrganismo-busca')}<h3>Vacina não encontrada</h3><p class="muted">Ela pode ter sido excluída desta carteira.</p><a class="btn" href="#/carteira">Voltar para a carteira</a></div>`;
+    <div class="card empty">${illu('lupa-busca')}<h3>Vacina não encontrada</h3><p class="muted">Ela pode ter sido excluída desta carteira.</p><a class="btn" href="#/carteira">Voltar para a carteira</a></div>`;
   const rems = remsOf(nome), info = VAC_INFO[diseaseKey(nome)], last = recs.filter(r=>r.data).pop();
   const hist = [...recs].sort((a,b)=>a.criadoEm-b.criadoEm);
   const dia = t => { const d = new Date(t); return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`; };
   const doseCard = r => `<article class="card dose">
       <div class="dose-top"><span class="ok-dot ${r.status==='conferir'?'warn':''}">${icon(r.status==='conferir'?'alert-triangle':'check','sm')}</span><h3>${esc(r.dose)}</h3><span class="spacer"></span>${statusBadge(r)}</div>
       <dl class="dose-f"><div><dt>Data de aplicação</dt><dd>${r.data?fmt(r.data):'Não informada'}</dd></div><div><dt>Lote</dt><dd>${esc(r.lote)||'Não informado'}</dd></div><div><dt>Local</dt><dd>${esc(r.unidade)||'Não informado'}</dd></div></dl>
-      ${r.comprovante?`<div class="comp">${illu('carteira-vacinacao')}<div><b>${r.origem==='foto'?'Foto da carteirinha':'Comprovante'}</b><span class="xs muted">${esc(r.comprovante)} · ${r.origem==='foto'?'você revisou os dados':'anexado por você'}</span></div></div>`:''}
+      ${r.comprovante?`<div class="comp">${illu(r.origem==='foto'?'foto-revisao':'comprovante-anexo')}<div><b>${r.origem==='foto'?'Foto da carteirinha':'Comprovante'}</b><span class="xs muted">${esc(r.comprovante)} · ${r.origem==='foto'?'você revisou os dados':'anexado por você'}</span></div></div>`:''}
       ${r.obs||r.fabricante?`<p class="small muted" style="margin:0 0 14px">${esc([r.fabricante,r.obs].filter(Boolean).join(' · '))}</p>`:''}
       <div class="row"><a class="btn sm" href="#/adicionar?id=${r.id}">Editar dose</a>${r.status==='conferir'?`<button class="btn sm" onclick="markOk('${r.id}')">${icon('check','sm')}Marcar como conferido</button>`:''}</div></article>`;
   const remCard = x => `<article class="card dose">
@@ -1168,14 +1341,12 @@ pages['adicionar'] = () => {
     <form class="card" id="recForm" novalidate>
       <h2>Dados obrigatórios</h2><p class="muted" style="margin:2px 0 16px">Vacina, data de aplicação e dose</p>
       <div class="form-grid">
-        <div class="field full"><label for="f-vac">Vacina (obrigatório)</label>
-          <div class="input-icon">${icon('search','sm')}<input class="input" id="f-vac" name="vacina" data-combo="vac" autocomplete="off" value="${esc(v.vacina)}" placeholder="Ex.: Hepatite B" required></div>
-          <span class="hint">Digite parte do nome, a sigla ou o nome da doença, como “gripe”. Confira o nome no comprovante.</span><span class="err">Informe o nome da vacina.</span></div>
-        <div class="field"><label for="f-data">Data de aplicação (obrigatório)</label><input class="input" type="date" id="f-data" name="data" max="${today()}" value="${esc(v.data)}" required>
+        <div class="field full" data-field="vacina"><label for="f-vac">Vacina (obrigatório)</label>
+          ${vacField({id:'f-vac', name:'vacina', value:v.vacina})}
+          <span class="hint">Abra a lista e busque pelo nome, pela sigla ou pela doença, como “gripe”. Se não achar, use o nome como está no comprovante.</span><span class="err">Informe o nome da vacina.</span></div>
+        <div class="field" data-field="data"><label for="f-data">Data de aplicação (obrigatório)</label><input class="input" type="date" id="f-data" name="data" max="${today()}" value="${esc(v.data)}" required>
           <span class="hint">Não pode ser uma data futura.</span><span class="err">Informe uma data válida, até hoje.</span></div>
-        <div class="field"><label for="f-dose">Dose (obrigatório)</label><select class="input" id="f-dose" name="dose" required>
-          <option value="">Selecione</option>${DOSES.map(d=>`<option ${v.dose===d?'selected':''}>${d}</option>`).join('')}</select>
-          <span class="hint">Como aparece no comprovante.</span><span class="err">Selecione a dose.</span></div>
+        <div class="field full" data-field="dose" id="doseField">${doseBlock(v.vacina, v.dose, id)}</div>
       </div>
       <hr class="div">
       <h2>Informações opcionais</h2><p class="muted" style="margin:2px 0 16px">Ajudam a encontrar e comprovar o registro depois.</p>
@@ -1186,7 +1357,7 @@ pages['adicionar'] = () => {
         <div class="field"><label for="f-obs">Observações</label><input class="input" id="f-obs" name="obs" value="${esc(v.obs)}" placeholder="Ex.: aplicada em campanha"></div>
         <div class="field full"><span style="font-size:13px;font-weight:500">Comprovante</span>
           <label class="drop" id="drop" for="f-comp">
-            <span class="pin-ic" style="width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--elevation-1)">${icon('camera','sm')}</span>
+            ${illu('comprovante-anexo')}
             <strong style="font-weight:500" id="compName">${v.comprovante?esc(v.comprovante):'Arraste o comprovante (foto ou PDF)'}</strong>
             <span class="xs muted">ou selecione do computador · JPG, PNG ou PDF até 10 MB. Neste protótipo guardamos só o nome do arquivo.</span>
             <span class="btn sm">${icon('upload','sm')}Selecionar arquivo</span>
@@ -1197,6 +1368,7 @@ pages['adicionar'] = () => {
     </form>
     <aside class="stack">
       <div class="alert" style="margin:0">${icon('info')}<p><strong>Antes de salvar</strong>Você verá um resumo para confirmar. Nada é salvo sem a sua confirmação.</p></div>
+      <div class="alert ok" style="margin:0">${icon('paperclip')}<p><strong>Vai tomar vacina?</strong>Peça o comprovante de vacinação na unidade e anexe a foto aqui, junto da dose.</p></div>
       <div class="card"><h3>Origem do registro</h3><p class="muted" style="margin:2px 0 12px">Mostrada no detalhe e na lista</p>
         <span class="badge">${v.origem==='foto'?'Lido da foto':'Digitado por você'}</span>
         <p class="small" style="color:var(--color-text-secondary);margin:12px 0 0">Registros pessoais não são oficiais. Ter comprovante anexado não significa validação clínica.</p></div>
@@ -1204,9 +1376,21 @@ pages['adicionar'] = () => {
     </aside>
   </div>`;
 };
+function doseBlock(vac, sel, editId){
+  const head = `<span class="lbl" id="doseLbl" style="font-size:13px;font-weight:500">Dose (obrigatório)</span>`;
+  if(!vac) return head + `<p class="dose-wait">Escolha a vacina primeiro para ver as opções de dose.</p><span class="err">Selecione a dose.</span>`;
+  const had = db.records.filter(r=>r.vacina===vac && r.id!==editId).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+  const hadTxt = had.length ? `<p class="dose-had">${icon('circle-check','sm')} Você já registrou: ${had.map(r=>esc(r.dose)+(r.data?' ('+fmt(r.data)+')':'')).join(', ')}.</p>` : '';
+  const done = new Set(had.map(r=>r.dose));
+  return head + hadTxt + `<div class="dose-chips" role="radiogroup" aria-labelledby="doseLbl">${dosesFor(vac, sel).map(d=>`<label><input type="radio" name="dose" value="${esc(d)}" ${sel===d?'checked':''}><span>${esc(d)}</span>${done.has(d)?'<small>já registrada</small>':''}</label>`).join('')}</div>
+    <span class="hint">Escolha a dose que está no comprovante. As opções são os nomes usados nas carteirinhas: o app não diz quantas doses você precisa.</span><span class="err">Selecione a dose.</span>`;
+}
 function mountAdicionar(){
   const f = document.getElementById('recForm'); if(!f) return;
   const id = qs().get('id'); const rec = id ? db.records.find(x=>x.id===id) : null;
+  f.querySelector('input[name=vacina]').addEventListener('change', e => { const cur = f.querySelector('input[name=dose]:checked')?.value || '';
+    document.getElementById('doseField').innerHTML = doseBlock(e.target.value, cur, id); document.getElementById('doseField').classList.remove('invalid'); });
+  f.addEventListener('change', e => { if(e.target.name==='dose') document.getElementById('doseField').classList.remove('invalid'); });
   let comp = rec?.comprovante || '';
   const fileIn = document.getElementById('f-comp'), drop = document.getElementById('drop');
   const setFile = file => { if(!file) return; if(file.size > 10*1024*1024){ toast('Arquivo maior que 10 MB.'); return; } comp = file.name; document.getElementById('compName').textContent = file.name; };
@@ -1216,13 +1400,13 @@ function mountAdicionar(){
   drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); setFile(e.dataTransfer.files[0]); };
   f.onsubmit = e => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(f)); Object.keys(d).forEach(k => d[k] = String(d[k]).trim());
+    const d = Object.fromEntries(new FormData(f)); d.dose = d.dose || ''; Object.keys(d).forEach(k => d[k] = String(d[k]).trim());
     let ok = true;
-    const mark = (name, bad) => { f.querySelector(`[name=${name}]`).closest('.field').classList.toggle('invalid', bad); if(bad && ok){ f.querySelector(`[name=${name}]`).focus(); } if(bad) ok = false; };
+    const mark = (name, bad) => { const fld = f.querySelector(`[data-field=${name}]`); fld.classList.toggle('invalid', bad); if(bad && ok){ fld.querySelector('button.vp-btn,input:not([type=hidden]),select')?.focus(); } if(bad) ok = false; };
     mark('vacina', !d.vacina); mark('data', !d.data || d.data > today()); mark('dose', !d.dose);
     if(!ok) return;
     const rows = [['Vacina',d.vacina],['Data de aplicação',fmt(d.data)],['Dose',d.dose],['Unidade',d.unidade],['Fabricante',d.fabricante],['Lote',d.lote],['Observações',d.obs],['Comprovante',comp]].filter(x=>x[1]);
-    dialog(`<h2>Confirmar registro</h2><p class="lead" style="font-size:15px">Confira os dados antes de salvar na sua carteira.</p>
+    dialog(`${illu('registro-salvo')}<h2>Confirmar registro</h2><p class="lead" style="font-size:15px">Confira os dados antes de salvar na sua carteira.</p>
       <dl class="summary" style="margin-bottom:0">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd style="margin:0;text-align:right">${esc(v)}</dd></div>`).join('')}</dl>
       <p class="xs muted" style="margin:12px 0 0">Este é um registro pessoal, salvo só neste navegador. Não é um registro oficial.</p>
       <div class="actions"><button class="btn" data-close>Voltar e editar</button><button class="btn primary" id="okSave" autofocus>${icon('check','sm')}Salvar na carteira</button></div>`,
@@ -1261,9 +1445,9 @@ pages['ler-foto'] = () => {
         <div class="row" style="justify-content:space-between;margin-bottom:12px"><label class="check"><input type="checkbox" ${s.on?'checked':''} onchange="sugToggle(${i},this.checked)">Incluir ao salvar</label>
           <span class="row"><span class="xs muted">Registro ${i+1} de ${foto.sugs.length}</span><button type="button" class="icon-btn sm" aria-label="Remover registro ${i+1}" onclick="sugDel(${i})">${icon('trash','sm')}</button></span></div>
         <div class="form-grid">
-          <div class="field"><label for="sv${i}">Vacina (obrigatório)</label><input class="input" id="sv${i}" data-combo="vac" autocomplete="off" data-k="vacina" value="${esc(s.vacina)}" ${s.on?'':'disabled'}><span class="err">Informe a vacina.</span></div>
+          <div class="field"><label for="sv${i}">Vacina (obrigatório)</label>${vacField({id:'sv'+i, k:'vacina', value:s.vacina, disabled:!s.on})}<span class="err">Informe a vacina.</span></div>
           <div class="field"><label for="sd${i}">Data de aplicação</label><input class="input" type="date" id="sd${i}" max="${today()}" data-k="data" value="${esc(s.data)}" ${s.on?'':'disabled'}><span class="hint">Se estiver ilegível, deixe em branco: o registro fica como “Precisa conferir”.</span><span class="err">A data não pode ser futura.</span></div>
-          <div class="field"><label for="so${i}">Dose (obrigatório)</label><select class="input" id="so${i}" data-k="dose" ${s.on?'':'disabled'}><option value="">Selecione</option>${DOSES.map(d=>`<option ${s.dose===d?'selected':''}>${d}</option>`).join('')}</select><span class="err">Selecione a dose.</span></div>
+          <div class="field"><label for="so${i}">Dose (obrigatório)</label><select class="input" id="so${i}" data-k="dose" ${s.on?'':'disabled'}>${doseOpts(s.vacina, s.dose)}</select><span class="err">Selecione a dose.</span></div>
           <div class="field"><label for="sl${i}">Lote</label><input class="input" id="sl${i}" data-k="lote" value="${esc(s.lote)}" placeholder="Não identificado" ${s.on?'':'disabled'}></div>
         </div></div>`).join('')}
       <div class="card row" style="margin-top:12px;justify-content:space-between"><span class="xs muted">Você poderá editar os registros depois de salvar.</span>
@@ -1271,6 +1455,7 @@ pages['ler-foto'] = () => {
       </form>
     </section></div>`}`;
 };
+const doseOpts = (vac, sel) => `<option value="">${vac?'Selecione':'Escolha a vacina primeiro'}</option>${(vac?dosesFor(vac, sel):[]).map(d=>`<option ${sel===d?'selected':''}>${esc(d)}</option>`).join('')}`;
 function mountFoto(){
   const fi = document.getElementById('fimg');
   if(fi){
@@ -1284,7 +1469,8 @@ function mountFoto(){
     return;
   }
   const f = document.getElementById('sugForm'); if(!f) return;
-  f.addEventListener('input', e => { const el = e.target, card = el.closest('.sug'); if(card && el.dataset.k){ foto.sugs[+card.dataset.i][el.dataset.k] = el.value; } });
+  f.addEventListener('input', e => { const el = e.target, card = el.closest('.sug'); if(card && el.dataset.k){ const s = foto.sugs[+card.dataset.i]; s[el.dataset.k] = el.value;
+    if(el.dataset.k==='vacina'){ const sel = card.querySelector('[data-k=dose]'); sel.innerHTML = doseOpts(el.value, s.dose); s.dose = sel.value; } } });
   f.onsubmit = e => {
     e.preventDefault();
     const on = foto.sugs.filter(s=>s.on); if(!on.length){ toast('Selecione ao menos um registro.'); return; }
@@ -1293,7 +1479,7 @@ function mountFoto(){
       const flag = (k,bad) => { card.querySelector(`[data-k=${k}]`).closest('.field').classList.toggle('invalid',bad); if(bad && ok){ card.querySelector(`[data-k=${k}]`).focus(); } if(bad) ok=false; };
       flag('vacina', !s.vacina.trim()); flag('data', !!s.data && s.data>today()); flag('dose', !s.dose); });
     if(!ok) return;
-    dialog(`<h2>Confirmar ${on.length} ${on.length===1?'registro':'registros'}</h2><p class="lead" style="font-size:15px">Eles entram na carteira com a origem “Lido da foto”.</p>
+    dialog(`${illu('foto-revisao')}<h2>Confirmar ${on.length} ${on.length===1?'registro':'registros'}</h2><p class="lead" style="font-size:15px">Eles entram na carteira com a origem “Lido da foto”.</p>
       <div class="summary">${on.map(s=>`<div><span>${esc(s.vacina)}<br><span class="muted">${esc(s.dose)}${s.lote?' · Lote '+esc(s.lote):''}</span></span><span style="text-align:right">${s.data?fmt(s.data):'Sem data'}<br>${s.data?'<span class="badge">Registrado</span>':'<span class="badge warn">Precisa conferir</span>'}</span></div>`).join('')}</div>
       <div class="actions"><button class="btn" data-close>Voltar e editar</button><button class="btn primary" id="okFoto" autofocus>${icon('check','sm')}Salvar na carteira</button></div>`,
       ov => ov.querySelector('#okFoto').onclick = () => {
@@ -1323,6 +1509,10 @@ pages['calendario'] = () => {
     <div class="body"><div class="t">${t}</div><div class="s">${s1}</div>${s2?`<div class="s">${s2}</div>`:''}</div>${badge}</div>`;
   const sec = (key, title, sub, list, empty) => (calTab==='todos'||calTab===key) ? `<section style="margin-bottom:20px"><h3>${title}</h3><p class="muted" style="margin:0 0 10px">${sub}</p>${list.length?list.join(''):`<p class="small muted">${empty}</p>`}</section>` : '';
   const tabs = [['todos','Todos',prox.length+conf.length+reg.length],['prox','Próximos lembretes',prox.length],['conf','Precisa conferir',conf.length],['reg','Registrados',reg.length]];
+  if(!prox.length && !conf.length && !reg.length) return `
+  <div class="page-head"><div><h1>Calendário vacinal</h1><p class="lead">Suas doses registradas e os lembretes que você criou.</p></div></div>
+  <div class="card empty">${illu('calendario-vazio')}<h3>Nada marcado ainda</h3><p class="muted">As datas aparecem aqui quando você registra uma dose ou cria um lembrete.</p>
+    <div class="row" style="justify-content:center;margin-top:8px"><a class="btn" href="#/lembretes?novo=1">${icon('bell','sm')}Criar lembrete</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div></div>`;
   return `
   <div class="page-head"><div><h1>Calendário vacinal</h1><p class="lead">Suas doses registradas e os lembretes que você criou.</p></div><a class="btn" href="#/lembretes?novo=1">${icon('bell','sm')}Criar lembrete</a></div>
   <div class="alert">${icon('info')}<p><strong>Agenda pessoal, não é recomendação médica</strong>Mostramos só o que você registrou. O app não calcula próximas doses nem intervalos: confirme sempre com uma unidade de saúde.</p></div>
@@ -1358,7 +1548,7 @@ pages['lembretes'] = () => {
       <div class="tabs" role="tablist" style="margin-bottom:16px">
         <button class="tab ${remTab==='pend'?'active':''}" role="tab" aria-selected="${remTab==='pend'}" onclick="remTab='pend';render()">Pendentes<span class="n">${pend.length}</span></button>
         <button class="tab ${remTab==='done'?'active':''}" role="tab" aria-selected="${remTab==='done'}" onclick="remTab='done';render()">Concluídos<span class="n">${done.length}</span></button></div>
-      ${list.length ? list.map(remItem).join('') : `<div class="card empty">${illu(remTab==='pend'?'lembrete-sino':'calendario')}<h3>${remTab==='pend'?'Nenhum lembrete pendente':'Nenhum lembrete concluído'}</h3><p class="muted">${remTab==='pend'?'Use o formulário para criar um lembrete.':'Os lembretes marcados como concluídos aparecem aqui.'}</p></div>`}
+      ${list.length ? list.map(remItem).join('') : `<div class="card empty">${illu(remTab==='pend'?'lembrete-sino':'calendario-vazio')}<h3>${remTab==='pend'?'Nenhum lembrete pendente':'Nenhum lembrete concluído'}</h3><p class="muted">${remTab==='pend'?'Use o formulário para criar um lembrete.':'Os lembretes marcados como concluídos aparecem aqui.'}</p></div>`}
     </div>
     <form class="card" id="remForm" novalidate>
       <h2>${edit?'Editar lembrete':'Novo lembrete'}</h2><p class="muted" style="margin:2px 0 16px">Campos com “(obrigatório)” são necessários</p>
@@ -1443,7 +1633,7 @@ async function buscarUnidades(q, uf){
         tel:(e.numero_telefone_estabelecimento||'').trim(), lat:e.latitude_estabelecimento_decimo_grau, lon:e.longitude_estabelecimento_decimo_grau,
         turno:e.descricao_turno_atendimento||'', atual:e.data_atualizacao||''}));
     sortUni(); uni.status = 'done';
-  }catch(err){ if(uni.key!==key) return; uni.status = 'error'; uni.msg = err.user || 'Não foi possível consultar o CNES agora. Tente de novo em alguns minutos.'; }
+  }catch(err){ if(uni.key!==key) return; uni.status = 'error'; uni.net = !err.user; uni.msg = err.user || 'Não foi possível consultar o CNES agora. Tente de novo em alguns minutos.'; }
   render();
 }
 function uniItem(u){
@@ -1456,12 +1646,12 @@ function uniItem(u){
 pages['unidades'] = () => {
   const p = qs(), q = p.get('q')||'', uf = p.get('uf')||'';
   const shown = uni.list.slice(0, uni.shown);
-  const res = uni.status==='idle' ? `<div class="empty"><span class="pin-ic" style="width:44px;height:44px;border-radius:50%;background:var(--color-bg-muted);display:grid;place-items:center">${icon('map-pin')}</span>
+  const res = uni.status==='idle' ? `<div class="empty">${illu('mapa-unidades')}
         <h3>Faça uma busca</h3><p class="muted">Digite o CEP, ou o município e a UF.</p></div>`
-    : uni.status==='loading' ? `<div class="empty" aria-busy="true"><h3>Buscando unidades${uni.mun?' em '+esc(uni.mun.nome)+' – '+esc(uni.mun.uf):''}…</h3><p class="muted">Consultando o CNES. Em cidades grandes pode levar alguns segundos.</p></div>`
-    : uni.status==='error' ? `<div class="alert warn" style="margin:16px 0 0">${icon('alert-triangle')}<p><strong>Não deu para buscar</strong>${esc(uni.msg)}</p></div>`
-    : !uni.list.length ? `<div class="empty"><h3>Nenhuma unidade encontrada</h3><p class="muted">O CNES não lista postos ou centros de saúde que atendem pelo SUS em ${esc(uni.mun.nome)} – ${esc(uni.mun.uf)}.</p></div>`
-    : `<ul class="uni-list">${shown.map(uniItem).join('')}</ul>
+    : uni.status==='loading' ? `<div class="empty" aria-busy="true"><h3>${uni.step ? esc(uni.step) : 'Buscando unidades'+(uni.mun?' em '+esc(uni.mun.nome)+' – '+esc(uni.mun.uf):'')+'…'}</h3><p class="muted">Consultando o CNES. Em cidades grandes pode levar alguns segundos.</p></div>`
+    : uni.status==='error' ? `<div class="empty">${illu(uni.net?'sem-conexao':'lupa-busca')}<h3>${uni.net?'Sem resposta do CNES':'Não deu para buscar'}</h3><p class="muted">${esc(uni.msg)}</p>${uni.net?'<button class="btn" onclick="uni.key=\'\';mountUnidades()">Tentar de novo</button>':''}</div>`
+    : !uni.list.length ? `<div class="empty">${illu('lupa-busca')}<h3>Nenhuma unidade encontrada</h3><p class="muted">O CNES não lista postos ou centros de saúde que atendem pelo SUS em ${esc(uni.mun.nome)} – ${esc(uni.mun.uf)}.</p></div>`
+    : `${shown.some(u=>u.lat!=null)?'<div class="map leaf tall" id="uniMap" role="img" aria-label="Mapa com as unidades da lista" style="margin-top:16px"></div>':''}<ul class="uni-list">${shown.map(uniItem).join('')}</ul>
        ${uni.list.length>uni.shown?`<button class="btn" style="margin-top:12px" onclick="uni.shown+=20;render()">Mostrar mais (${uni.list.length-uni.shown})</button>`:''}`;
   return `
   <div class="page-head"><div><h1>Unidades de saúde</h1><p class="lead">Postos e centros de saúde que atendem pelo SUS, pelo CEP ou pelo município.</p></div></div>
@@ -1470,23 +1660,52 @@ pages['unidades'] = () => {
       <div class="field" style="flex:1;min-width:220px"><label for="u-q">Município ou CEP</label><div class="input-icon">${icon('search','sm')}<input class="input" id="u-q" name="q" value="${esc(q)}" placeholder="Ex.: Campinas ou 01001-000" autocomplete="postal-code"></div></div>
       <div class="field" style="width:130px"><label for="u-uf">UF</label><select class="input" id="u-uf" name="uf"><option value="">Escolha</option>${UFS.map(u=>`<option ${u===uf?'selected':''}>${u}</option>`).join('')}</select></div>
       <button class="btn primary" type="submit">${icon('search','sm')}Buscar</button>
-      <button class="btn" type="button" onclick="askGeo(()=>{ if(uni.list.length){ sortUni(); render(); } })">${icon('locate','sm')}${geoPos?'Ordenando pela distância':'Ordenar pela distância'}</button>
     </div>
-    <p class="xs muted" style="margin:10px 0 0">A UF só é necessária quando você busca pelo nome. A localização serve só para ordenar a lista pela distância, com a sua autorização, e não é salva.</p>
+    <div class="map-cta">${geoPos ? `<button class="btn primary" type="button" onclick="buscarPerto()">${icon('map-pin','sm')}Ver postos de vacinação próximos a mim</button>`
+      : `<button class="btn" type="button" onclick="askGeo()">${icon('locate','sm')}Usar minha localização</button>`}</div>
+    <p class="xs muted" style="margin:10px 0 0">A UF só é necessária quando você busca pelo nome. Com a sua permissão, a localização é enviada ao OpenStreetMap só para descobrir o seu município e ordenar a lista pela distância. Ela não é salva.</p>
   </form>
   <section class="card" aria-live="polite">
     <h2>${uni.status==='done'&&uni.mun ? `${uni.list.length} ${uni.list.length===1?'unidade':'unidades'} em ${esc(uni.mun.nome)} – ${esc(uni.mun.uf)}` : 'Resultados'}</h2>
     <p class="muted" style="margin:2px 0 0">Fonte: CNES, Dados Abertos do Ministério da Saúde${geoPos&&uni.status==='done'?' · da mais perto para a mais longe':''}</p>
     ${res}
   </section>
+  ${tipsCard().replace('style="margin-bottom:16px"','style="margin:16px 0 0"')}
   <div class="alert" style="margin:16px 0 0">${icon('info')}<p><strong>Confirme antes de ir</strong>O CNES não informa se a unidade tem sala de vacina nem quais vacinas há no dia. Os dados podem estar desatualizados: ligue para confirmar o horário e a disponibilidade.</p></div>`;
 };
+async function buscarPerto(){
+  if(!geoPos){ askGeo(buscarPerto); return; }
+  uni = {key:'perto', status:'loading', mun:null, list:[], shown:20, msg:'', step:'Descobrindo o seu município…'}; render();
+  try{
+    const r = await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${geoPos.lat.toFixed(5)}&lon=${geoPos.lon.toFixed(5)}&zoom=10&addressdetails=1&accept-language=pt-BR`);
+    const a = r.address || {}, nome = a.city || a.town || a.municipality || a.village || a.county, uf = (a['ISO3166-2-lvl4']||'').replace('BR-','');
+    if(a.country_code!=='br' || !nome || !UFS.includes(uf)) throw {user:'Não achamos um município brasileiro na sua localização. Busque pelo CEP ou pelo nome do município.'};
+    const h = `#/unidades?q=${encodeURIComponent(nome)}&uf=${uf}&perto=1`;
+    if(location.hash===h) buscarUnidades(nome, uf); else go(h);
+  }catch(err){ uni.status = 'error'; uni.net = !err.user; uni.msg = err.user || 'Não foi possível descobrir o seu município agora. Busque pelo CEP ou pelo nome do município.'; render(); }
+}
+function drawUniMap(){
+  const el = document.getElementById('uniMap'); if(!el) return;
+  const pts = uni.list.slice(0, uni.shown).filter(u=>u.lat!=null);
+  loadLeaflet().then(() => {
+    if(!document.body.contains(el)) return;
+    const m = makeMap(el, [pts[0].lat, pts[0].lon], 13);
+    pts.forEach(u => { const to = `https://www.google.com/maps/dir/?api=1&destination=${u.lat},${u.lon}`;
+      L.circleMarker([u.lat, u.lon], {radius:8, color:'#fff', weight:2, fillColor:'#1f4bf2', fillOpacity:1}).addTo(m)
+        .bindPopup(`<b>${esc(u.nome)}</b><br>${esc(u.end)}${u.km!=null?'<br>'+(u.km<1?Math.round(u.km*1000)+' m':u.km.toFixed(1).replace('.',',')+' km')+' de você':''}<br><a href="${to}" target="_blank" rel="noopener">Como chegar</a>`); });
+    youMarker(m);
+    const near = geoPos ? [[geoPos.lat, geoPos.lon], ...pts.slice(0,8).map(u=>[u.lat,u.lon])] : pts.map(u=>[u.lat,u.lon]);
+    m.fitBounds(L.latLngBounds(near), {padding:[28,28], maxZoom:15});
+  }).catch(() => mapFail(el));
+}
 function mountUnidades(){
+  drawUniMap();
   const f = document.getElementById('uniForm'); if(!f) return;
   f.onsubmit = e => { e.preventDefault(); const p = new URLSearchParams(); if(f.q.value.trim()) p.set('q',f.q.value.trim()); if(f.uf.value) p.set('uf',f.uf.value);
     const h = '#/unidades'+(p.toString()?'?'+p:''); if(location.hash===h) buscarUnidades(f.q.value.trim(), f.uf.value); else go(h); };
   const p = qs(), q = (p.get('q')||'').trim(), uf = p.get('uf')||'';
   if((q||uf) && uni.key !== q+'|'+uf) buscarUnidades(q, uf);
+  else if(p.get('perto') && !q && uni.key!=='perto') buscarPerto();
 }
 
 /* ---- Perfil ---- */
@@ -1509,10 +1728,10 @@ pages['perfil'] = () => `
     <aside class="stack">
       <section class="card"><h3>Confirmação do e-mail</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">O e-mail pessoa.demo@exemplo.com foi confirmado pelo link enviado.</p>
         <span class="badge ok">E-mail confirmado</span> <span class="xs muted">em 10/12/2026</span></section>
-      <section class="card stack"><div><h3>Dados deste navegador</h3><p class="small muted" style="margin:4px 0 0">Os registros ficam só neste navegador. Útil para apresentar o protótipo do zero.</p></div>
+      <section class="card stack"><div class="card-ill">${illu('frasco-teste')}<div><h3>Dados deste navegador</h3><p class="small muted" style="margin:4px 0 0">Os registros ficam só neste navegador. Útil para apresentar o protótipo do zero.</p></div></div>
         <button class="btn" onclick="resetDemo()">${icon('rotate','sm')}Restaurar dados de exemplo</button>
         <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>
-      <section class="card"><h3>Excluir conta</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Apaga a conta, os registros, os comprovantes e os lembretes. Não dá para desfazer.</p>
+      <section class="card"><div class="card-ill">${illu('excluir-conta')}<div><h3>Excluir conta</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Apaga a conta, os registros, os comprovantes e os lembretes. Não dá para desfazer.</p></div></div>
         <button class="btn danger" onclick="notYet()">Excluir minha conta</button></section>
     </aside>
   </div>`;
@@ -1526,10 +1745,10 @@ function resetDemo(){ dialog(`<h2>Restaurar dados de exemplo?</h2><p class="lead
 function clearAll(){ confirmDelete('Apagar todos os dados?','Todos os registros e lembretes serão removidos deste navegador. Isso não pode ser desfeito.', () => { db.records = []; db.reminders = []; save(); toast('Dados apagados.'); render(); }); }
 
 /* ================= Render ================= */
-const MOUNT = {'criar-conta':mountAuth, entrar:mountAuth, adicionar:mountAdicionar, 'ler-foto':mountFoto, lembretes:mountLembretes, unidades:mountUnidades, perfil:mountPerfil};
+const MOUNT = {'visao-geral':mountDash, 'criar-conta':mountAuth, entrar:mountAuth, adicionar:mountAdicionar, 'ler-foto':mountFoto, lembretes:mountLembretes, unidades:mountUnidades, perfil:mountPerfil};
 let lastRoute = '';
 function render(){
-  const r = routeName(), fn = pages[r] || pages['inicio'];
+  const r = routeName(), fn = pages[r] || pages['nao-encontrada'];
   document.body.classList.toggle('pub', PUBLIC.includes(r) || !pages[r]);
   closeMenu();
   const app = document.getElementById('app');
@@ -1538,7 +1757,7 @@ function render(){
   document.querySelector('.profile-pill .n').textContent = userName(); document.querySelector('.profile-pill .avatar').textContent = initials(userName());
   MOUNT[r] && MOUNT[r]();
   const titles = {'visao-geral':'Visão geral','carteira':'Minha carteira','adicionar':'Adicionar vacina','ler-foto':'Ler carteirinha','calendario':'Calendário','lembretes':'Lembretes','unidades':'Unidades de saúde','perfil':'Perfil','vacina':'Detalhes da imunização','inicio':'Início','criar-conta':'Criar conta','entrar':'Entrar','privacidade':'Privacidade'};
-  document.title = (titles[r]||'Início') + ' · Carteira de Vacinação Digital';
+  document.title = (titles[r]||(pages[r]?'Início':'Página não encontrada')) + ' · Carteira de Vacinação Digital';
   if(r !== lastRoute){ window.scrollTo(0,0); if(lastRoute) app.focus({preventScroll:true}); lastRoute = r; }
   if(r==='carteira' && qs().get('focus')==='busca') document.getElementById('busca')?.focus();
 }
