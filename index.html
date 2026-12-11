@@ -17,7 +17,7 @@
   --color-bg-inverse:#14171c; --color-bg-inverse-hover:#22272f; --color-bg-inverse-pressed:#353c47;
   --color-bg-accent:#1f5bd6; --color-bg-accent-subtle:#eef4ff; --color-bg-success-subtle:#ecf8f1;
   --color-bg-warning-subtle:#fff6e5; --color-bg-danger-subtle:#fdeeee; --color-bg-danger:#d23c3c; --color-bg-danger-hover:#a82828;
-  --color-text-primary:#14171c; --color-text-secondary:#4b5361; --color-text-tertiary:#6b7380; --color-text-disabled:#9aa2ad;
+  --color-text-primary:#14171c; --color-text-secondary:#4b5361; --color-text-tertiary:#5f6773; --color-text-disabled:#9aa2ad;
   --color-text-inverse:#ffffff; --color-text-accent:#1747ad; --color-text-success:#166b3a; --color-text-warning:#8a5a00; --color-text-danger:#a82828;
   --color-icon-primary:#14171c; --color-icon-secondary:#6b7380; --color-icon-inverse:#ffffff; --color-icon-accent:#1f5bd6;
   --color-icon-success:#1e8a4c; --color-icon-warning:#e8a317; --color-icon-danger:#d23c3c;
@@ -39,6 +39,7 @@ a{color:var(--color-text-accent);text-decoration:none}
 a:hover{text-decoration:underline}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:none;box-shadow:var(--focus-ring)}
+#app:focus,#app:focus-visible{outline:none;box-shadow:none}
 [hidden]{display:none !important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -221,6 +222,10 @@ td .sub{font-size:12px;color:var(--color-text-tertiary)}
 .sc.lime .btn{background:var(--color-bg-inverse);border-color:var(--color-bg-inverse);color:#fff}
 .sc.purple{background:#8b3cf6}
 .sc.orange{background:#ff7a1a;color:var(--color-text-primary)}
+.sc.one{margin-bottom:16px;min-height:0}
+.sc.one .row{gap:8px}
+.sc.lime .btn.light{background:#fff;border-color:#fff;color:var(--color-text-primary)}
+.stat.warn .ic{background:var(--color-bg-warning-subtle);color:var(--color-icon-warning)}
 /* ===== Ilustração da doença ===== */
 .av{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .av .illu{width:32px;height:32px}
@@ -242,8 +247,15 @@ a.blk:focus-visible{outline:3px solid var(--color-border-focus);outline-offset:2
 .bc .lb{font-weight:600}
 .bc.next{background:rgba(255,255,255,.72);color:var(--color-text-primary);outline:1.5px dashed rgba(20,23,28,.45);outline-offset:-4px}
 .bc.warn{background:#fff6e5;color:var(--color-text-warning)}
-.free{border:1.5px dashed var(--color-border-strong);border-radius:14px;min-height:96px;opacity:.6}
-.pile-floor{height:6px;border-radius:3px;background:var(--color-bg-muted);margin:12px 0 10px}
+.free{min-height:96px}
+.pile-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pile-top .pile-cap{margin:0}
+.blk.hl{animation:hl 2.4s ease-out 1}
+@keyframes hl{0%,40%{box-shadow:0 0 0 4px var(--color-bg-surface),0 0 0 7px var(--color-border-focus)}100%{box-shadow:none}}
+.legend.col{flex-direction:column;align-items:flex-start;gap:10px}
+.legend .items b{font-weight:600;color:var(--color-text-primary)}
+.legend .sw{width:16px;height:16px;border-radius:4px;display:grid;place-items:center;flex:none}
+.legend .sw .i{width:11px;height:11px}
 .legend{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--color-text-secondary)}
 .legend .items{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 .legend .it{display:flex;gap:8px;align-items:center}
@@ -399,7 +411,15 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .overlay{position:fixed;inset:0;background:rgba(20,23,28,.45);display:grid;place-items:center;padding:16px;z-index:50}
 .dialog{background:var(--color-bg-surface);border-radius:var(--radius-xl);box-shadow:var(--elevation-3);width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:24px}
 .dialog h2{font-size:20px;margin-bottom:6px}
-.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
+.help summary{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;list-style:none}
+.help summary::-webkit-details-marker{display:none}
+.help ul{margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--color-text-secondary)}
+.help b{color:var(--color-text-primary);font-weight:600}
+details.more summary{cursor:pointer;color:var(--color-text-secondary);padding:4px 0}
+details.more[open] summary{margin-bottom:8px}
+.cam-only{display:none}
+@media (pointer:coarse){ .cam-only{display:inline-flex} }
 .summary{border:1px solid var(--color-border-default);border-radius:var(--radius-md);margin-top:16px}
 .summary div{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;font-size:14px}
 .summary div + div{border-top:1px solid var(--color-border-default)}
@@ -408,6 +428,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 .menu button{display:flex;width:100%;align-items:center;gap:8px;padding:8px 10px;border:0;background:transparent;border-radius:var(--radius-sm);cursor:pointer;font-size:14px;text-align:left}
 .menu button:hover{background:var(--color-bg-hover)}
 .menu button.d{color:var(--color-text-danger)}
+.menu-h{display:flex;flex-direction:column;padding:8px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--color-border-default);max-width:260px}
+.menu-h b{font-size:14px;font-weight:600}
+.menu-h span{font-size:12px;color:var(--color-text-tertiary);overflow:hidden;text-overflow:ellipsis}
+.toast-act{border:0;background:transparent;color:#b4f01e;font:inherit;font-weight:600;cursor:pointer;padding:6px 4px;margin-left:4px}
+.notice .btn.ghost{color:var(--color-text-primary)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--color-bg-inverse);color:#fff;padding:12px 16px;border-radius:var(--radius-md);
   box-shadow:var(--elevation-3);display:flex;gap:10px;align-items:center;font-size:14px;z-index:60}
 
@@ -539,6 +564,30 @@ body.pub main{padding:0}
 
 /* ===== Navegação inferior (mobile) ===== */
 .bottom-nav{display:none}
+.btn.wide{width:100%}
+.tabs.seg .tab{display:inline-flex;align-items:center;gap:6px}
+/* Agenda: mês */
+.month-h{display:flex;align-items:center;gap:4px;margin-bottom:12px}
+.month-h h2{font-size:18px;min-width:180px;text-align:center}
+.month-h .btn{margin-left:auto}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mgrid .wd{font-size:12px;color:var(--color-text-tertiary);text-align:center;padding:4px 0;text-transform:uppercase}
+.mc{min-height:84px;border:1px solid var(--color-border-default);border-radius:var(--radius-sm);padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.mc.out{border:0}
+.mc .dn{font-size:12px;color:var(--color-text-secondary);font-weight:500}
+.mc.today .dn{background:var(--color-bg-inverse);color:#fff;border-radius:var(--radius-full);width:22px;height:22px;display:grid;place-items:center}
+.ev-chip{display:block;font-size:11px;line-height:15px;padding:2px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-text-primary)}
+.ev-chip:hover{text-decoration:none;filter:brightness(.97)}
+.ev-chip.rem{background:var(--color-bg-accent-subtle);color:var(--color-text-accent);outline:1px dashed var(--color-border-focus);outline-offset:-1px}
+.ev-chip.done{background:var(--color-bg-muted);color:var(--color-text-tertiary);text-decoration:line-through}
+.ev-chip.dose{background:var(--color-bg-success-subtle);color:var(--color-text-success)}
+.legend .sw.rem{width:14px;height:14px;border-radius:4px;background:var(--color-bg-accent-subtle);outline:1px dashed var(--color-border-focus);outline-offset:-1px}
+.legend .sw.dose{width:14px;height:14px;border-radius:4px;background:var(--color-bg-success-subtle);border:1px solid var(--color-text-success)}
+.month-list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.month-list .rem + .rem{margin-top:8px}
+/* Folha de baixo (mobile) para escolher como adicionar */
+.bn-add{align-self:center;justify-self:center;width:52px;height:52px;border-radius:50%;border:0;background:var(--color-bg-inverse);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--elevation-2);margin-top:-18px}
+.bn-add .i{width:24px;height:24px}
 
 /* ===== Responsivo ===== */
 @media (max-width:1180px){
@@ -561,10 +610,13 @@ body.pub main{padding:0}
   .sc{border-radius:24px;padding:16px 20px;min-height:0}
   .sc .illu{width:72px;height:72px}
   .prow,.pile{gap:6px}
-  .bc{min-height:76px;font-size:11px;line-height:14px;padding:6px 2px}
+  .bc{min-height:76px;font-size:12px;line-height:15px;padding:6px 2px}
   .bc .av{width:30px;height:30px}
   .bc .av .illu{width:24px;height:24px}
   .free{min-height:84px}
+  .filters .f{flex-wrap:nowrap;width:100%}
+  .filters .f .field:first-child{flex:1;min-width:0;width:auto !important}
+  .filters .f .field:last-child{width:128px !important;flex:none}
   .sum .blk{width:100%}
   .about-cols{grid-template-columns:1fr;gap:12px}
   .dose-f{grid-template-columns:1fr}
@@ -575,6 +627,20 @@ body.pub main{padding:0}
   .bottom-nav a:hover{text-decoration:none}
   .bottom-nav .dot{position:absolute;top:4px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--color-bg-accent)}
   .stat .num{font-size:28px}
+  .icon-btn.sm{width:44px;height:44px}
+  .lp-foot a,.lp-foot button{display:inline-flex;align-items:center;min-height:44px}
+  .toast{bottom:calc(88px + env(safe-area-inset-bottom));max-width:calc(100% - 24px)}
+}
+@media (max-width:860px){
+  .overlay.sheet{place-items:end center;padding:0}
+  .overlay.sheet .dialog{border-radius:24px 24px 0 0;width:100%;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  .mc{min-height:44px;align-items:center;justify-content:flex-start;padding:4px 2px}
+  .mc .ev-chip{font-size:0;width:8px;height:8px;padding:0;border-radius:50%;outline:0}
+  .mc .ev-chip.rem{background:var(--color-bg-accent)} .mc .ev-chip.dose{background:var(--color-icon-success)} .mc .ev-chip.done{background:var(--color-border-strong)}
+  .mc.has{border-color:var(--color-border-strong)}
+  .mc .dn{font-size:13px}
+  .month-h h2{min-width:0;flex:1;font-size:16px}
+  .month-list{position:static;width:auto;height:auto;overflow:visible;clip:auto;margin-top:16px}
 }
 @media (max-width:520px){ .stats{grid-template-columns:1fr 1fr;gap:10px} .stat{padding:14px} .page-head .row{width:100%} .page-head .row .btn{flex:1} }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
@@ -588,10 +654,9 @@ body.pub main{padding:0}
   </a>
   <div class="top-actions">
     <a class="icon-btn" href="#/carteira?focus=busca" aria-label="Buscar vacina" data-icon="search"></a>
-    <a class="icon-btn" href="#/lembretes" aria-label="Lembretes" data-icon="bell"></a>
-    <button class="profile-pill" onclick="go('#/perfil')" aria-label="Perfil">
+    <button class="profile-pill" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Menu da conta" onclick="accountMenu(this)">
       <span class="avatar">PD</span>
-      <span class="who"><span class="n" style="display:block">Pessoa Demo</span><span class="s">Dados fictícios</span></span>
+      <span class="who"><span class="n" style="display:block">Pessoa Demo</span><span class="s">Modo de teste</span></span>
       <span data-icon="chevron-down" class="hide-m"></span>
     </button>
   </div>
@@ -640,6 +705,13 @@ const ICONS = {
   'eye-off':'<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
   'mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/>',
   'flask':'<path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+  'download':'<path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>',
+  'printer':'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+  'calendar-plus':'<path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/><path d="M12 14v6"/><path d="M9 17h6"/>',
+  'help':'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  'list':'<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>',
+  'arrow-down':'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  'log-out':'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
   'rotate':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'
 };
 const icon = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -670,12 +742,16 @@ function diseaseKey(nome){
 const dIllu = (nome, cls='') => { const k = diseaseKey(nome);
   return `<img class="illu ${cls}" src="assets/illustrations/${ILLU_OK.includes(k)?'doenca-'+k:'carteira-vacinacao'}.png" alt="" width="256" height="256" loading="lazy">`; };
 const PALETTE = {blue:['#1f4bf2','#ffffff'], lime:['#b4f01e','#14171c'], purple:['#8b3cf6','#ffffff'], orange:['#ff7a1a','#14171c']};
-const COLOR_BY = {influenza:'blue', difteria:'blue', 'febre-amarela':'lime', meningite:'lime', covid:'purple', 'hepatite-b':'orange', hpv:'orange'};
-function colorOf(nome){
-  const k = diseaseKey(nome); if(COLOR_BY[k]) return COLOR_BY[k];
-  let h = 0; for(const c of nome||'') h = (h*31 + c.charCodeAt(0)) >>> 0;
-  return ['purple','blue','orange','lime'][h % 4];
+/* A cor do bloco diz contra o que a vacina protege: vírus, bactéria ou os dois (vacinas combinadas).
+   Vacinas digitadas que não estão no catálogo ficam em azul. */
+const VIRUS = ['hepatite-b','influenza','febre-amarela','covid','hpv','poliomielite','sarampo','varicela','rotavirus','hepatite-a','dengue','herpes-zoster','vsr','raiva','chikungunya','mpox'];
+const BACT = ['difteria','meningite','coqueluche','tetano','pneumococo','tuberculose','febre-tifoide'];
+const AGENTE = {v:{cor:'purple', t:'Vírus'}, b:{cor:'lime', t:'Bactéria'}, vb:{cor:'orange', t:'Vírus e bactéria'}, x:{cor:'blue', t:'Outra'}};
+function agentOf(nome){
+  const e = vacEntry(nome); if(e && /^(Pentavalente|Hexavalente)$/.test(e.n)) return 'vb';
+  const k = diseaseKey(nome); return VIRUS.includes(k) ? 'v' : BACT.includes(k) ? 'b' : 'x';
 }
+const colorOf = nome => AGENTE[agentOf(nome)].cor;
 
 /* ================= Dados (LocalStorage) ================= */
 const KEY = 'carteira-vacinacao.v2';
@@ -722,6 +798,22 @@ const VACINAS = [
 VACINAS.filter(v=>['Herpes-zóster','VSR (vírus sincicial respiratório)','Raiva','Chikungunya','Febre tifoide','Mpox'].includes(v.n)).forEach(v=>v.g='outra');
 const CATALOGO = VACINAS.map(v=>v.n);
 const uid = () => Math.random().toString(36).slice(2,10);
+/* Limpa os dados que chegam de fora (arquivo importado, nuvem ou cópia do aparelho): só os campos
+   esperados, no formato esperado. Impede que um arquivo adulterado injete código na página. */
+const okId = v => typeof v==='string' && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : uid();
+const okTxt = (v, max=200) => typeof v==='string' ? v.slice(0, max) : '';
+const okDate = v => typeof v==='string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+function cleanData(d){
+  const ids = new Set(), uniq = id => { while(ids.has(id)) id = uid(); ids.add(id); return id; };
+  const records = (Array.isArray(d?.records) ? d.records : []).filter(r => r && typeof r.vacina==='string' && r.vacina.trim()).slice(0, 2000).map(r => ({
+    id: uniq(okId(r.id)), vacina: okTxt(r.vacina, 120), dose: okTxt(r.dose, 60), data: okDate(r.data), lote: okTxt(r.lote, 60), unidade: okTxt(r.unidade),
+    fabricante: okTxt(r.fabricante, 120), obs: okTxt(r.obs, 1000), origem: r.origem==='foto' ? 'foto' : 'digitado', status: r.status==='conferir' ? 'conferir' : 'registrado',
+    comprovante: okTxt(r.comprovante), criadoEm: Number.isFinite(r.criadoEm) ? r.criadoEm : Date.now() }));
+  const reminders = (Array.isArray(d?.reminders) ? d.reminders : []).filter(r => r && typeof r.titulo==='string').slice(0, 2000).map(r => ({
+    id: uniq(okId(r.id)), titulo: okTxt(r.titulo, 200), data: okDate(r.data), vacina: okTxt(r.vacina, 120), dose: okTxt(r.dose, 60), obs: okTxt(r.obs, 1000),
+    done: r.done === true, doneAt: r.done === true ? (okDate(r.doneAt) || null) : null }));
+  return {records, reminders};
+}
 function seed(){
   const r = (vacina,dose,data,extra={}) => ({id:uid(),vacina,dose,data,lote:'',unidade:'',fabricante:'',obs:'',origem:'digitado',status:'registrado',comprovante:'',criadoEm:Date.now(),...extra});
   let t = Date.now() - 1e8; const s = o => ({...o, criadoEm: (t += 1e6)});
@@ -752,11 +844,140 @@ function seed(){
     ui:{collapsed:false}
   };
 }
-let db;
-try { db = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch(e){ db = seed(); }
-db.ui = db.ui || {collapsed:false};
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ toast('Não foi possível salvar neste navegador.'); } };
+/* ================= Conta e dados na nuvem (Supabase, plano grátis) =================
+   Preencha url e anonKey com os dados do seu projeto (Project Settings > API).
+   anonKey é a chave PÚBLICA (anon / publishable). Nunca coloque aqui a service_role ou a secret key.
+   Enquanto estiverem vazias, o site funciona só no modo de teste, com os dados neste navegador. */
+const SUPABASE = {url:'https://exgweyoisjiytfmfzpct.supabase.co', anonKey:'sb_publishable_a-OD0IXi4J6e8OqvR98aYQ_gQxZHtIL'};
+const SB_SRC = 'https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js', SB_SRI = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
+const KEY_CONTA = 'carteira-vacinacao.conta.';
+const cloudOn = () => !!(SUPABASE.url && SUPABASE.anonKey);
+let db, sess = null, sb = null, syncState = '', pushTimer;
+const loadLocal = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback(); } catch(e){ return fallback(); } };
+const curKey = () => sess ? KEY_CONTA + sess.user.id : KEY;
+db = loadLocal(KEY, seed); db.ui = db.ui || {collapsed:false}; Object.assign(db, cleanData(db));
+/* Salva neste aparelho na hora e, com conta, envia para a nuvem logo em seguida. */
+const save = () => {
+  if(sess) db.ui.pend = true;
+  try { localStorage.setItem(curKey(), JSON.stringify(db)); } catch(e){ toast('Não foi possível salvar neste aparelho.'); }
+  if(sess){ clearTimeout(pushTimer); pushTimer = setTimeout(syncCloud, 700); }
+};
 save();
+function loadScript(src, integrity){
+  return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.integrity = integrity; sc.crossOrigin = 'anonymous';
+    sc.onload = ok; sc.onerror = () => no(new Error(src)); document.head.appendChild(sc); });
+}
+async function sbClient(){
+  if(sb) return sb;
+  await loadScript(SB_SRC, SB_SRI);
+  sb = window.supabase.createClient(SUPABASE.url, SUPABASE.anonKey, {auth:{flowType:'pkce', detectSessionInUrl:true, persistSession:true}});
+  return sb;
+}
+const pillSub = () => !sess ? 'Modo de teste' : ({saving:'Salvando…', offline:'Sem internet: salvo no aparelho', error:'Não salvou na conta'})[syncState] || 'Salvo na sua conta';
+function setSync(st){ const was = syncState; syncState = st; const el = document.querySelector('.profile-pill .s'); if(el) el.textContent = pillSub();
+  const bad = x => ['offline','error'].includes(x); if(bad(st) !== bad(was) && ['visao-geral','carteira'].includes(routeName())) render(); }
+
+/* ---- Junção de dados entre aparelhos ----
+   Guardamos a "base": a carteira como estava na última vez que este aparelho e a nuvem combinaram.
+   Para cada registro e lembrete, comparamos base, aparelho e nuvem:
+   - só um lado mudou (criou, editou ou apagou): vale a mudança desse lado;
+   - os dois mudaram do mesmo jeito: tanto faz;
+   - os dois mudaram de jeitos diferentes: um apagou e o outro editou → fica a edição (nada se perde);
+     os dois editaram → fica a versão deste aparelho, que é a que a pessoa acabou de ver. */
+const baseKey = () => curKey() + '.base';
+const pick = d => ({records: d?.records || [], reminders: d?.reminders || []});
+const pickClean = d => cleanData(d);
+function merge3(base, local, remote){
+  const out = {}, conflitos = {n:0};
+  for(const k of ['records','reminders']){
+    const m = list => new Map((list||[]).map(x => [x.id, x]));
+    const B = m(base[k]), L = m(local[k]), R = m(remote[k]), J = x => x===undefined ? undefined : JSON.stringify(x);
+    const ids = [...new Set([...L.keys(), ...R.keys(), ...B.keys()])], res = [];
+    for(const id of ids){
+      const b = J(B.get(id)), l = J(L.get(id)), r = J(R.get(id));
+      let v;
+      if(l === r) v = L.get(id);
+      else if(l === b) v = R.get(id);
+      else if(r === b) v = L.get(id);
+      else { v = L.get(id) ?? R.get(id); if(l !== undefined && r !== undefined) conflitos.n++; }
+      if(v !== undefined) res.push(v);
+    }
+    out[k] = res;
+  }
+  return {dados: out, conflitos: conflitos.n};
+}
+let syncing = null;
+/* Busca a nuvem, junta com o aparelho e grava. Usa a data da última gravação como trava:
+   se outro aparelho gravou no meio do caminho, junta de novo em vez de passar por cima. */
+function syncCloud(){ if(!syncing) syncing = doSync().finally(() => { syncing = null; }); return syncing; }
+async function doSync(){
+  if(!sess || !sb) return;
+  const id = sess.user.id, key = curKey(), bkey = baseKey(); setSync('saving');
+  for(let tent = 0; tent < 4; tent++){
+    const { data, error } = await sb.from('carteiras').select('dados, atualizado_em').eq('user_id', id).maybeSingle();
+    if(!sess || sess.user.id !== id) return;
+    if(error){ setSync(navigator.onLine ? 'error' : 'offline'); return; }
+    const remote = pickClean(data?.dados), base = pick(loadLocal(bkey, () => null)), localTxt = JSON.stringify(pick(db)), local = JSON.parse(localTxt);
+    const { dados, conflitos } = merge3(base, local, remote);
+    const igualNuvem = data && JSON.stringify(dados) === JSON.stringify(remote);
+    let ok = true;
+    if(!igualNuvem){
+      const agora = new Date().toISOString();
+      const q = data
+        ? sb.from('carteiras').update({dados, atualizado_em: agora}).eq('user_id', id).eq('atualizado_em', data.atualizado_em).select('user_id')
+        : sb.from('carteiras').insert({user_id: id, dados, atualizado_em: agora}).select('user_id');
+      const w = await q;
+      if(!sess || sess.user.id !== id) return;
+      if(w.error && w.error.code !== '23505'){ setSync(navigator.onLine ? 'error' : 'offline'); return; }
+      ok = !w.error && (w.data || []).length > 0;
+    }
+    if(!ok) continue; /* outro aparelho gravou antes: busca de novo e junta */
+    const mudou = JSON.stringify(dados) !== localTxt;
+    /* Se a pessoa mexeu em algo enquanto sincronizava, não sobrescreve: agenda outra rodada. */
+    if(JSON.stringify(pick(db)) !== localTxt){ try { localStorage.setItem(bkey, JSON.stringify(dados)); } catch(e){} clearTimeout(pushTimer); pushTimer = setTimeout(syncCloud, 300); return; }
+    db.records = dados.records; db.reminders = dados.reminders; db.ui.pend = false;
+    try { localStorage.setItem(key, JSON.stringify(db)); localStorage.setItem(bkey, JSON.stringify(dados)); } catch(e){}
+    setSync('saved');
+    if(mudou){ if(!document.querySelector('.dialog') && !(formDirty && routeName()==='adicionar')) render();
+      if(conflitos) toast('A carteira foi editada em outro aparelho. Juntamos as mudanças; confira os registros alterados.'); }
+    return;
+  }
+  setSync('error');
+}
+const pushCloud = syncCloud;
+window.addEventListener('online', () => { if(sess) syncCloud(); });
+/* Ao voltar para o site (outra aba ou app), traz o que mudou em outros aparelhos. */
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && sess) syncCloud(); });
+/* Abre a carteira da conta: primeiro a cópia do aparelho (rápido e sem internet), depois junta com a da nuvem. */
+async function loadCloud(){
+  db = loadLocal(curKey(), () => ({records:[], reminders:[], ui:{collapsed:false}})); db.ui = db.ui || {}; Object.assign(db, cleanData(db));
+  db.ui.nome = db.ui.nome || sess.user.user_metadata?.nome || '';
+  render();
+  await syncCloud();
+}
+async function bootCloud(){
+  if(!cloudOn()) return;
+  const url = new URLSearchParams(location.search), hadCode = url.has('code'), recovery = url.has('nova');
+  try { await sbClient(); } catch(e){ toast('Não foi possível conectar à conta agora. Você pode usar o modo de teste.'); return; }
+  sb.auth.onAuthStateChange((ev, s) => {
+    const was = sess?.user.id; sess = s;
+    setTimeout(() => {
+      if(ev==='PASSWORD_RECOVERY'){ go('#/nova-senha'); return; }
+      if(s && s.user.id !== was){ loadCloud(); if(['criar-conta','entrar'].includes(routeName()) || (hadCode && !recovery)) go('#/visao-geral'); }
+      else if(!s && was){ db = loadLocal(KEY, seed); db.ui = db.ui || {}; syncState = ''; go('#/inicio'); render(); }
+    });
+  });
+  const { data:{ session } } = await sb.auth.getSession();
+  if(hadCode){ history.replaceState(null, '', location.pathname + location.hash); if(recovery && session) go('#/nova-senha'); else if(!session) toast('E-mail confirmado. Entre com o seu e-mail e senha.'); }
+}
+function logout(){
+  closeMenu();
+  if(!sess){ go('#/inicio'); return; }
+  const out = async () => { const id = sess.user.id; closeDialog(); await sb.auth.signOut({scope:'local'}); localStorage.removeItem(KEY_CONTA + id); localStorage.removeItem(KEY_CONTA + id + '.base'); toast('Você saiu da conta.'); };
+  if(db.ui.pend) dialog(`<h2>Sair da conta?</h2><p class="lead" style="font-size:15px">Algumas mudanças ainda não chegaram na sua conta, porque o envio não terminou ou faltou internet. Se sair agora, elas serão perdidas.</p>
+    <div class="actions"><button class="btn primary" data-close autofocus>Continuar na conta</button><button class="btn" id="okOut">Sair mesmo assim</button></div>`, ov => ov.querySelector('#okOut').onclick = out);
+  else out();
+}
 
 /* ================= Utilidades ================= */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -778,16 +999,115 @@ function vaccinesGrouped(list){
   return [...map.entries()].map(([nome, recs]) => ({nome, recs: recs.sort((a,b)=>(a.data||'').localeCompare(b.data||''))}));
 }
 const fmtS = iso => { if(!iso) return ''; const [y,m,d] = iso.split('-'); return `${d}/${m}/${y.slice(2)}`; };
-const userName = () => db.ui.nome || 'Pessoa Demo';
+const userName = () => db.ui.nome || (sess ? sess.user.email.split('@')[0] : 'Pessoa Demo');
+const emailOf = () => sess ? sess.user.email : 'pessoa.demo@exemplo.com';
 const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('') || 'PD';
 const notYet = () => toast('Ainda não conectado: isso chega junto com o login.');
 
 let toastTimer;
-function toast(msg){
+/* toast(msg) ou toast(msg, {label, run}): a ação aparece como botão (ex.: Desfazer) e o aviso fica mais tempo. */
+function toast(msg, act){
   document.querySelector('.toast')?.remove();
-  document.body.insertAdjacentHTML('beforeend', `<div class="toast" role="status">${icon('circle-check')}<span>${esc(msg)}</span></div>`);
-  clearTimeout(toastTimer); toastTimer = setTimeout(()=>document.querySelector('.toast')?.remove(), 3200);
+  document.body.insertAdjacentHTML('beforeend', `<div class="toast" role="status">${icon('circle-check')}<span>${esc(msg)}</span>${act?`<button class="toast-act">${esc(act.label)}</button>`:''}</div>`);
+  const t = document.querySelector('.toast');
+  if(act) t.querySelector('.toast-act').onclick = () => { t.remove(); act.run(); };
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.remove(), act ? 8000 : 3200);
 }
+/* Exclui na hora e oferece "Desfazer" por 8 segundos, em vez de pedir confirmação. */
+function removeWithUndo(msg, doRemove, after){
+  const snap = {records:[...db.records], reminders:[...db.reminders]};
+  doRemove(); save(); after ? after() : render();
+  toast(msg, {label:'Desfazer', run:() => { db.records = snap.records; db.reminders = snap.reminders; save(); render(); toast('Desfeito.'); }});
+}
+
+/* ---- Cópia dos dados: baixar, importar e imprimir ---- */
+function download(name, text, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function exportData(){
+  const data = {app:'carteira-vacinacao', versao:2, exportadoEm:new Date().toISOString(), nome:userName(), records:db.records, reminders:db.reminders};
+  download(`carteira-vacinacao-${today()}.json`, JSON.stringify(data, null, 2), 'application/json');
+  db.ui.backupEm = today(); save(); toast('Cópia baixada. Guarde o arquivo num lugar seguro.');
+}
+function importData(input){
+  const file = input.files[0]; input.value = ''; if(!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let d; try { d = JSON.parse(rd.result); } catch(e){ toast('Esse arquivo não é uma cópia da carteira.'); return; }
+    if(!d || d.app!=='carteira-vacinacao' || !Array.isArray(d.records) || !Array.isArray(d.reminders)){ toast('Esse arquivo não é uma cópia da carteira.'); return; }
+    const { records: recs, reminders: rems } = cleanData(d);
+    dialog(`<h2>Importar a cópia?</h2><p class="lead" style="font-size:15px">O arquivo tem ${recs.length} ${recs.length===1?'registro':'registros'} e ${rems.length} ${rems.length===1?'lembrete':'lembretes'}. Eles vão substituir os dados que estão neste navegador agora.</p>
+      <div class="actions"><button class="btn" data-close autofocus>Cancelar</button><button class="btn primary" id="okImp">Substituir pelos dados da cópia</button></div>`,
+      ov => ov.querySelector('#okImp').onclick = () => { db.records = recs; db.reminders = rems; save(); closeDialog(); render(); toast('Cópia importada.'); });
+  };
+  rd.readAsText(file);
+}
+/* PDF da carteira, gerado no próprio aparelho com jsPDF (nada é enviado). */
+const PDF_SRC = 'https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js', PDF_SRI = 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3';
+async function downloadPDF(){
+  if(!db.records.length){ toast('Sua carteira ainda não tem vacinas para pôr no PDF.'); return; }
+  toast('Gerando o PDF…');
+  try { if(!window.jspdf) await loadScript(PDF_SRC, PDF_SRI); } catch(e){ toast('Não foi possível gerar o PDF agora. Confira a internet e tente de novo.'); return; }
+  const doc = new window.jspdf.jsPDF({unit:'mm', format:'a4'});
+  const T = t => String(t ?? '').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...').replace(/[^\x00-\xFF]/g,'');
+  const PW = 210, PH = 297, M = 16, LH = 4.6; let y = M;
+  const recs = [...db.records].sort((a,b)=>a.vacina.localeCompare(b.vacina,'pt') || (a.data||'').localeCompare(b.data||''));
+  const nVac = new Set(recs.map(r=>r.vacina)).size;
+  doc.setFont('helvetica','bold'); doc.setFontSize(18); doc.text(T('Carteira de vacinação'), M, y+5); y += 13;
+  doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.text(T(`${userName()}${sess?' · '+emailOf():''}`), M, y); y += 6;
+  doc.setFontSize(9); doc.setTextColor(95);
+  const disc = doc.splitTextToSize(T(`Gerado em ${fmt(today())}. ${recs.length} ${recs.length===1?'dose registrada':'doses registradas'} de ${nVac} ${nVac===1?'vacina':'vacinas'}. Registro pessoal feito por você: não é um documento oficial e não substitui a carteirinha. Na dúvida, confirme numa unidade de saúde.`), PW-2*M);
+  doc.text(disc, M, y); y += disc.length*4 + 5; doc.setTextColor(0);
+  const table = (cols, rows) => {
+    const head = () => { doc.setFillColor(238,240,243); doc.rect(M, y-4, PW-2*M, 7, 'F'); doc.setFont('helvetica','bold'); doc.setFontSize(9);
+      let x = M; cols.forEach(([t,w]) => { doc.text(T(t), x+1.5, y); x += w; }); y += 6; doc.setFont('helvetica','normal'); };
+    head();
+    rows.forEach(row => {
+      const cells = row.map((t,i) => doc.splitTextToSize(T(t), cols[i][1]-3)), h = Math.max(...cells.map(c=>c.length))*LH + 2;
+      if(y + h > PH - M - 6){ doc.addPage(); y = M + 4; head(); }
+      let x = M; cells.forEach((c,i) => { doc.text(c, x+1.5, y); x += cols[i][1]; });
+      doc.setDrawColor(222); doc.line(M, y+h-LH+0.5, PW-M, y+h-LH+0.5); y += h;
+    });
+  };
+  table([['Vacina',48],['Dose',24],['Data',22],['Lote',24],['Unidade',30],['Situação',30]],
+    recs.map(r => [r.vacina, r.dose, r.data?fmt(r.data):'Não informada', r.lote||'-', r.unidade||'-', (r.status==='conferir'?'Precisa conferir':'Registrado')+(r.origem==='foto'?' (lido da foto)':'')]));
+  const pend = pending();
+  if(pend.length){
+    y += 6; if(y > PH - M - 30){ doc.addPage(); y = M + 4; }
+    doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.text(T('Lembretes que você criou'), M, y); y += 7;
+    table([['Data',24],['Lembrete',100],['Vacina',54]], pend.map(r => [fmt(r.data), r.titulo, [r.vacina, r.dose].filter(Boolean).join(' · ') || '-']));
+  }
+  const n = doc.getNumberOfPages();
+  for(let i=1; i<=n; i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(120);
+    doc.text(T(`Carteira de Vacinação Digital · página ${i} de ${n}`), M, PH-8); }
+  doc.save(`carteira-vacinacao-${today()}.pdf`);
+  toast('PDF baixado.');
+}
+/* Aviso no modo de teste: os dados ficam só neste navegador. Com conta, aparece só se o envio para a nuvem falhar. */
+const storageNotice = () => {
+  if(sess) return ['offline','error'].includes(syncState) ? `<div class="alert warn notice">${icon('alert-triangle')}<p><strong>Ainda não salvou na sua conta</strong>${syncState==='offline'?'Sem internet agora. Suas mudanças estão guardadas neste aparelho e vão para a conta quando a conexão voltar.':'Algo falhou ao enviar. Suas mudanças estão guardadas neste aparelho.'}</p><button class="btn sm" onclick="pushCloud()">Tentar de novo</button></div>` : '';
+  if(db.ui.avisoNav || !db.records.length) return '';
+  return `<div class="alert warn notice">${icon('alert-triangle')}<div><p><strong>Você está no modo de teste</strong>${cloudOn()?'Os dados ficam só neste navegador. Crie uma conta para guardar a carteira e abrir em qualquer aparelho.':'Os dados ficam só neste navegador. Se limpar o histórico, eles somem. Quando as contas forem ligadas, eles poderão ficar guardados na sua conta.'}</p>
+  <div class="row" style="margin-top:10px">${cloudOn()?`<a class="btn sm primary" href="#/criar-conta">Criar conta</a>`:`<button class="btn sm" onclick="exportData()">${icon('download','sm')}Baixar cópia</button>`}<button class="btn ghost sm" onclick="db.ui.avisoNav=true;save();render()">Entendi</button></div></div></div>`;
+};
+
+/* ---- Lembrete na agenda do celular (arquivo .ics, sem servidor) ---- */
+function icsEvent(r){
+  const d = r.data.replace(/-/g,''), n = new Date(r.data+'T12:00:00'); n.setDate(n.getDate()+1);
+  const d2 = n.toISOString().slice(0,10).replace(/-/g,'');
+  const tx = t => String(t||'').replace(/\\/g,'\\\\').replace(/[,;]/g, m => '\\'+m).replace(/\n/g,'\\n');
+  const desc = [r.vacina && 'Vacina: '+r.vacina+(r.dose?' · '+r.dose:''), r.obs, 'Lembrete criado por você na Carteira de Vacinação. Não é recomendação médica.'].filter(Boolean).join('\n');
+  return ['BEGIN:VEVENT', `UID:${r.id}@carteira-vacinacao`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,
+    `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${d2}`, `SUMMARY:${tx(r.titulo)}`, `DESCRIPTION:${tx(desc)}`,
+    'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${tx(r.titulo)}`,'TRIGGER:-PT15H','END:VALARM','END:VEVENT'].join('\r\n');
+}
+function icsDownload(list, name){
+  const body = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Carteira de Vacinacao//PT-BR','CALSCALE:GREGORIAN', ...list.map(icsEvent), 'END:VCALENDAR'].join('\r\n');
+  download(name, body, 'text/calendar');
+}
+function addToCalendar(id){ const r = db.reminders.find(x=>x.id===id); if(!r) return;
+  icsDownload([r], 'lembrete-'+r.data+'.ics'); toast('Abra o arquivo para pôr o lembrete na agenda do celular.'); }
 function dialog(html, onMount){
   closeDialog();
   const prev = document.activeElement;
@@ -799,18 +1119,31 @@ function dialog(html, onMount){
   onMount && onMount(ov);
 }
 function closeDialog(){ const ov = document.getElementById('overlay'); if(ov){ const p = ov._prev; ov.remove(); p?.focus?.(); } }
-function openMenu(btn, items){
+function openMenu(btn, items, head=''){
   closeMenu();
   const r = btn.getBoundingClientRect();
   const m = document.createElement('div'); m.className='menu'; m.id='menu'; m.setAttribute('role','menu');
-  m.innerHTML = items.map((it,i)=>`<button role="menuitem" data-i="${i}" class="${it.danger?'d':''}">${icon(it.icon,'sm')}${esc(it.label)}</button>`).join('');
+  m.innerHTML = head + items.map((it,i)=>`<button role="menuitem" data-i="${i}" class="${it.danger?'d':''}">${icon(it.icon,'sm')}${esc(it.label)}</button>`).join('');
   document.body.appendChild(m);
   m.style.top = (window.scrollY + r.bottom + 4)+'px';
   m.style.left = Math.max(8, window.scrollX + r.right - m.offsetWidth)+'px';
   m.addEventListener('click', e => { const b = e.target.closest('button'); if(b){ closeMenu(); items[+b.dataset.i].run(); } });
+  m._btn = btn; btn.setAttribute('aria-expanded','true');
+  m.addEventListener('keydown', e => { const bs = [...m.querySelectorAll('button')], i = bs.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'){ e.preventDefault(); bs[(i+1)%bs.length].focus(); }
+    if(e.key==='ArrowUp'){ e.preventDefault(); bs[(i-1+bs.length)%bs.length].focus(); }
+    if(e.key==='Escape' || e.key==='Tab'){ closeMenu(); btn.focus(); } });
   m.querySelector('button')?.focus();
 }
-function closeMenu(){ document.getElementById('menu')?.remove(); }
+function closeMenu(){ const m = document.getElementById('menu'); if(m){ m._btn?.setAttribute('aria-expanded','false'); m.remove(); } }
+function accountMenu(btn){
+  if(document.getElementById('menu')){ closeMenu(); return; }
+  openMenu(btn, [
+    {label:'Ver perfil', icon:'user', run:()=>go('#/perfil')},
+    {label:'Baixar PDF da carteira', icon:'download', run:downloadPDF},
+    {label:sess?'Sair da conta':'Sair do modo de teste', icon:'log-out', run:logout}
+  ], `<div class="menu-h"><b>${esc(userName())}</b><span>${sess?esc(emailOf()):'Modo de teste · dados fictícios'}</span></div>`);
+}
 document.addEventListener('click', e => { if(!e.target.closest('#menu') && !e.target.closest('[data-menu]')) closeMenu(); });
 document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeMenu(); closeDialog(); } });
 
@@ -892,13 +1225,19 @@ window.addEventListener('resize', () => { if(vp && !vp.pop.classList.contains('s
 const NAV = [
   {h:'visao-geral',t:'Visão geral',i:'layout-grid'},
   {h:'carteira',t:'Minha carteira',i:'syringe'},
-  {h:'calendario',t:'Calendário',i:'calendar'},
-  {h:'lembretes',t:'Lembretes',i:'bell'},
+  {h:'agenda',t:'Agenda',i:'calendar'},
   {h:'unidades',t:'Unidades de saúde',i:'map-pin'}
 ];
 function routeName(){ return (location.hash.replace(/^#\/?/,'').split('?')[0]) || 'inicio'; }
-const PUBLIC = ['inicio','criar-conta','entrar','privacidade'];
+const PUBLIC = ['inicio','criar-conta','entrar','privacidade','nova-senha'];
 function activeNav(r){ return ({adicionar:'carteira','ler-foto':'carteira',vacina:'carteira'})[r] || r; }
+function openAddSheet(){
+  dialog(`<h2>Adicionar vacina</h2><p class="lead" style="font-size:15px">Como você quer registrar?</p>
+    <div class="stack" style="margin-top:16px"><a class="btn primary wide" href="#/adicionar" onclick="closeDialog()">${icon('pencil','sm')}Digitar os dados</a>
+    <a class="btn wide" href="#/ler-foto" onclick="closeDialog()">${icon('camera','sm')}Ler foto da carteirinha</a>
+    <button class="btn ghost wide" data-close>Cancelar</button></div>`);
+  document.getElementById('overlay').classList.add('sheet');
+}
 function renderNav(){
   const r = activeNav(routeName()), n = pending().length, c = db.ui.collapsed;
   const sb = document.getElementById('sidebar');
@@ -906,10 +1245,11 @@ function renderNav(){
   sb.innerHTML = `
     <div class="side-top"><span class="lbl">MENU</span>
       <button class="icon-btn sm" id="toggleSide" aria-label="${c?'Expandir menu':'Recolher menu'}" aria-expanded="${!c}">${icon(c?'panel-left-open':'panel-left-close')}</button></div>
-    ${NAV.map(x=>`<a class="nav-item ${r===x.h?'active':''}" href="#/${x.h}" data-label="${x.t}" ${r===x.h?'aria-current="page"':''} ${c?`aria-label="${x.t}${x.h==='lembretes'&&n?`, ${n} pendentes`:''}"`:''}>
-      ${icon(x.i)}<span class="t">${x.t}</span>${x.h==='lembretes'&&n?`<span class="count">${n}</span><span class="dot"></span>`:''}</a>`).join('')}`;
+    ${NAV.map(x=>`<a class="nav-item ${r===x.h?'active':''}" href="#/${x.h}" data-label="${x.t}" ${r===x.h?'aria-current="page"':''} ${c?`aria-label="${x.t}${x.h==='agenda'&&n?`, ${n} pendentes`:''}"`:''}>
+      ${icon(x.i)}<span class="t">${x.t}</span>${x.h==='agenda'&&n?`<span class="count">${n}</span><span class="dot"></span>`:''}</a>`).join('')}`;
   document.getElementById('toggleSide').onclick = () => { db.ui.collapsed = !db.ui.collapsed; save(); renderNav(); document.getElementById('toggleSide').focus(); };
-  document.getElementById('bottomNav').innerHTML = NAV.map(x=>`<a href="#/${x.h}" class="${r===x.h?'active':''}" ${r===x.h?'aria-current="page"':''}>${icon(x.i)}<span>${x.t==='Unidades de saúde'?'Unidades':x.t==='Minha carteira'?'Carteira':x.t}</span>${x.h==='lembretes'&&n?'<span class="dot"></span>':''}</a>`).join('');
+  const bn = x => `<a href="#/${x.h}" class="${r===x.h?'active':''}" ${r===x.h?'aria-current="page"':''} ${x.h==='agenda'&&n?`aria-label="Agenda, ${n} lembretes pendentes"`:''}>${icon(x.i)}<span>${({'Unidades de saúde':'Unidades','Minha carteira':'Carteira','Visão geral':'Início'})[x.t]||x.t}</span>${x.h==='agenda'&&n?'<span class="dot"></span>':''}</a>`;
+  document.getElementById('bottomNav').innerHTML = NAV.slice(0,2).map(bn).join('') + `<button class="bn-add" aria-label="Adicionar vacina" onclick="openAddSheet()">${icon('plus')}</button>` + NAV.slice(2).map(bn).join('');
 }
 
 /* ================= Telas ================= */
@@ -926,7 +1266,7 @@ pages['inicio'] = () => `
   <header class="lp-nav">${brandLink()}
     <button class="lnk" onclick="scrollToId('como-funciona')">Como funciona</button>
     <button class="lnk" onclick="scrollToId('privacidade')">Privacidade</button>
-    <a class="btn sm" href="#/entrar">Entrar</a><a class="btn primary sm hide-sm" href="#/criar-conta">Criar conta</a></header>
+    ${sess ? `<a class="btn primary sm" href="#/visao-geral">Abrir minha carteira</a>` : `<a class="btn sm" href="#/entrar">Entrar</a><a class="btn primary sm hide-sm" href="#/criar-conta">Criar conta</a>`}</header>
   <section class="lp-card lp-hero">
     <div>
       <div class="tags"><span class="pill">${icon('shield-check','sm')}Seus dados, só seus</span><span class="pill-ic" aria-hidden="true">${icon('circle-check','sm')}</span></div>
@@ -954,11 +1294,11 @@ pages['inicio'] = () => `
     <section class="lp-card white"><div class="card-h">${stk('limites-do-app')}<h2>O que o app não faz</h2></div>
       <ul class="nope">${['Não é registro oficial e não substitui a carteirinha.','Não recomenda vacinas nem calcula intervalos.','A leitura automática da foto ainda não está conectada.','Na dúvida, confirme numa unidade de saúde.'].map(t=>`<li>${icon('info','sm')}${t}</li>`).join('')}</ul></section>
     <section class="lp-card dark"><div class="card-h">${stk('escudo-privacidade')}<h2>Seus dados de saúde são seus</h2></div>
-      <p>Só você vê o que registra. Baixe ou apague a conta e todos os dados quando quiser. O modo de teste não envia nada: fica só no seu navegador.</p>
+      <p>Só você vê o que registra. Baixe uma cópia ou apague tudo quando quiser. No modo de teste nada é enviado: fica só no seu navegador.</p>
       <a class="btn light sm" style="margin-top:20px" href="#/privacidade">Ler a política de privacidade</a></section>
   </div>
   <section class="lp-card lp-cta"><img class="illu" src="assets/illustrations/mascote-chamada.png" alt="" width="640" height="480">
-    <div><h2>Pronta(o) para organizar a sua carteira?</h2><p>Leva menos de um minuto para criar a conta. Ou experimente antes com vacinas fictícias.</p></div>
+    <div><h2>Vamos organizar a sua carteira?</h2><p>Leva menos de um minuto para criar a conta. Ou experimente antes com vacinas fictícias.</p></div>
     <div class="btns"><a class="btn light" href="#/criar-conta">Criar conta grátis</a><a class="btn onblue" href="#/visao-geral">${icon('flask','sm')}Experimentar</a></div></section>
   ${lpFoot()}
 </div>`;
@@ -974,15 +1314,18 @@ pages['privacidade'] = () => `
   <header class="lp-nav">${brandLink()}<a class="btn sm" href="#/inicio">${icon('chevron-left','sm')}Voltar para o início</a></header>
   <article class="card lp-doc" style="padding:40px;border-radius:32px">
     ${illu('escudo-privacidade')}<h1 style="font-size:40px">Privacidade</h1>
-    <p>Esta página descreve o que o protótipo faz hoje. Ela será completada quando as contas forem conectadas.</p>
+    <p>Esta página descreve o que o protótipo faz hoje.</p>
     <h2>Modo de teste</h2>
     <p>Os registros, lembretes e o nome que você digita ficam só no armazenamento deste navegador (LocalStorage). Nada é enviado a um servidor. Imagens da carteirinha ficam só na tela e não são salvas.</p>
     <h2>Localização e mapa</h2>
     <p>A localização só é pedida quando você toca em “Usar minha localização”. Com a sua permissão, as coordenadas são enviadas ao serviço Nominatim, do OpenStreetMap, só para descobrir o seu município. O mapa é carregado do OpenStreetMap. A localização não é salva.</p>
-    <h2>Contas</h2>
-    <p>A criação de conta e o login ainda não estão conectados. Nenhum e-mail ou senha digitado nas telas de conta é guardado ou enviado.</p>
-    <h2>Apagar os dados</h2>
-    <p>No Perfil, use “Apagar todos os dados” para remover tudo deste navegador.</p>
+    <p>Na aba “Google Maps” da busca de unidades, o município e a sua localização aproximada (arredondada para cerca de 1 km) passam pelo servidor do site e vão para o Google, só para fazer a busca. Nada disso é guardado pelo site.</p>
+    <h2>Com conta</h2>
+    <p>${cloudOn()?'':'(Em preparação: vale quando as contas forem ligadas.) '}Quando você cria uma conta, o nome, o e-mail, os registros e os lembretes ficam guardados no Supabase, um serviço de banco de dados na nuvem. A senha é guardada pelo Supabase de forma cifrada e ninguém do projeto consegue lê-la. Regras no banco fazem cada conta ler e alterar só a própria carteira. Uma cópia também fica neste aparelho, para o app funcionar sem internet, e ela é apagada quando você sai da conta.</p>
+    <h2>Cópia e exclusão dos dados</h2>
+    <p>No menu da sua foto, “Baixar PDF da carteira” gera o PDF no próprio aparelho, sem enviar nada. No Perfil, a cópia de segurança gera um arquivo com os registros e lembretes. “Só apagar os registros” remove os registros e lembretes deste navegador e, com conta, também da nuvem. Com conta, “Excluir minha conta” apaga de vez o login (e-mail e senha) e todos os dados, na nuvem e no aparelho.</p>
+    <h2>Lembretes na agenda do celular</h2>
+    <p>“Pôr na agenda do celular” gera um arquivo de agenda (.ics) no seu aparelho. Depois de importado, ele fica na agenda que você escolher, com as regras de privacidade dela.</p>
   </article>
   <div style="margin-top:32px">${lpFoot()}</div>
 </div>`;
@@ -994,21 +1337,33 @@ const authSide = () => `<aside class="auth-side">${brandLink()}
   <div class="benefs">
     <div class="benef">${stk('scanner-celular',1)}<div><b>Registre pela foto</b><span>Você preenche olhando a imagem e revisa antes de salvar.</span></div></div>
     <div class="benef">${stk('lembrete-sino',1)}<div><b>Lembretes seus</b><span>Datas que você escolhe, sem recomendação médica.</span></div></div>
-    <div class="benef">${stk('escudo-privacidade',1)}<div><b>Só você vê</b><span>Seus dados ficam protegidos na sua conta. Apague quando quiser.</span></div></div>
+    <div class="benef">${stk('escudo-privacidade',1)}<div><b>Só você vê</b><span>${cloudOn()?'Seus dados ficam guardados na sua conta, protegidos pela sua senha. Apague quando quiser.':'No modo de teste, tudo fica só neste navegador. Apague quando quiser.'}</span></div></div>
   </div></aside>`;
 const pwField = (id, label, ph, hint, auto) => `<div class="field"><label for="${id}">${label}</label>
   <div class="input-icon pw">${icon('lock','sm')}<input class="input" type="password" id="${id}" name="senha" placeholder="${ph}" autocomplete="${auto}" ${hint?`aria-describedby="${id}-h"`:''}>
   <button type="button" class="icon-btn eye" aria-label="Mostrar senha" aria-pressed="false" onclick="togglePw(this)">${icon('eye','sm')}</button></div>
   ${hint?`<span class="hint" id="${id}-h">${hint}</span>`:''}<span class="err" id="${id}-e"></span></div>`;
-const authNotice = () => `<div class="alert warn" id="authMsg" role="status" tabindex="-1" hidden style="margin:0">${icon('alert-triangle')}<p><strong>Contas ainda não conectadas</strong>Por enquanto nenhuma conta é criada e nada do que você digitou foi guardado. Você pode experimentar a carteira com dados de teste.</p></div>`;
+const authNotice = () => `<div class="alert warn" id="authMsg" role="alert" tabindex="-1" hidden style="margin:0">${icon('alert-triangle')}<p><strong>Contas ainda não conectadas</strong>Por enquanto nenhuma conta é criada e nada do que você digitou foi guardado. Você pode experimentar a carteira com dados de teste.</p></div>`;
+const authFail = msg => { const m = document.getElementById('authMsg'); m.innerHTML = `${icon('alert-triangle')}<p><strong>Não deu certo</strong>${esc(msg)}</p>`; m.hidden = false; m.focus(); };
+function authErr(e){
+  const t = String(e?.message || e || '');
+  if(/Invalid login credentials/i.test(t)) return 'E-mail ou senha incorretos.';
+  if(/Email not confirmed/i.test(t)) return 'Confirme o seu e-mail pelo link que enviamos antes de entrar.';
+  if(/already registered|already exists/i.test(t)) return 'Já existe uma conta com esse e-mail. Entre ou peça uma nova senha.';
+  if(/password/i.test(t) && /(weak|short|least|should)/i.test(t)) return 'Escolha uma senha mais forte: pelo menos 8 caracteres, com letras e números.';
+  if(/rate limit|security purposes|too many/i.test(t)) return 'Muitas tentativas seguidas. Espere um minuto e tente de novo.';
+  if(/fetch|network|Load failed/i.test(t)) return 'Sem conexão. Confira a internet e tente de novo.';
+  return 'Não foi possível concluir agora. Tente de novo em instantes.';
+}
+const sentCard = (img, title, text, extra='') => `<div class="empty" style="padding:8px 0 0">${illu(img)}<h2 style="margin-top:4px">${title}</h2><p class="muted" style="font-size:15px">${text}</p>${extra}</div>`;
 const authAlt = () => `<div class="or">ou</div><a class="btn wide" href="#/visao-geral">${icon('flask','sm')}Experimentar com dados de teste</a>`;
 pages['criar-conta'] = () => `<div class="auth">${authSide()}
   <section class="auth-main"><a class="btn light back-btn" href="#/inicio">${icon('chevron-left','sm')}Voltar para o início</a>
-    <div class="auth-card"><h2 id="authT">Criar conta</h2><p class="lead">Seus registros ficam salvos na sua conta e abrem em qualquer aparelho.</p>
+    <div class="auth-card"><h2 id="authT">Criar conta</h2><p class="lead">${cloudOn()?'Seus registros ficam guardados na sua conta e abrem em qualquer aparelho.':'As contas ainda não estão ligadas. Quando estiverem, seus registros vão abrir em qualquer aparelho.'}</p>
       <form id="authForm" novalidate aria-labelledby="authT">
-        <div class="field"><label for="a-nome">Nome</label><div class="input-icon">${icon('user','sm')}<input class="input" id="a-nome" name="nome" placeholder="Como quer ser chamada(o)?" autocomplete="name"></div><span class="err">Informe como quer ser chamada(o).</span></div>
+        <div class="field"><label for="a-nome">Nome</label><div class="input-icon">${icon('user','sm')}<input class="input" id="a-nome" name="nome" placeholder="Seu nome ou apelido" autocomplete="name"></div><span class="err">Informe um nome ou apelido.</span></div>
         <div class="field"><label for="a-mail">E-mail</label><div class="input-icon">${icon('mail','sm')}<input class="input" type="email" id="a-mail" name="email" placeholder="voce@exemplo.com" autocomplete="email"></div><span class="err">Informe um e-mail válido, como voce@exemplo.com.</span></div>
-        ${pwField('a-senha','Senha','Mínimo de 8 caracteres','Use pelo menos 8 caracteres.','new-password')}
+        ${pwField('a-senha','Senha','Mínimo de 8 caracteres','Use pelo menos 8 caracteres, com letras e números.','new-password')}
         <div class="field"><label class="check"><input type="checkbox" name="aceite">Aceito guardar meus dados de vacinação.</label>
           <span class="xs muted" style="margin-left:26px">Leia a <a href="#/privacidade">política de privacidade</a></span><span class="err">Para criar a conta, marque que aceita guardar seus dados.</span></div>
         ${authNotice()}
@@ -1032,22 +1387,64 @@ pages['entrar'] = () => `<div class="auth">${authSide()}
   </section></div>`;
 function togglePw(b){ const i = b.parentElement.querySelector('input'), show = i.type==='password';
   i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', show); b.setAttribute('aria-label', show?'Ocultar senha':'Mostrar senha'); b.innerHTML = icon(show?'eye-off':'eye','sm'); }
-function forgotPw(){ toast('Ainda não conectado: a troca de senha chega junto com o login.'); }
+async function forgotPw(){
+  if(!cloudOn()){ toast('Ainda não conectado: a troca de senha chega junto com o login.'); return; }
+  const f = document.getElementById('authForm'), email = f.email.value.trim(), fd = f.email.closest('.field');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fd.classList.add('invalid'); fd.querySelector('.err').textContent = 'Digite o seu e-mail acima para receber o link.'; f.email.focus(); return; }
+  try { await sbClient(); const { error } = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname + '?nova=1'}); if(error) throw error; }
+  catch(e){ authFail(authErr(e)); return; }
+  document.querySelector('.auth-card').innerHTML = sentCard('envelope-enviado', 'Confira o seu e-mail', `Se houver uma conta com ${esc(email)}, enviamos um link para criar uma senha nova. Abra o link neste aparelho.`, `<a class="btn" style="margin-top:12px" href="#/entrar" onclick="render()">Voltar para entrar</a>`);
+}
+/* Mesma regra configurada no Supabase: pelo menos 8 caracteres, com letras e números. */
+const pwWeak = pw => pw.length < 8 ? 'A senha precisa ter pelo menos 8 caracteres.' : !/[A-Za-zÀ-ÿ]/.test(pw) || !/\d/.test(pw) ? 'Use letras e números na senha.' : '';
+async function resendConfirm(email){
+  try { const { error } = await sb.auth.resend({type:'signup', email, options:{emailRedirectTo: location.origin + location.pathname}}); if(error) throw error; toast('Enviamos o link de novo.'); }
+  catch(e){ toast(authErr(e)); }
+}
+pages['nova-senha'] = () => `<div class="auth">${authSide()}
+  <section class="auth-main"><div class="auth-card">${!sess ? sentCard('cadeado-senha','Link expirado','Esse link não vale mais. Peça um novo na tela de entrar.', `<a class="btn primary" style="margin-top:12px" href="#/entrar">Ir para entrar</a>`) : `
+    <h2 id="authT">Criar senha nova</h2><p class="lead">Para a conta ${esc(emailOf())}.</p>
+    <form id="pwForm" novalidate aria-labelledby="authT">
+      ${pwField('n-senha','Senha nova','Mínimo de 8 caracteres','Use pelo menos 8 caracteres, com letras e números.','new-password')}
+      <div class="alert warn" id="authMsg" role="alert" tabindex="-1" hidden style="margin:0"></div>
+      <button class="btn primary wide" type="submit">Salvar senha nova</button></form>`}</div></section></div>`;
+function mountNovaSenha(){
+  const f = document.getElementById('pwForm'); if(!f) return;
+  f.onsubmit = async e => { e.preventDefault(); const pw = f.senha.value, fd = f.senha.closest('.field');
+    const fraca = pwWeak(pw); fd.classList.toggle('invalid', !!fraca); if(fraca){ fd.querySelector('.err').textContent = fraca; f.senha.focus(); return; }
+    const { error } = await sb.auth.updateUser({password:pw}); if(error){ authFail(authErr(error)); return; }
+    toast('Senha nova salva.'); go('#/visao-geral'); };
+}
 function mountAuth(){
   const f = document.getElementById('authForm'); if(!f) return;
   const signup = !!f.nome;
-  f.onsubmit = e => {
+  f.onsubmit = async e => {
     e.preventDefault(); let first = null;
     const mark = (el, bad, msg) => { const fd = el.closest('.field'); fd.classList.toggle('invalid', bad); el.setAttribute('aria-invalid', bad);
       if(msg){ fd.querySelector('.err').textContent = msg; } if(bad && !first) first = el; };
     if(signup) mark(f.nome, !f.nome.value.trim());
     mark(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()));
     const pw = f.senha.value;
-    mark(f.senha, signup ? pw.length < 8 : !pw, signup ? 'A senha precisa ter pelo menos 8 caracteres.' : 'Informe a sua senha.');
+    mark(f.senha, signup ? !!pwWeak(pw) : !pw, signup ? pwWeak(pw) : 'Informe a sua senha.');
     if(signup) mark(f.aceite, !f.aceite.checked);
     const msg = document.getElementById('authMsg');
     if(first){ msg.hidden = true; first.focus(); return; }
-    f.senha.value = ''; msg.hidden = false; msg.focus();
+    if(!cloudOn()){ f.senha.value = ''; msg.hidden = false; msg.focus(); return; }
+    const btn = f.querySelector('button[type=submit]'), label = btn.textContent, email = f.email.value.trim();
+    btn.disabled = true; btn.textContent = signup ? 'Criando conta…' : 'Entrando…'; msg.hidden = true;
+    try {
+      await sbClient();
+      if(signup){
+        const { data, error } = await sb.auth.signUp({email, password:pw, options:{data:{nome:f.nome.value.trim()}, emailRedirectTo: location.origin + location.pathname}});
+        if(error) throw error;
+        if(data.user && !data.user.identities?.length) throw new Error('already registered');
+        if(!data.session) document.querySelector('.auth-card').innerHTML = sentCard('envelope-confirmacao', 'Confirme o seu e-mail', `Enviamos um link para ${esc(email)}. Abra o link neste aparelho para entrar na sua conta.`,
+          `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-email="${esc(email)}" onclick="resendConfirm(this.dataset.email)">Enviar de novo</button><a class="btn ghost" href="#/entrar">Já confirmei, entrar</a></div>`);
+      } else {
+        const { error } = await sb.auth.signInWithPassword({email, password:pw}); if(error) throw error;
+      }
+    } catch(e){ authFail(authErr(e)); f.senha.value = ''; }
+    finally { if(document.body.contains(btn)){ btn.disabled = false; btn.textContent = label; } }
   };
 }
 
@@ -1055,43 +1452,37 @@ function mountAuth(){
 pages['visao-geral'] = () => {
   const R = db.records, conferir = R.filter(r=>r.status==='conferir').length, foto = R.filter(r=>r.origem==='foto').length;
   const comp = R.filter(r=>r.comprovante).length, pend = pending();
-  const recent = [...R].sort((a,b)=>b.criadoEm-a.criadoEm).slice(0,3);
   return `
   <h1 class="sr-only">Visão geral</h1>
+  ${storageNotice()}
   <div class="stats">
     <a class="stat" href="#/carteira"><div class="top">Doses registradas<span class="ic">${icon('syringe','sm')}</span></div><div class="num">${R.length}<small>registros</small></div><div class="foot">${foto} com origem “lido da foto”</div></a>
     <a class="stat" href="#/carteira?view=lista"><div class="top">Comprovantes<span class="ic">${icon('paperclip','sm')}</span></div><div class="num">${comp}<small>anexados</small></div><div class="foot">${R.length-comp} registros sem comprovante</div></a>
-    <a class="stat" href="#/lembretes"><div class="top">Lembretes ativos<span class="ic">${icon('bell','sm')}</span></div><div class="num">${pend.length}<small>pendentes</small></div><div class="foot">${pend[0]?'Próximo em '+fmt(pend[0].data):'Nenhum pendente'}</div></a>
-    <a class="stat dark" href="#/carteira?status=conferir&view=lista"><div class="top">Aguardando revisão<span class="ic">${icon('alert-triangle','sm')}</span></div><div class="num">${conferir}<small>registros</small></div><div class="foot">Confira os dados na sua carteira</div></a>
+    <a class="stat" href="#/agenda"><div class="top">Lembretes ativos<span class="ic">${icon('bell','sm')}</span></div><div class="num">${pend.length}<small>pendentes</small></div><div class="foot">${pend[0]?'Próximo em '+fmt(pend[0].data):'Nenhum pendente'}</div></a>
+    <a class="stat ${conferir?'warn':''}" href="#/carteira?status=conferir&view=lista"><div class="top">Precisa conferir<span class="ic">${icon('alert-triangle','sm')}</span></div><div class="num">${conferir}<small>registros</small></div><div class="foot">${conferir?'Revise os dados na carteira':'Tudo revisado'}</div></a>
   </div>
-  <div class="shortcuts">
-    <a class="sc lime" href="#/adicionar">${illu('carteira-vacinacao')}<div><h2>Adicionar vacina</h2><p>Digite os dados que estão na carteirinha.</p><span class="btn sm">${icon('arrow-right','sm')}Adicionar vacina</span></div></a>
-    <a class="sc purple" href="#/ler-foto">${illu('scanner-celular')}<div><h2>Ler carteirinha</h2><p>Envie a foto e confira os dados antes de salvar.</p><span class="btn sm">${icon('arrow-right','sm')}Ler carteirinha</span></div></a>
-    <a class="sc orange" href="#/lembretes">${illu('lembrete-sino')}<div><h2>Próximos lembretes</h2><p>${pend.length ? `${pend.length} ${pend.length===1?'pendente':'pendentes'}. O próximo é em ${fmt(pend[0].data)}.` : 'Nenhum lembrete pendente.'}</p><span class="btn sm">${icon('arrow-right','sm')}Ver lembretes</span></div></a>
-  </div>
+  <section class="sc lime one">${illu('carteira-vacinacao')}<div><h2>Adicionar vacina</h2><p>Digite os dados da carteirinha ou envie uma foto e preencha olhando a imagem.</p>
+    <div class="row"><a class="btn sm" href="#/adicionar">${icon('pencil','sm')}Digitar os dados</a><a class="btn sm light" href="#/ler-foto">${icon('camera','sm')}Ler foto da carteirinha</a></div></div></section>
   <div class="grid-dash" style="margin-bottom:16px">
     <section class="card">
-      <div class="card-head"><div><h2>Próximos lembretes</h2><p class="muted">Lembretes criados por você</p></div><a class="btn ghost sm" href="#/lembretes">Ver lembretes</a></div>
-      ${pend.length ? pend.slice(0,3).map(remItem).join('') : `<div class="empty">${illu('lembrete-sino')}<h3>Nenhum lembrete pendente</h3><p class="muted">Crie um lembrete para não esquecer de levar a carteirinha ou conferir uma data.</p></div>`}
+      <div class="card-head"><div><h2>Próximos lembretes</h2><p class="muted">Datas que você escolheu</p></div><a class="btn ghost sm" href="#/agenda">Ver agenda</a></div>
+      ${pend.length ? pend.slice(0,2).map(remItem).join('') : `<div class="empty">${illu('lembrete-sino')}<h3>Nenhum lembrete pendente</h3><p class="muted">Crie um lembrete para não esquecer de levar a carteirinha ou conferir uma data.</p><a class="btn" href="#/agenda?novo=1">${icon('plus','sm')}Criar lembrete</a></div>`}
     </section>
     <section class="card">
-      <div class="card-head"><div><h2>Unidades de saúde</h2><p class="muted">Encontre uma unidade perto de você</p></div><a class="btn ghost sm" href="#/unidades">Ver todas</a></div>
+      <div class="card-head"><div><h2>Unidades de saúde</h2><p class="muted">Encontre uma unidade perto de você</p></div><a class="btn ghost sm" href="#/unidades">Buscar</a></div>
       <form class="input-icon" style="margin-bottom:12px" onsubmit="event.preventDefault();go('#/unidades?q='+encodeURIComponent(this.q.value))">
-        ${icon('search','sm')}<label class="sr-only" for="dq">Município, UF ou CEP</label><input class="input" id="dq" name="q" placeholder="Município, UF ou CEP"></form>
+        ${icon('search','sm')}<label class="sr-only" for="dq">Município ou CEP</label><input class="input" id="dq" name="q" placeholder="Município ou CEP"></form>
       ${mapBox()}
       <p class="xs muted" style="margin:10px 0 0">A localização só é usada com a sua permissão e não é salva.</p>
     </section>
   </div>
-  ${tipsCard()}
-  <section class="card">
-    <div class="card-head"><div><h2>Histórico recente</h2><p class="muted">Últimos registros adicionados à carteira</p></div><a class="btn ghost sm" href="#/carteira">Ver minha carteira</a></div>
-    ${recent.length ? recordsTable(recent) : `<div class="empty">${illu('carteira-vacinacao')}<h3>Nenhum registro ainda</h3><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div>`}
-  </section>`;
+  ${tipsCard()}`;
 };
 let geoOn = false, geoPos = null;
 function mapBox(){
   if(geoOn) return `<div class="map leaf" id="dashMap" role="img" aria-label="Mapa perto de você"></div>
-    <div class="map-cta"><button class="btn primary sm" onclick="go('#/unidades?perto=1')">${icon('map-pin','sm')}Ver postos de vacinação próximos a mim</button></div>`;
+    <div class="map-cta"><button class="btn primary sm" onclick="go('#/unidades?perto=1')">${icon('map-pin','sm')}Ver postos de vacinação próximos a mim</button>
+    <p class="xs muted" style="margin:8px 0 0">Ligue antes de ir: nem toda unidade aplica todas as vacinas.</p></div>`;
   const streets = `<svg class="streets" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="400" height="200" fill="#eef1f4"/><g fill="#e2ecdf"><rect x="250" y="20" width="90" height="60" rx="6"/><rect x="30" y="120" width="70" height="50" rx="6"/></g>
     <g stroke="#fff" stroke-width="10" fill="none"><path d="M0 70h400"/><path d="M0 150h400"/><path d="M120 0v200"/><path d="M220 0 300 200"/></g>
@@ -1155,8 +1546,9 @@ function remItem(r){
 function toggleRem(id){ const r = db.reminders.find(x=>x.id===id); r.done = !r.done; r.doneAt = r.done ? today() : null; save(); toast(r.done?'Lembrete concluído.':'Lembrete voltou para pendentes.'); render(); }
 function remMenu(btn,id){
   openMenu(btn,[
-    {label:'Editar', icon:'pencil', run:()=>go('#/lembretes?edit='+id)},
-    {label:'Excluir', icon:'trash', danger:true, run:()=>confirmDelete('Excluir lembrete?','O lembrete será removido deste navegador.',()=>{ db.reminders = db.reminders.filter(x=>x.id!==id); save(); toast('Lembrete excluído.'); render(); })}
+    {label:'Editar', icon:'pencil', run:()=>go('#/agenda?edit='+id)},
+    {label:'Adicionar à agenda do celular', icon:'calendar-plus', run:()=>addToCalendar(id)},
+    {label:'Excluir', icon:'trash', danger:true, run:()=>removeWithUndo('Lembrete excluído.', ()=>{ db.reminders = db.reminders.filter(x=>x.id!==id); })}
   ]);
 }
 function confirmDelete(title, text, ok){
@@ -1175,13 +1567,13 @@ function recordsTable(list){
       <td style="text-align:right"><button class="icon-btn sm" data-menu aria-label="Mais ações para ${esc(r.vacina)}, ${esc(r.dose)}" onclick="recMenu(this,'${r.id}')">${icon('more')}</button></td></tr>`).join('')}
     </tbody></table></div>
   <ul class="rec-cards">${list.map(r=>`<li class="rec-card"><a href="${esc(href(r))}"><span class="av">${dIllu(r.vacina)}</span>
-    <span class="rc-b"><b>${esc(r.vacina)}</b><span class="s">${esc(r.dose)} · ${r.data?fmt(r.data):'data não informada'}</span>${statusBadge(r)}</span>${icon('chevron-right','sm')}</a></li>`).join('')}</ul>`;
+    <span class="rc-b"><b>${esc(r.vacina)}</b><span class="s">${esc(r.dose)} · ${r.data?fmt(r.data):'data não informada'}${r.origem==='foto'?' · lido da foto':''}</span>${statusBadge(r)}</span>${icon('chevron-right','sm')}</a></li>`).join('')}</ul>`;
 }
 function recMenu(btn,id){
   const r = db.records.find(x=>x.id===id);
   const items = [{label:'Editar', icon:'pencil', run:()=>go('#/adicionar?id='+id)}];
   if(r.status==='conferir') items.push({label:'Marcar como conferido', icon:'check', run:()=>{ r.status='registrado'; save(); toast('Registro conferido por você.'); render(); }});
-  items.push({label:'Excluir', icon:'trash', danger:true, run:()=>confirmDelete('Excluir registro?',`${r.vacina} · ${r.dose} será removido deste navegador.`,()=>{ db.records = db.records.filter(x=>x.id!==id); save(); toast('Registro excluído.'); render(); })});
+  items.push({label:'Excluir', icon:'trash', danger:true, run:()=>removeWithUndo(`${r.vacina} · ${r.dose} excluído.`, ()=>{ db.records = db.records.filter(x=>x.id!==id); })});
   openMenu(btn, items);
 }
 
@@ -1198,6 +1590,7 @@ pages['carteira'] = () => {
     ? `<div class="card empty">${illu('carteira-vacinacao')}<h3>Sua carteira ainda está vazia</h3><p class="muted">Adicione a primeira vacina digitando os dados ou lendo uma foto da carteirinha.</p><div class="row" style="justify-content:center;margin-top:8px"><a class="btn" href="#/ler-foto">${icon('camera','sm')}Ler carteirinha</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div></div>`
     : `<div class="card empty">${illu('lupa-busca')}<h3>Nenhuma vacina encontrada</h3><p class="muted">Tente outro nome, sigla ou lote, ou limpe os filtros.</p><a class="btn" href="#/carteira">Limpar filtros</a></div>`;
   return `
+  ${storageNotice()}
   <div class="page-head">
     <div><h1>Minha carteira</h1><p class="lead">Suas vacinas organizadas como na carteirinha de papel.</p></div>
     <div class="row"><a class="btn" href="#/ler-foto">${icon('camera','sm')}Ler carteirinha</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div>
@@ -1214,11 +1607,11 @@ pages['carteira'] = () => {
     </form>
   </div>
   ${!groups.length ? empty : walletView==='lista' ? recordsTable([...filtered].sort((a,b)=>(b.data||'').localeCompare(a.data||''))) : pile(groups)}
-  ${groups.length && walletView==='carteira' ? `<div class="legend">
-    <div class="items"><span class="it"><span class="sw" style="background:#1f4bf2"></span>Dose registrada</span>
-      <span class="it"><span class="sw" style="background:#dfe5ff;outline:1.5px dashed #1f4bf2;outline-offset:-2px"></span>Próxima dose: lembrete que você criou</span>
-      <span class="it"><span class="sw" style="background:#fff6e5;border:1px solid #e8a317"></span>Precisa conferir</span>
-      <span class="it"><span class="sw" style="border:1.5px dashed var(--color-border-strong)"></span>Espaço livre</span></div>
+  ${groups.length && walletView==='carteira' ? `<div class="legend col">
+    <div class="items"><b>Cor do bloco: protege contra</b>${['v','b','vb','x'].filter(a=>groups.some(g=>agentOf(g.nome)===a)).map(a=>`<span class="it"><span class="sw" style="background:${PALETTE[AGENTE[a].cor][0]}"></span>${a==='x'?'Vacina fora da lista':AGENTE[a].t}</span>`).join('')}</div>
+    <div class="items"><b>Casas</b><span class="it"><span class="sw" style="background:#fff;border:1px solid var(--color-border-strong)">${icon('check','sm')}</span>Dose registrada</span>
+      <span class="it"><span class="sw" style="background:#fff;outline:1.5px dashed rgba(20,23,28,.45);outline-offset:-3px"></span>Lembrete que você criou</span>
+      <span class="it"><span class="sw" style="background:#fff6e5;border:1px solid #e8a317"></span>Precisa conferir</span></div>
     <span class="muted">O tamanho de cada bloco vem do que você registra. O app não calcula doses nem datas.</span></div>` : ''}`;
 };
 const bp = () => window.matchMedia('(max-width:520px)').matches ? 's' : window.matchMedia('(max-width:860px)').matches ? 'm' : 'l';
@@ -1240,7 +1633,8 @@ function blockHTML(g, n, link=true){
   const label = `${g.nome}: ${n2} ${n2===1?'dose registrada':'doses registradas'}${nr?`, ${nr} ${nr===1?'lembrete':'lembretes'}`:''}. Ver detalhes`;
   const inner = `<span class="bc nm"><span class="av">${dIllu(g.nome)}</span><span>${esc(shortName(g.nome, mob))}</span></span>${cells.map(cell).join('')}`;
   const st = `--c:${cells.length+1};--bc:${bg};--bt:${fg}`;
-  return link ? `<a class="blk" href="#/vacina?n=${encodeURIComponent(g.nome)}" style="${st}" aria-label="${esc(label)}">${inner}</a>`
+  const hl = link && qs().get('hl')===g.nome ? ' hl' : '';
+  return link ? `<a class="blk${hl}" href="#/vacina?n=${encodeURIComponent(g.nome)}" style="${st}" aria-label="${esc(label)}">${inner}</a>`
               : `<div class="blk" style="${st}" role="img" aria-label="${esc(label.replace('. Ver detalhes',''))}">${inner}</div>`;
 }
 function pile(groups){
@@ -1253,14 +1647,15 @@ function pile(groups){
     if(!row){ row = {used:0, items:[]}; rows.push(row); }
     row.items.push(blockHTML(g, n)); row.used += c;
   });
+  const novo = db.ui.ordem !== 'antigo', ord = novo ? rows.slice().reverse() : rows;
   return `<section class="card pile-card" aria-label="Carteira em blocos">
-    <p class="pile-cap">${icon('arrow-up','sm')}Mais recente</p>
-    <div class="pile" style="--n:${n}">${rows.slice().reverse().map(r=>`<div class="prow">${r.items.join('')}${'<span class="free" aria-hidden="true"></span>'.repeat(n-r.used)}</div>`).join('')}</div>
-    <div class="pile-floor"></div>
-    <p class="pile-cap" style="margin:0">Mais antigo · cada bloco é uma vacina, empilhada pela data da primeira dose</p></section>`;
+    <div class="pile-top"><p class="pile-cap">${icon(novo?'arrow-up':'arrow-down','sm')}${novo?'Mais recente em cima':'Mais antigo em cima, como na de papel'}</p>
+      <button class="btn ghost sm" onclick="db.ui.ordem='${novo?'antigo':'novo'}';save();render()">${icon('rotate','sm')}${novo?'Mostrar mais antigo em cima':'Mostrar mais recente em cima'}</button></div>
+    <div class="pile" style="--n:${n}">${ord.map(r=>`<div class="prow">${r.items.join('')}${'<span class="free" aria-hidden="true"></span>'.repeat(n-r.used)}</div>`).join('')}</div>
+    <p class="pile-cap" style="margin:12px 0 0">Cada bloco é uma vacina, organizada pela data da primeira dose.</p></section>`;
 }
 
-/* ---- Detalhes da imunização ---- */
+/* ---- Detalhes da vacina ---- */
 const VAC_INFO = {
   hpv: {sub:'Vacina contra o papilomavírus humano',
     vacina:'Vacina HPV quadrivalente, disponível no SUS. Protege contra os tipos 6, 11, 16 e 18 do papilomavírus humano.',
@@ -1286,14 +1681,14 @@ pages['vacina'] = () => {
   const doseCard = r => `<article class="card dose">
       <div class="dose-top"><span class="ok-dot ${r.status==='conferir'?'warn':''}">${icon(r.status==='conferir'?'alert-triangle':'check','sm')}</span><h3>${esc(r.dose)}</h3><span class="spacer"></span>${statusBadge(r)}</div>
       <dl class="dose-f"><div><dt>Data de aplicação</dt><dd>${r.data?fmt(r.data):'Não informada'}</dd></div><div><dt>Lote</dt><dd>${esc(r.lote)||'Não informado'}</dd></div><div><dt>Local</dt><dd>${esc(r.unidade)||'Não informado'}</dd></div></dl>
-      ${r.comprovante?`<div class="comp">${illu(r.origem==='foto'?'foto-revisao':'comprovante-anexo')}<div><b>${r.origem==='foto'?'Foto da carteirinha':'Comprovante'}</b><span class="xs muted">${esc(r.comprovante)} · ${r.origem==='foto'?'você revisou os dados':'anexado por você'}</span></div></div>`:''}
+      ${r.comprovante?`<div class="comp">${illu(r.origem==='foto'?'foto-revisao':'comprovante-anexo')}<div><b>${r.origem==='foto'?'Foto da carteirinha':'Comprovante'}</b><span class="xs muted">${esc(r.comprovante)} · ${r.origem==='foto'?'você revisou os dados':'anexado por você'} · só o nome do arquivo fica guardado</span></div></div>`:''}
       ${r.obs||r.fabricante?`<p class="small muted" style="margin:0 0 14px">${esc([r.fabricante,r.obs].filter(Boolean).join(' · '))}</p>`:''}
       <div class="row"><a class="btn sm" href="#/adicionar?id=${r.id}">Editar dose</a>${r.status==='conferir'?`<button class="btn sm" onclick="markOk('${r.id}')">${icon('check','sm')}Marcar como conferido</button>`:''}</div></article>`;
   const remCard = x => `<article class="card dose">
       <div class="dose-top"><span class="ok-dot next">${icon('clock','sm')}</span><h3>${esc(x.dose||x.titulo)}</h3><span class="spacer"></span><span class="badge accent">Lembrete</span></div>
       <dl class="dose-f"><div><dt>Data do lembrete</dt><dd>${fmt(x.data)}</dd></div><div style="grid-column:span 2"><dt>Lembrete</dt><dd>${esc(x.titulo)}</dd></div></dl>
       <p class="xs muted" style="margin:0 0 14px">Data escolhida por você. O app não calcula a próxima dose.</p>
-      <a class="btn sm" href="#/lembretes?edit=${x.id}">Editar lembrete</a></article>`;
+      <a class="btn sm" href="#/agenda?edit=${x.id}">Editar lembrete</a></article>`;
   return `
   <a class="back" href="#/carteira">${icon('chevron-left','sm')}Minha carteira</a>
   <div class="page-head"><div><h1>${esc(nome)}</h1><p class="lead">${info?info.sub+' · ':''}registrada por você</p></div>
@@ -1318,8 +1713,7 @@ pages['vacina'] = () => {
 function markOk(id){ const r = db.records.find(x=>x.id===id); if(!r) return; r.status='registrado'; save(); toast('Registro conferido por você.'); render(); }
 function delVac(){
   const nome = qs().get('n'), n = db.records.filter(r=>r.vacina===nome).length;
-  confirmDelete('Excluir vacina?', `${nome} e ${n===1?'a dose registrada':'as '+n+' doses registradas'} serão removidas deste navegador.`, () => {
-    db.records = db.records.filter(r=>r.vacina!==nome); save(); toast('Vacina excluída.'); go('#/carteira'); });
+  removeWithUndo(`${nome} excluída (${n} ${n===1?'dose':'doses'}).`, () => { db.records = db.records.filter(r=>r.vacina!==nome); }, () => go('#/carteira'));
 }
 function setView(v){ walletView = v; const p = qs(); p.set('view', v); history.replaceState(null,'','#/carteira?'+p); render(); }
 let filterTimer;
@@ -1364,10 +1758,18 @@ pages['adicionar'] = () => {
           </label>
           <input type="file" id="f-comp" accept="image/jpeg,image/png,application/pdf" class="sr-only"></div>
       </div>
-      <div class="row" style="justify-content:flex-end;margin-top:20px"><a class="btn" href="#/carteira">Cancelar</a><button class="btn primary" type="submit">${icon('check','sm')}Revisar e salvar</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:20px"><a class="btn" href="#/carteira">Cancelar</a><button class="btn primary" type="submit">${icon('check','sm')}Revisar antes de salvar</button></div>
     </form>
     <aside class="stack">
       <div class="alert" style="margin:0">${icon('info')}<p><strong>Antes de salvar</strong>Você verá um resumo para confirmar. Nada é salvo sem a sua confirmação.</p></div>
+      <details class="card help"><summary>${icon('help','sm')}Como ler a carteirinha de papel</summary>
+        <ul class="small">
+          <li><b>Vacina:</b> o nome ou a sigla fica no carimbo ou na etiqueta, como “HB” (hepatite B) ou “SCR” (tríplice viral).</li>
+          <li><b>Data:</b> é o dia em que a vacina foi aplicada, escrita à mão perto do carimbo.</li>
+          <li><b>Dose:</b> aparece como “1ª”, “2ª”, “D1”, “D2”, “R” ou “Ref.” (reforço) e “DU” (dose única).</li>
+          <li><b>Lote:</b> letras e números na etiqueta ou escritos ao lado, às vezes com “L:”.</li>
+          <li>Não entendeu algum campo? Deixe em branco e confirme numa unidade de saúde.</li>
+        </ul></details>
       <div class="alert ok" style="margin:0">${icon('paperclip')}<p><strong>Vai tomar vacina?</strong>Peça o comprovante de vacinação na unidade e anexe a foto aqui, junto da dose.</p></div>
       <div class="card"><h3>Origem do registro</h3><p class="muted" style="margin:2px 0 12px">Mostrada no detalhe e na lista</p>
         <span class="badge">${v.origem==='foto'?'Lido da foto':'Digitado por você'}</span>
@@ -1406,17 +1808,36 @@ function mountAdicionar(){
     mark('vacina', !d.vacina); mark('data', !d.data || d.data > today()); mark('dose', !d.dose);
     if(!ok) return;
     const rows = [['Vacina',d.vacina],['Data de aplicação',fmt(d.data)],['Dose',d.dose],['Unidade',d.unidade],['Fabricante',d.fabricante],['Lote',d.lote],['Observações',d.obs],['Comprovante',comp]].filter(x=>x[1]);
+    const dup = d.dose!=='Outra' && db.records.find(x=>x.vacina===d.vacina && x.dose===d.dose && x.id!==id);
     dialog(`${illu('registro-salvo')}<h2>Confirmar registro</h2><p class="lead" style="font-size:15px">Confira os dados antes de salvar na sua carteira.</p>
+      ${dup?`<div class="alert warn" style="margin:12px 0 0">${icon('alert-triangle')}<p><strong>Essa dose já está na carteira</strong>Você já registrou ${esc(dup.dose)} de ${esc(dup.vacina)}${dup.data?' em '+fmt(dup.data):''}. Salve de novo só se for outra aplicação.</p></div>`:''}
       <dl class="summary" style="margin-bottom:0">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd style="margin:0;text-align:right">${esc(v)}</dd></div>`).join('')}</dl>
       <p class="xs muted" style="margin:12px 0 0">Este é um registro pessoal, salvo só neste navegador. Não é um registro oficial.</p>
-      <div class="actions"><button class="btn" data-close>Voltar e editar</button><button class="btn primary" id="okSave" autofocus>${icon('check','sm')}Salvar na carteira</button></div>`,
-      ov => ov.querySelector('#okSave').onclick = () => {
-        if(rec){ Object.assign(rec, d, {comprovante:comp}); if(rec.status==='conferir') rec.status='registrado'; }
-        else db.records.push({id:uid(), ...d, comprovante:comp, origem:'digitado', status:'registrado', criadoEm:Date.now()});
-        save(); closeDialog(); toast(rec?'Registro atualizado.':'Vacina adicionada à carteira.'); go('#/carteira');
+      <div class="actions wrap"><button class="btn" data-close>Voltar e editar</button>${rec?'':`<button class="btn" id="okMore">Salvar e registrar outra dose</button>`}<button class="btn primary" id="okSave" autofocus>${icon('check','sm')}${dup?'Salvar mesmo assim':'Salvar na carteira'}</button></div>`,
+      ov => {
+        const doSave = () => {
+          if(rec){ Object.assign(rec, d, {comprovante:comp}); if(rec.status==='conferir') rec.status='registrado'; }
+          else db.records.push({id:uid(), ...d, comprovante:comp, origem:'digitado', status:'registrado', criadoEm:Date.now()});
+          save(); formDirty = false; closeDialog();
+        };
+        ov.querySelector('#okSave').onclick = () => { doSave(); toast(rec?'Registro atualizado.':'Vacina adicionada à carteira.'); go('#/carteira?hl='+encodeURIComponent(d.vacina)); };
+        ov.querySelector('#okMore')?.addEventListener('click', () => { doSave(); toast(`${d.dose} de ${d.vacina} salva. Agora a próxima.`);
+          const h = '#/adicionar?vacina='+encodeURIComponent(d.vacina); if(location.hash===h) render(); else go(h); });
       });
   };
+  f.addEventListener('input', () => formDirty = true);
+  f.addEventListener('change', () => formDirty = true);
 }
+/* Aviso ao sair do formulário com dados preenchidos e não salvos. */
+let formDirty = false;
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#/"]'); if(!a || !formDirty || routeName()!=='adicionar' || a.closest('.dialog')?.querySelector('#okLeave')) return;
+  e.preventDefault();
+  dialog(`<h2>Sair sem salvar?</h2><p class="lead" style="font-size:15px">Os dados que você preencheu nesta vacina vão ser perdidos.</p>
+    <div class="actions"><button class="btn primary" data-close autofocus>Continuar preenchendo</button><button class="btn" id="okLeave">Sair sem salvar</button></div>`,
+    ov => ov.querySelector('#okLeave').onclick = () => { formDirty = false; closeDialog(); go(a.getAttribute('href')); });
+}, true);
+window.addEventListener('beforeunload', e => { if(formDirty && routeName()==='adicionar'){ e.preventDefault(); e.returnValue = ''; } });
 
 /* ---- Ler carteirinha por foto ---- */
 let foto = {img:null, nome:'', sugs:[]};
@@ -1432,7 +1853,9 @@ pages['ler-foto'] = () => {
   ${!foto.img ? `<div class="card"><label class="drop" id="fdrop" for="fimg" style="padding:40px 16px">
       ${illu('scanner-celular')}<strong style="font-weight:500">Arraste a foto da carteirinha</strong><span class="xs muted">ou selecione do computador · JPG ou PNG até 10 MB</span>
       <span class="btn primary sm">${icon('upload','sm')}Selecionar imagem</span></label>
-      <input type="file" id="fimg" accept="image/jpeg,image/png" class="sr-only"></div>`
+      <input type="file" id="fimg" accept="image/jpeg,image/png" class="sr-only">
+      <label class="btn wide cam-only" for="fcam" style="margin-top:12px">${icon('camera','sm')}Tirar foto agora</label>
+      <input type="file" id="fcam" accept="image/*" capture="environment" class="sr-only"></div>`
   : `<div class="grid-2" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">
     <section class="card"><h2>Imagem enviada</h2><p class="muted" style="margin:2px 0 12px">Compare os campos com a imagem original</p>
       <div class="preview"><img src="${foto.img}" alt="Foto da carteirinha enviada"></div>
@@ -1451,7 +1874,7 @@ pages['ler-foto'] = () => {
           <div class="field"><label for="sl${i}">Lote</label><input class="input" id="sl${i}" data-k="lote" value="${esc(s.lote)}" placeholder="Não identificado" ${s.on?'':'disabled'}></div>
         </div></div>`).join('')}
       <div class="card row" style="margin-top:12px;justify-content:space-between"><span class="xs muted">Você poderá editar os registros depois de salvar.</span>
-        <span class="row"><button type="button" class="btn" onclick="resetFoto();go('#/carteira')">Cancelar</button><button class="btn primary" type="submit">${icon('check','sm')}Revisar e salvar ${foto.sugs.filter(s=>s.on).length}</button></span></div>
+        <span class="row"><button type="button" class="btn" onclick="resetFoto();go('#/carteira')">Cancelar</button><button class="btn primary" type="submit">${icon('check','sm')}Revisar antes de salvar (${foto.sugs.filter(s=>s.on).length})</button></span></div>
       </form>
     </section></div>`}`;
 };
@@ -1460,9 +1883,10 @@ function mountFoto(){
   const fi = document.getElementById('fimg');
   if(fi){
     const drop = document.getElementById('fdrop');
-    const take = file => { if(!file) return; if(!/^image\/(jpeg|png)$/.test(file.type)){ toast('Envie uma imagem JPG ou PNG.'); return; } if(file.size>10*1024*1024){ toast('Imagem maior que 10 MB.'); return; }
+    const take = file => { if(!file) return; if(!/^image\/(jpeg|png|heic|heif|webp)$/.test(file.type)){ toast('Envie uma imagem JPG ou PNG.'); return; } if(file.size>10*1024*1024){ toast('Imagem maior que 10 MB.'); return; }
       const rd = new FileReader(); rd.onload = () => { foto = {img:rd.result, nome:file.name, sugs:[blankSug()]}; render(); }; rd.readAsDataURL(file); };
     fi.onchange = () => take(fi.files[0]);
+    const fc = document.getElementById('fcam'); if(fc) fc.onchange = () => take(fc.files[0]);
     drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
     drop.ondragleave = () => drop.classList.remove('over');
     drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); take(e.dataTransfer.files[0]); };
@@ -1485,7 +1909,7 @@ function mountFoto(){
       ov => ov.querySelector('#okFoto').onclick = () => {
         on.forEach(s => db.records.push({id:uid(), vacina:s.vacina.trim(), dose:s.dose, data:s.data, lote:s.lote.trim(), unidade:'', fabricante:'', obs:s.data?'':'Data ilegível na foto',
           origem:'foto', status:s.data?'registrado':'conferir', comprovante:foto.nome, criadoEm:Date.now()}));
-        save(); closeDialog(); const n = on.length; resetFoto(true); toast(`${n} ${n===1?'registro salvo':'registros salvos'} na carteira.`); go('#/carteira');
+        save(); closeDialog(); const n = on.length; resetFoto(true); toast(`${n} ${n===1?'registro salvo':'registros salvos'} na carteira.`); go('#/carteira?hl='+encodeURIComponent(on[0].vacina.trim()));
       });
   };
 }
@@ -1501,71 +1925,76 @@ function exampleSugs(){
   toast('Exemplo fictício preenchido. Revise antes de salvar.'); render();
 }
 
-/* ---- Calendário ---- */
-let calTab = 'todos';
-pages['calendario'] = () => {
-  const prox = pending(), conf = db.records.filter(r=>r.status==='conferir'), reg = db.records.filter(r=>r.status==='registrado').sort((a,b)=>(b.data||'').localeCompare(a.data||''));
-  const item = (ic, color, bg, t, s1, s2, badge) => `<div class="rem"><span style="width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:${bg};color:${color};flex:none">${icon(ic,'sm')}</span>
-    <div class="body"><div class="t">${t}</div><div class="s">${s1}</div>${s2?`<div class="s">${s2}</div>`:''}</div>${badge}</div>`;
-  const sec = (key, title, sub, list, empty) => (calTab==='todos'||calTab===key) ? `<section style="margin-bottom:20px"><h3>${title}</h3><p class="muted" style="margin:0 0 10px">${sub}</p>${list.length?list.join(''):`<p class="small muted">${empty}</p>`}</section>` : '';
-  const tabs = [['todos','Todos',prox.length+conf.length+reg.length],['prox','Próximos lembretes',prox.length],['conf','Precisa conferir',conf.length],['reg','Registrados',reg.length]];
-  if(!prox.length && !conf.length && !reg.length) return `
-  <div class="page-head"><div><h1>Calendário vacinal</h1><p class="lead">Suas doses registradas e os lembretes que você criou.</p></div></div>
-  <div class="card empty">${illu('calendario-vazio')}<h3>Nada marcado ainda</h3><p class="muted">As datas aparecem aqui quando você registra uma dose ou cria um lembrete.</p>
-    <div class="row" style="justify-content:center;margin-top:8px"><a class="btn" href="#/lembretes?novo=1">${icon('bell','sm')}Criar lembrete</a><a class="btn primary" href="#/adicionar">${icon('plus','sm')}Adicionar vacina</a></div></div>`;
-  return `
-  <div class="page-head"><div><h1>Calendário vacinal</h1><p class="lead">Suas doses registradas e os lembretes que você criou.</p></div><a class="btn" href="#/lembretes?novo=1">${icon('bell','sm')}Criar lembrete</a></div>
-  <div class="alert">${icon('info')}<p><strong>Agenda pessoal, não é recomendação médica</strong>Mostramos só o que você registrou. O app não calcula próximas doses nem intervalos: confirme sempre com uma unidade de saúde.</p></div>
-  <div class="grid-2">
-    <div>
-      <div class="tabs" role="tablist" style="margin-bottom:20px;flex-wrap:wrap">${tabs.map(([k,t,n])=>`<button class="tab ${calTab===k?'active':''}" role="tab" aria-selected="${calTab===k}" onclick="calTab='${k}';render()">${t}<span class="n">${n}</span></button>`).join('')}</div>
-      ${sec('prox','Próximos lembretes','Datas que você escolheu', prox.map(r=>item('clock','var(--color-icon-accent)','var(--color-bg-accent-subtle)',esc(r.titulo),fmt(r.data)+(r.vacina?' · '+esc(r.vacina):''),'Lembrete criado por você','<span class="badge accent hide-m">Lembrete</span>')),'Nenhum lembrete pendente.')}
-      ${sec('conf','Precisa conferir','Faltam dados ou foram lidos da foto', conf.map(r=>item('alert-triangle','var(--color-icon-warning)','var(--color-bg-warning-subtle)',`<a href="#/adicionar?id=${r.id}">${esc(r.vacina)} · ${esc(r.dose)}</a>`,r.data?'Data: '+fmt(r.data):'Sem data de aplicação',esc(r.obs)||'Revise o registro em Minha carteira','<span class="badge warn hide-m">Precisa conferir</span>')),'Nada para conferir.')}
-      ${sec('reg','Registrados','Doses que você adicionou', reg.map(r=>item('circle-check','var(--color-icon-success)','var(--color-bg-success-subtle)',`${esc(r.vacina)} · ${esc(r.dose)}`,'Aplicada em '+fmt(r.data)+(r.comprovante?' · com comprovante':''),'Origem: '+origemTxt(r).toLowerCase(),'<span class="badge hide-m">Registrado</span>')),'Nenhuma dose registrada.')}
-    </div>
-    <aside class="stack">
-      <div class="card"><h3>Como esta agenda funciona</h3><p class="small" style="color:var(--color-text-secondary)">As datas vêm só dos seus registros e lembretes. Quando o calendário oficial for integrado, a fonte, a versão e a data da consulta aparecerão aqui.</p></div>
-      <div class="card"><h3 style="margin-bottom:12px">Legenda</h3>
-        <p class="small" style="margin:0 0 10px"><span class="badge">Registrado</span><br><span class="muted">Dose adicionada por você (não é registro oficial).</span></p>
-        <p class="small" style="margin:0 0 10px"><span class="badge accent">Lembrete</span><br><span class="muted">Data escolhida por você.</span></p>
-        <p class="small" style="margin:0"><span class="badge warn">Precisa conferir</span><br><span class="muted">Faltam dados ou há divergência.</span></p></div>
-    </aside>
-  </div>`;
-};
-
-/* ---- Lembretes ---- */
-let remTab = 'pend';
-pages['lembretes'] = () => {
-  const p = qs(), edit = p.get('edit') ? db.reminders.find(r=>r.id===p.get('edit')) : null;
+/* ---- Agenda: lembretes em lista ou no mês (substitui Calendário e Lembretes) ---- */
+let remTab = 'pend', agMes = null;
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+function monthGrid(){
+  const pend = pending();
+  if(!agMes){ const base = pend[0]?.data || today(); agMes = base.slice(0,7); }
+  const [y,m] = agMes.split('-').map(Number), first = new Date(y, m-1, 1), days = new Date(y, m, 0).getDate();
+  const lead = (first.getDay()+6)%7, key = d => `${agMes}-${String(d).padStart(2,'0')}`;
+  const rems = db.reminders.filter(r=>r.data?.startsWith(agMes)), doses = db.records.filter(r=>r.data?.startsWith(agMes));
+  const cells = [];
+  for(let i=0;i<lead;i++) cells.push('<div class="mc out" aria-hidden="true"></div>');
+  for(let d=1; d<=days; d++){
+    const k = key(d), rr = rems.filter(r=>r.data===k), dd = doses.filter(r=>r.data===k);
+    const items = [...rr.map(r=>`<a class="ev-chip ${r.done?'done':'rem'}" tabindex="-1" href="#/agenda?edit=${r.id}">${esc(r.titulo)}</a>`), ...dd.map(r=>`<a class="ev-chip dose" tabindex="-1" href="#/vacina?n=${encodeURIComponent(r.vacina)}">${esc(r.vacina)} · ${esc(r.dose)}</a>`)];
+    cells.push(`<div class="mc ${k===today()?'today':''} ${items.length?'has':''}"><span class="dn">${d}</span>${items.join('')}</div>`);
+  }
+  const shift = n => { const t = new Date(y, m-1+n, 1); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}`; };
+  const listM = [...rems.map(r=>({d:r.data, h:remItem(r)})), ...doses.map(r=>({d:r.data, h:`<a class="rem" href="#/vacina?n=${encodeURIComponent(r.vacina)}" style="color:inherit">${chip(r.data)}<div class="body"><div class="t">${esc(r.vacina)} · ${esc(r.dose)}</div><div class="s">Dose registrada por você</div></div><span class="badge hide-m">Registrado</span></a>`}))].sort((a,b)=>a.d.localeCompare(b.d));
+  return `<section class="card month">
+    <div class="month-h"><button class="icon-btn" aria-label="Mês anterior" onclick="agMes='${shift(-1)}';render()">${icon('chevron-left')}</button>
+      <h2 aria-live="polite">${MESES[m-1]} de ${y}</h2>
+      <button class="icon-btn" aria-label="Próximo mês" onclick="agMes='${shift(1)}';render()">${icon('chevron-right')}</button>
+      <button class="btn ghost sm" onclick="agMes=today().slice(0,7);render()">Hoje</button></div>
+    <div class="mgrid" aria-hidden="true">${['seg','ter','qua','qui','sex','sáb','dom'].map(w=>`<div class="wd">${w}</div>`).join('')}${cells.join('')}</div>
+    <div class="month-list"><h3 class="sr-only">Neste mês</h3>${listM.length ? listM.map(x=>x.h).join('') : '<p class="small muted" style="margin:0">Nada neste mês.</p>'}</div>
+    <div class="legend" style="margin-top:12px"><div class="items"><span class="it"><span class="sw rem"></span>Lembrete</span><span class="it"><span class="sw dose"></span>Dose registrada</span></div></div>
+  </section>`;
+}
+pages['agenda'] = () => {
+  const p = qs(), view = p.get('view')==='mes' ? 'mes' : 'lista';
+  const edit = p.get('edit') ? db.reminders.find(r=>r.id===p.get('edit')) : null;
   const pend = pending(), done = db.reminders.filter(r=>r.done).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
   const list = remTab==='pend' ? pend : done;
-  const vacs = [...new Set(db.records.map(r=>r.vacina))];
-  const e = edit || {titulo:'',data:'',vacina:'',dose:'',obs:''};
+  const e = edit || {titulo:'', data:'', vacina:p.get('vacina')||'', dose:'', obs:''};
+  const setV = v => `history.replaceState(null,'','#/agenda${v==='mes'?'?view=mes':''}');render()`;
+  const listHTML = `<div class="tabs" role="tablist" aria-label="Situação" style="margin-bottom:16px">
+      <button class="tab ${remTab==='pend'?'active':''}" role="tab" aria-selected="${remTab==='pend'}" onclick="remTab='pend';render()">Pendentes<span class="n">${pend.length}</span></button>
+      <button class="tab ${remTab==='done'?'active':''}" role="tab" aria-selected="${remTab==='done'}" onclick="remTab='done';render()">Concluídos<span class="n">${done.length}</span></button></div>
+    ${list.length ? list.map(remItem).join('') : `<div class="card empty">${illu(remTab==='pend'?'lembrete-sino':'calendario-vazio')}<h3>${remTab==='pend'?'Nenhum lembrete pendente':'Nenhum lembrete concluído'}</h3><p class="muted">${remTab==='pend'?'Use o formulário para criar um lembrete.':'Os lembretes marcados como concluídos aparecem aqui.'}</p></div>`}`;
   return `
-  <div class="page-head"><div><h1>Lembretes</h1><p class="lead">Lembretes que você criou. Eles não são recomendações médicas.</p></div><button class="btn primary" onclick="document.getElementById('r-t').focus()">${icon('plus','sm')}Novo lembrete</button></div>
+  <div class="page-head"><div><h1>Agenda</h1><p class="lead">Os lembretes que você criou e as datas das doses que registrou.</p></div>
+    <div class="row">${pend.length?`<button class="btn" onclick="icsDownload(pending(),'lembretes-vacina.ics');toast('Abra o arquivo para pôr os lembretes na agenda do celular.')">${icon('calendar-plus','sm')}Pôr todos na agenda do celular</button>`:''}
+      <button class="btn primary" onclick="newRem()">${icon('plus','sm')}Novo lembrete</button></div></div>
   <div class="grid-2">
     <div>
-      <div class="tabs" role="tablist" style="margin-bottom:16px">
-        <button class="tab ${remTab==='pend'?'active':''}" role="tab" aria-selected="${remTab==='pend'}" onclick="remTab='pend';render()">Pendentes<span class="n">${pend.length}</span></button>
-        <button class="tab ${remTab==='done'?'active':''}" role="tab" aria-selected="${remTab==='done'}" onclick="remTab='done';render()">Concluídos<span class="n">${done.length}</span></button></div>
-      ${list.length ? list.map(remItem).join('') : `<div class="card empty">${illu(remTab==='pend'?'lembrete-sino':'calendario-vazio')}<h3>${remTab==='pend'?'Nenhum lembrete pendente':'Nenhum lembrete concluído'}</h3><p class="muted">${remTab==='pend'?'Use o formulário para criar um lembrete.':'Os lembretes marcados como concluídos aparecem aqui.'}</p></div>`}
+      <div style="margin-bottom:16px"><div class="tabs seg" role="tablist" aria-label="Visualização">
+        <button class="tab ${view==='lista'?'active':''}" role="tab" aria-selected="${view==='lista'}" onclick="${setV('lista')}">${icon('list','sm')}Lista</button>
+        <button class="tab ${view==='mes'?'active':''}" role="tab" aria-selected="${view==='mes'}" onclick="${setV('mes')}">${icon('calendar','sm')}Mês</button></div></div>
+      ${view==='mes' ? monthGrid() : listHTML}
     </div>
     <form class="card" id="remForm" novalidate>
-      <h2>${edit?'Editar lembrete':'Novo lembrete'}</h2><p class="muted" style="margin:2px 0 16px">Campos com “(obrigatório)” são necessários</p>
+      <h2>${edit?'Editar lembrete':'Novo lembrete'}</h2><p class="muted" style="margin:2px 0 16px">Uma data que você escolhe. Lembretes não são recomendação médica.</p>
       <div class="stack">
         <div class="field"><label for="r-t">Título (obrigatório)</label><input class="input" id="r-t" name="titulo" value="${esc(e.titulo)}" placeholder="Ex.: Levar a carteirinha na unidade"><span class="hint">Ex.: levar comprovante, perguntar sobre campanha.</span><span class="err">Informe um título.</span></div>
-        <div class="field"><label for="r-d">Data (obrigatório)</label><input class="input" type="date" id="r-d" name="data" value="${esc(e.data)}"><span class="hint">Lembretes podem ter datas futuras.</span><span class="err">Informe a data.</span></div>
-        <div class="field"><label for="r-v">Vacina relacionada</label><select class="input" id="r-v" name="vacina"><option value="">Nenhuma</option>${vacs.map(v=>`<option ${e.vacina===v?'selected':''}>${esc(v)}</option>`).join('')}</select><span class="hint">Opcional. Escolha um registro da sua carteira.</span></div>
-        <div class="field"><label for="r-dz">Dose</label><select class="input" id="r-dz" name="dose"><option value="">Nenhuma</option>${DOSES.map(d=>`<option ${e.dose===d?'selected':''}>${d}</option>`).join('')}</select><span class="hint">Opcional. Aparece no bloco da vacina como próxima dose.</span></div>
+        <div class="field"><label for="r-d">Data (obrigatório)</label><input class="input" type="date" id="r-d" name="data" value="${esc(e.data)}"><span class="err">Informe a data.</span></div>
+        <div class="field"><label for="r-v">Vacina relacionada</label>${vacField({id:'r-v', name:'vacina', value:e.vacina})}<span class="hint">Opcional. O lembrete aparece no bloco da vacina.</span></div>
+        <div class="field"><label for="r-dz">Dose</label><select class="input" id="r-dz" name="dose">${remDoseOpts(e.vacina, e.dose)}</select><span class="hint">Opcional.</span></div>
         <div class="field"><label for="r-o">Observações</label><input class="input" id="r-o" name="obs" value="${esc(e.obs)}" placeholder="Ex.: levar documento com foto"><span class="hint">Opcional.</span></div>
       </div>
-      <div class="row" style="justify-content:flex-end;margin-top:20px">${edit?`<a class="btn" href="#/lembretes">Cancelar</a>`:`<button type="reset" class="btn">Limpar</button>`}<button class="btn primary" type="submit">${icon('check','sm')}${edit?'Salvar alterações':'Salvar lembrete'}</button></div>
+      <div class="row" style="justify-content:flex-end;margin-top:20px">${edit?`<a class="btn" href="#/agenda">Cancelar</a>`:`<button type="reset" class="btn">Limpar</button>`}<button class="btn primary" type="submit">${icon('check','sm')}${edit?'Salvar alterações':'Salvar lembrete'}</button></div>
     </form>
   </div>`;
 };
-function mountLembretes(){
+const remDoseOpts = (vac, sel) => `<option value="">Nenhuma</option>${(vac?dosesFor(vac, sel):DOSES).map(d=>`<option ${sel===d?'selected':''}>${esc(d)}</option>`).join('')}`;
+function newRem(){ if(qs().get('edit')){ go('#/agenda?novo=1'); return; } const t = document.getElementById('r-t'); t.scrollIntoView({behavior:'smooth', block:'center'}); t.focus({preventScroll:true}); }
+function mountAgenda(){
   const f = document.getElementById('remForm'); if(!f) return;
-  if(qs().get('novo')) document.getElementById('r-t').focus();
+  if(qs().get('novo')) newRem();
+  f.querySelector('input[name=vacina]').addEventListener('change', e => { f.dose.innerHTML = remDoseOpts(e.target.value, f.dose.value); });
+  f.addEventListener('reset', () => setTimeout(() => { const b = f.querySelector('.vp-btn'); f.vacina.value=''; b.innerHTML = vpLabel(''); f.dose.innerHTML = remDoseOpts('', ''); }));
   const id = qs().get('edit');
   f.onsubmit = e => {
     e.preventDefault();
@@ -1574,9 +2003,10 @@ function mountLembretes(){
     [['titulo',!d.titulo],['data',!d.data]].forEach(([k,bad]) => { f[k].closest('.field').classList.toggle('invalid',bad); if(bad && ok){ f[k].focus(); ok=false; } });
     if(!ok) return;
     const ex = id && db.reminders.find(r=>r.id===id);
-    if(ex) Object.assign(ex,d); else db.reminders.push({id:uid(),...d,done:false});
-    save(); toast(ex?'Lembrete atualizado.':'Lembrete criado.'); remTab='pend';
-    if(ex) go('#/lembretes'); else render();
+    let rid; if(ex){ Object.assign(ex,d); rid = ex.id; } else { rid = uid(); db.reminders.push({id:rid,...d,done:false}); }
+    save(); remTab='pend'; agMes = d.data.slice(0,7);
+    if(ex) go('#/agenda'+(qs().get('view')==='mes'?'?view=mes':'')); else render();
+    toast(ex?'Lembrete atualizado.':'Lembrete criado.', {label:'Pôr na agenda do celular', run:()=>addToCalendar(rid)});
   };
 }
 
@@ -1633,8 +2063,50 @@ async function buscarUnidades(q, uf){
         tel:(e.numero_telefone_estabelecimento||'').trim(), lat:e.latitude_estabelecimento_decimo_grau, lon:e.longitude_estabelecimento_decimo_grau,
         turno:e.descricao_turno_atendimento||'', atual:e.data_atualizacao||''}));
     sortUni(); uni.status = 'done';
+    if(uniSrc==='google' && gooOk) setTimeout(buscarGoogle);
   }catch(err){ if(uni.key!==key) return; uni.status = 'error'; uni.net = !err.user; uni.msg = err.user || 'Não foi possível consultar o CNES agora. Tente de novo em alguns minutos.'; }
   render();
+}
+/* ---- Google Maps (Places), pela função /api/postos no Netlify. Só aparece se a chave estiver configurada lá. ---- */
+let gooOk = null, uniSrc = 'sus', goo = {key:'', status:'idle', list:[], msg:''};
+async function gooProbe(){
+  if(gooOk !== null) return gooOk;
+  try { const r = await fetch('/api/postos?ping=1'); gooOk = r.ok && (await r.json()).ok === true; } catch(e){ gooOk = false; }
+  return gooOk;
+}
+function setUniSrc(src){ uniSrc = src; render(); if(src==='google') buscarGoogle(); }
+async function buscarGoogle(){
+  const mun = uni.mun, ponto = geoPos && (qs().get('perto') || !mun);
+  if(!mun && !geoPos){ if(goo.status !== 'idle'){ goo = {key:'', status:'idle', list:[], msg:''}; render(); } return; }
+  /* Coordenadas arredondadas (~1 km): basta para ordenar e protege a localização exata. */
+  const lat = ponto ? geoPos.lat.toFixed(2) : '', lng = ponto ? geoPos.lon.toFixed(2) : '';
+  const q = mun ? `${mun.nome} ${mun.uf}` : '', key = [q, lat, lng].join('|');
+  if(goo.key === key) return; /* já buscado (ou com erro: só busca de novo no botão) */
+  goo = {key, status:'loading', list:[], msg:''}; render();
+  try {
+    const p = new URLSearchParams(); if(q) p.set('q', q); if(lat){ p.set('lat', lat); p.set('lng', lng); }
+    const r = await fetch('/api/postos?' + p); if(goo.key !== key) return;
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    goo.list = (await r.json()).lugares || [];
+    if(geoPos){ goo.list.forEach(u => u.km = u.lat!=null ? distKm(geoPos, {lat:u.lat, lon:u.lon}) : null); goo.list.sort((a,b)=>(a.km??1e9)-(b.km??1e9)); }
+    goo.status = 'done';
+  } catch(e){ if(goo.key !== key) return; goo.status = 'error'; goo.msg = 'Não foi possível consultar o Google Maps agora. Tente de novo ou use a lista do SUS.'; }
+  render();
+}
+const kmTxt = km => km==null ? '' : km < 1 ? Math.round(km*1000)+' m de você' : km.toFixed(1).replace('.',',')+' km de você';
+function gooItem(u){
+  const hoje = u.horarios?.[(new Date().getDay()+6)%7] || '';
+  return `<li class="uni"><span class="pin-ic" aria-hidden="true">${icon('map-pin','sm')}</span>
+    <div class="body"><h3>${esc(u.nome)}</h3><p class="small" style="margin:2px 0 0">${esc(u.end)}</p>
+      <p class="xs muted" style="margin:4px 0 0">${u.aberto===true?'<span class="badge ok">Aberto agora</span> ':u.aberto===false?'<span class="badge">Fechado agora</span> ':''}${[hoje, kmTxt(u.km)].filter(Boolean).map(esc).join(' · ')}</p></div>
+    <div class="row uni-act">${u.tel?`<a class="btn sm" href="tel:${esc(u.tel.replace(/[^\d+]/g,''))}">${esc(u.tel)}</a>`:''}${/^https:\/\/(maps\.google\.com|www\.google\.com|maps\.app\.goo\.gl)\//.test(u.link||'')?`<a class="btn sm" href="${esc(u.link)}" target="_blank" rel="noopener">Ver no Google Maps</a>`:''}</div></li>`;
+}
+function gooResults(){
+  if(goo.status==='idle') return `<div class="empty">${illu('mapa-unidades')}<h3>Faça uma busca</h3><p class="muted">Digite o CEP ou o município, ou use a sua localização.</p></div>`;
+  if(goo.status==='loading') return `<div class="empty" aria-busy="true"><h3>Buscando no Google Maps…</h3></div>`;
+  if(goo.status==='error') return `<div class="empty">${illu('sem-conexao')}<h3>Sem resposta do Google Maps</h3><p class="muted">${esc(goo.msg)}</p><button class="btn" onclick="goo.key='';buscarGoogle()">Tentar de novo</button></div>`;
+  if(!goo.list.length) return `<div class="empty">${illu('lupa-busca')}<h3>Nada encontrado no Google Maps</h3><p class="muted">Veja a lista do SUS, que vem do cadastro oficial de unidades.</p></div>`;
+  return `<ul class="uni-list">${goo.list.map(gooItem).join('')}</ul>`;
 }
 function uniItem(u){
   const maps = u.lat!=null ? `https://www.google.com/maps/dir/?api=1&destination=${u.lat},${u.lon}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(u.nome+' '+u.end)}`;
@@ -1666,9 +2138,15 @@ pages['unidades'] = () => {
     <p class="xs muted" style="margin:10px 0 0">A UF só é necessária quando você busca pelo nome. Com a sua permissão, a localização é enviada ao OpenStreetMap só para descobrir o seu município e ordenar a lista pela distância. Ela não é salva.</p>
   </form>
   <section class="card" aria-live="polite">
+    ${gooOk ? `<div class="tabs seg" role="tablist" aria-label="Fonte dos resultados" style="margin-bottom:14px">
+      <button class="tab ${uniSrc==='sus'?'active':''}" role="tab" aria-selected="${uniSrc==='sus'}" onclick="setUniSrc('sus')">Unidades do SUS</button>
+      <button class="tab ${uniSrc==='google'?'active':''}" role="tab" aria-selected="${uniSrc==='google'}" onclick="setUniSrc('google')">Google Maps</button></div>` : ''}
+    ${uniSrc==='google' && gooOk ? `<h2>${goo.status==='done' ? `${goo.list.length} ${goo.list.length===1?'lugar':'lugares'} no Google Maps` : 'Resultados'}</h2>
+      <p class="muted" style="margin:2px 0 0">Fonte: Google Maps · busca por “posto de saúde, sala de vacinação”. Inclui horário e se está aberto agora.</p>
+      ${gooResults()}` : `
     <h2>${uni.status==='done'&&uni.mun ? `${uni.list.length} ${uni.list.length===1?'unidade':'unidades'} em ${esc(uni.mun.nome)} – ${esc(uni.mun.uf)}` : 'Resultados'}</h2>
     <p class="muted" style="margin:2px 0 0">Fonte: CNES, Dados Abertos do Ministério da Saúde${geoPos&&uni.status==='done'?' · da mais perto para a mais longe':''}</p>
-    ${res}
+    ${res}`}
   </section>
   ${tipsCard().replace('style="margin-bottom:16px"','style="margin:16px 0 0"')}
   <div class="alert" style="margin:16px 0 0">${icon('info')}<p><strong>Confirme antes de ir</strong>O CNES não informa se a unidade tem sala de vacina nem quais vacinas há no dia. Os dados podem estar desatualizados: ligue para confirmar o horário e a disponibilidade.</p></div>`;
@@ -1699,7 +2177,8 @@ function drawUniMap(){
   }).catch(() => mapFail(el));
 }
 function mountUnidades(){
-  drawUniMap();
+  if(gooOk === null) gooProbe().then(ok => { if(ok && routeName()==='unidades') render(); });
+  if(uniSrc==='google' && gooOk) buscarGoogle(); else drawUniMap();
   const f = document.getElementById('uniForm'); if(!f) return;
   f.onsubmit = e => { e.preventDefault(); const p = new URLSearchParams(); if(f.q.value.trim()) p.set('q',f.q.value.trim()); if(f.uf.value) p.set('uf',f.uf.value);
     const h = '#/unidades'+(p.toString()?'?'+p:''); if(location.hash===h) buscarUnidades(f.q.value.trim(), f.uf.value); else go(h); };
@@ -1709,56 +2188,95 @@ function mountUnidades(){
 }
 
 /* ---- Perfil ---- */
-pages['perfil'] = () => `
+pages['perfil'] = () => {
+  const conf = sess?.user.email_confirmed_at;
+  return `
   <div class="page-head"><div><h1>Perfil</h1><p class="lead">Sua conta, o seu acesso e os seus dados.</p></div></div>
-  <div class="alert warn">${icon('alert-triangle')}<p><strong>Login ainda não conectado</strong>Os dados da conta são fictícios. Trocar senha e excluir conta passam a funcionar quando o login for integrado.</p></div>
-  <section class="card prof-head"><span class="avatar lg">${esc(initials(userName()))}</span><div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">pessoa.demo@exemplo.com</p></div>
-    <span class="spacer"></span><span class="badge ok">Conta ativa</span><a class="btn" href="#/inicio">Sair da conta</a></section>
+  ${sess ? '' : `<div class="alert warn">${icon('alert-triangle')}<p><strong>Você está no modo de teste</strong>${cloudOn()?'Os dados são fictícios e ficam só neste navegador. <a href="#/criar-conta">Crie uma conta</a> para guardar a sua carteira de verdade.':'Os dados da conta são fictícios. Trocar senha e excluir conta passam a funcionar quando o login for ligado.'}</p></div>`}
+  <section class="card prof-head"><span class="avatar lg">${esc(initials(userName()))}</span><div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">${esc(emailOf())}</p></div>
+    <span class="spacer"></span>${sess?'<span class="badge ok">Salvo na sua conta</span>':'<span class="badge">Modo de teste</span>'}<button class="btn" onclick="logout()">${icon('log-out','sm')}${sess?'Sair da conta':'Sair do modo de teste'}</button></section>
   <div class="grid-2">
     <div class="stack">
       <form class="card" id="contaForm" novalidate><h2>Dados da conta</h2><p class="muted" style="margin:2px 0 16px">O nome aparece só para você. O e-mail é usado para entrar e não pode ser trocado por aqui.</p>
         <div class="stack" style="gap:12px">
           <div class="field"><label for="p-nome">Nome</label><input class="input" id="p-nome" name="nome" value="${esc(userName())}" autocomplete="name"><span class="err">Informe um nome.</span></div>
-          <div class="field"><label for="p-mail">E-mail</label><input class="input" id="p-mail" value="pessoa.demo@exemplo.com" disabled></div></div>
+          <div class="field"><label for="p-mail">E-mail</label><input class="input" id="p-mail" value="${esc(emailOf())}" disabled></div></div>
         <button class="btn primary" type="submit" style="margin-top:16px">Salvar alterações</button></form>
-      <section class="card"><h2>Senha</h2><p class="muted" style="margin:2px 0 16px">Para trocar, mandamos um link para pessoa.demo@exemplo.com. Pelo link você cria uma senha nova.</p>
-        <div class="field"><label for="p-senha">Senha</label><div class="input-icon">${icon('lock','sm')}<input class="input" id="p-senha" value="••••••••" disabled aria-describedby="p-senha-h"></div><span class="hint" id="p-senha-h">A senha não aparece aqui.</span></div>
-        <button class="btn" style="margin-top:16px" onclick="notYet()">Trocar senha</button></section>
+      <section class="card"><h2>Senha</h2><p class="muted" style="margin:2px 0 16px">Para trocar, mandamos um link para ${esc(emailOf())}. Pelo link você cria uma senha nova.</p>
+        <button class="btn" onclick="changePw()">Enviar link para trocar a senha</button></section>
     </div>
     <aside class="stack">
-      <section class="card"><h3>Confirmação do e-mail</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">O e-mail pessoa.demo@exemplo.com foi confirmado pelo link enviado.</p>
-        <span class="badge ok">E-mail confirmado</span> <span class="xs muted">em 10/12/2026</span></section>
-      <section class="card stack"><div class="card-ill">${illu('frasco-teste')}<div><h3>Dados deste navegador</h3><p class="small muted" style="margin:4px 0 0">Os registros ficam só neste navegador. Útil para apresentar o protótipo do zero.</p></div></div>
+      <section class="card stack"><div class="card-ill">${illu('comprovante-anexo')}<div><h3>Sua carteira em PDF</h3><p class="small muted" style="margin:4px 0 0">Todas as doses e os lembretes num arquivo para mostrar no posto ou guardar.</p></div></div>
+        <button class="btn primary" onclick="downloadPDF()">${icon('download','sm')}Baixar PDF da carteira</button>
+        <details class="more"><summary class="small">Cópia de segurança (arquivo)</summary>
+          <p class="xs muted">${sess?'Seus dados já ficam guardados na sua conta. O arquivo serve para levar os dados para outro lugar.':'No modo de teste, os dados ficam só neste navegador. O arquivo guarda uma cópia.'}</p>
+          <div class="stack" style="gap:8px"><button class="btn" onclick="exportData()">${icon('download','sm')}Baixar cópia (arquivo)</button>
+          <label class="btn" for="impFile">${icon('upload','sm')}Importar uma cópia</label><input type="file" id="impFile" accept="application/json,.json" class="sr-only" onchange="importData(this)"></div></details></section>
+      ${sess ? `<section class="card"><h3>Confirmação do e-mail</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">${conf?'O e-mail '+esc(emailOf())+' foi confirmado pelo link enviado.':'Confirme o e-mail pelo link que enviamos.'}</p>
+        ${conf?`<span class="badge ok">E-mail confirmado</span> <span class="xs muted">em ${fmt(conf.slice(0,10))}</span>`:'<span class="badge warn">Aguardando confirmação</span>'}</section>`
+      : `<section class="card stack"><div class="card-ill">${illu('frasco-teste')}<div><h3>Dados de teste</h3><p class="small muted" style="margin:4px 0 0">Útil para apresentar o protótipo do zero.</p></div></div>
         <button class="btn" onclick="resetDemo()">${icon('rotate','sm')}Restaurar dados de exemplo</button>
-        <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>
-      <section class="card"><div class="card-ill">${illu('excluir-conta')}<div><h3>Excluir conta</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Apaga a conta, os registros, os comprovantes e os lembretes. Não dá para desfazer.</p></div></div>
-        <button class="btn danger" onclick="notYet()">Excluir minha conta</button></section>
+        <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>`}
+      <section class="card"><div class="card-ill">${illu('excluir-conta')}<div><h3>Excluir conta</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">${sess?'Apaga o seu login (e-mail e senha), todos os registros e os lembretes, na nuvem e neste aparelho. Não dá para desfazer.':'Apaga a conta, os registros, os comprovantes e os lembretes. Não dá para desfazer.'}</p></div></div>
+        <div class="row" style="gap:8px">${sess?'<button class="btn danger" onclick="deleteAccount()">Excluir minha conta</button><button class="btn" onclick="clearAll()">Só apagar os registros</button>':'<button class="btn danger" onclick="notYet()">Excluir minha conta</button>'}</div></section>
     </aside>
   </div>`;
+};
+async function changePw(){
+  if(!sess){ notYet(); return; }
+  const { error } = await sb.auth.resetPasswordForEmail(emailOf(), {redirectTo: location.origin + location.pathname + '?nova=1'});
+  toast(error ? authErr(error) : `Enviamos o link para ${emailOf()}.`);
+}
 function mountPerfil(){
   const f = document.getElementById('contaForm'); if(!f) return;
   f.onsubmit = e => { e.preventDefault(); const v = f.nome.value.trim(); f.nome.closest('.field').classList.toggle('invalid', !v); if(!v){ f.nome.focus(); return; }
-    db.ui.nome = v; save(); toast('Nome atualizado.'); render(); };
+    db.ui.nome = v; save(); if(sess) sb.auth.updateUser({data:{nome:v}}); toast('Nome atualizado.'); render(); };
 }
 function resetDemo(){ dialog(`<h2>Restaurar dados de exemplo?</h2><p class="lead" style="font-size:15px">Seus registros e lembretes atuais serão substituídos pelos dados fictícios iniciais.</p><div class="actions"><button class="btn" data-close autofocus>Cancelar</button><button class="btn primary" id="okR">Restaurar</button></div>`,
   ov => ov.querySelector('#okR').onclick = () => { const ui = db.ui; db = seed(); db.ui = ui; save(); closeDialog(); toast('Dados de exemplo restaurados.'); render(); }); }
-function clearAll(){ confirmDelete('Apagar todos os dados?','Todos os registros e lembretes serão removidos deste navegador. Isso não pode ser desfeito.', () => { db.records = []; db.reminders = []; save(); toast('Dados apagados.'); render(); }); }
+/* Exclui o login e tudo o que é da conta. A função excluir_minha_conta roda no banco (supabase/carteiras.sql)
+   e só consegue apagar a conta de quem está chamando. */
+function deleteAccount(){
+  dialog(`<h2>Excluir a sua conta?</h2><p class="lead" style="font-size:15px">O seu login, os registros e os lembretes serão apagados de vez, na nuvem e neste aparelho. Não dá para desfazer. Se quiser guardar, baixe o PDF antes.</p>
+    <div class="field"><label for="delConf">Para confirmar, digite EXCLUIR</label><input class="input" id="delConf" autocomplete="off" autocapitalize="characters"></div>
+    <p class="small" id="delErr" role="alert" hidden style="color:var(--color-text-danger);margin:8px 0 0"></p>
+    <div class="actions"><button class="btn" data-close autofocus>Cancelar</button><button class="btn" onclick="downloadPDF()">${icon('download','sm')}Baixar PDF</button><button class="btn danger" id="okDelAcc" disabled>${icon('trash','sm')}Excluir conta</button></div>`,
+    ov => { const inp = ov.querySelector('#delConf'), b = ov.querySelector('#okDelAcc'), err = ov.querySelector('#delErr');
+      inp.oninput = () => { b.disabled = inp.value.trim().toUpperCase() !== 'EXCLUIR'; };
+      b.onclick = async () => {
+        b.disabled = true; b.textContent = 'Excluindo…'; err.hidden = true;
+        const id = sess.user.id, { error } = await sb.rpc('excluir_minha_conta');
+        if(error){ err.textContent = navigator.onLine ? 'Não foi possível excluir a conta agora. Tente de novo em alguns minutos.' : 'Sem conexão. Confira a internet e tente de novo.'; err.hidden = false; b.disabled = false; b.textContent = 'Excluir conta'; return; }
+        clearTimeout(pushTimer); localStorage.removeItem(KEY_CONTA + id); localStorage.removeItem(KEY_CONTA + id + '.base');
+        closeDialog(); await sb.auth.signOut({scope:'local'}).catch(()=>{});
+        sess = null; db = loadLocal(KEY, seed); db.ui = db.ui || {}; syncState = ''; go('#/inicio'); render();
+        toast('Sua conta foi excluída.');
+      }; });
+}
+function clearAll(){ confirmDelete('Apagar todos os dados?','Todos os registros e lembretes serão removidos deste navegador. Se quiser guardar, baixe uma cópia antes.', () => removeWithUndo('Dados apagados.', () => { db.records = []; db.reminders = []; })); }
 
 /* ================= Render ================= */
-const MOUNT = {'visao-geral':mountDash, 'criar-conta':mountAuth, entrar:mountAuth, adicionar:mountAdicionar, 'ler-foto':mountFoto, lembretes:mountLembretes, unidades:mountUnidades, perfil:mountPerfil};
+const MOUNT = {'nova-senha':mountNovaSenha, 'visao-geral':mountDash, 'criar-conta':mountAuth, entrar:mountAuth, adicionar:mountAdicionar, 'ler-foto':mountFoto, agenda:mountAgenda, unidades:mountUnidades, perfil:mountPerfil};
 let lastRoute = '';
+const ALIAS = {lembretes:'', calendario:'view=mes'};
 function render(){
-  const r = routeName(), fn = pages[r] || pages['nao-encontrada'];
+  let r = routeName();
+  if(r in ALIAS){ const q = [location.hash.split('?')[1], ALIAS[r]].filter(Boolean).join('&'); history.replaceState(null,'','#/agenda'+(q?'?'+q:'')); r = 'agenda'; }
+  if(sess && ['criar-conta','entrar'].includes(r)){ history.replaceState(null,'','#/visao-geral'); r = 'visao-geral'; }
+  const fn = pages[r] || pages['nao-encontrada'];
   document.body.classList.toggle('pub', PUBLIC.includes(r) || !pages[r]);
   closeMenu();
   const app = document.getElementById('app');
   app.innerHTML = fn();
   renderNav(); hydrateIcons(app);
   document.querySelector('.profile-pill .n').textContent = userName(); document.querySelector('.profile-pill .avatar').textContent = initials(userName());
+  document.querySelector('.profile-pill .s').textContent = pillSub();
   MOUNT[r] && MOUNT[r]();
-  const titles = {'visao-geral':'Visão geral','carteira':'Minha carteira','adicionar':'Adicionar vacina','ler-foto':'Ler carteirinha','calendario':'Calendário','lembretes':'Lembretes','unidades':'Unidades de saúde','perfil':'Perfil','vacina':'Detalhes da imunização','inicio':'Início','criar-conta':'Criar conta','entrar':'Entrar','privacidade':'Privacidade'};
+  const titles = {'visao-geral':'Visão geral','carteira':'Minha carteira','adicionar':'Adicionar vacina','ler-foto':'Ler carteirinha','agenda':'Agenda','unidades':'Unidades de saúde','perfil':'Perfil','vacina':'Detalhes da vacina','inicio':'Início','criar-conta':'Criar conta','entrar':'Entrar','nova-senha':'Senha nova','privacidade':'Privacidade'};
   document.title = (titles[r]||(pages[r]?'Início':'Página não encontrada')) + ' · Carteira de Vacinação Digital';
+  if(r !== lastRoute || r==='adicionar'){ formDirty = false; }
   if(r !== lastRoute){ window.scrollTo(0,0); if(lastRoute) app.focus({preventScroll:true}); lastRoute = r; }
+  if(qs().get('hl')) setTimeout(() => { const p = qs(); if(!p.get('hl')) return; p.delete('hl'); history.replaceState(null,'','#/'+routeName()+(p.toString()?'?'+p:'')); }, 2600);
   if(r==='carteira' && qs().get('focus')==='busca') document.getElementById('busca')?.focus();
 }
 window.addEventListener('hashchange', render);
@@ -1766,6 +2284,7 @@ let lastBp = bp();
 window.addEventListener('resize', () => { const b = bp(); if(b!==lastBp){ lastBp = b; if(['carteira','vacina'].includes(routeName())) render(); } });
 hydrateIcons(document.querySelector('.topbar'));
 render();
+bootCloud();
 </script>
 </body>
 </html>
