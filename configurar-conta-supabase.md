@@ -69,9 +69,11 @@ const SUPABASE = {url:'https://abcd1234.supabase.co', anonKey:'sb_publishable_..
 - O envio de e-mails embutido é limitado a poucos por hora e serve para testes. Para muita gente, ligue um serviço de e-mail próprio (por exemplo, Resend, também grátis no começo) em **Authentication > Emails > SMTP**.
 - São 500 MB de banco, o que dá para milhares de carteiras.
 
-## Busca de postos no Google Maps (opcional)
+## Busca de postos no Google Maps (opcional, não ativada)
 
-A tela de Unidades já busca no cadastro do SUS (CNES), sem chave. Para ter também a aba **Google Maps** (com horário e "aberto agora"):
+**Decisão (11/12/2026):** não ativar. O Google exige cadastro de pagamento e, nesta conta, pediu um pré-pagamento de R$ 170. Em vez disso, cada unidade da lista do SUS tem o botão **"Ver horário"**, que abre a unidade no Google Maps (horário, "aberto agora" e avaliações). É só um link: não usa a API e não custa nada.
+
+A função `netlify/functions/postos.mjs` continua no projeto, parada. Sem a chave, a aba Google Maps não aparece. Se um dia quiser ativar:
 
 1. No [Google Cloud Console](https://console.cloud.google.com/), crie um projeto e ative a **Places API (New)**. O Google pede um cartão para o faturamento, mas há uma cota grátis mensal (confira o valor atual na página de preços do Google Maps Platform).
 2. Em **APIs e serviços > Credenciais**, crie uma **chave de API**. Em **Restrições da API**, deixe só a Places API (New).

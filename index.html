@@ -718,7 +718,8 @@ const icon = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidd
 function hydrateIcons(root=document){ root.querySelectorAll('[data-icon]').forEach(el=>{ if(!el.dataset.done){ el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); el.dataset.done=1; } }); }
 
 /* ================= Ilustração e cor por vacina (mesmas do Figma) ================= */
-const ILLU_OK = ['hepatite-b','influenza','febre-amarela','covid','difteria','hpv','meningite','coqueluche','tetano','pneumococo','poliomielite','tuberculose'];
+const ILLU_OK = ['hepatite-b','influenza','febre-amarela','covid','difteria','hpv','meningite','coqueluche','tetano','pneumococo','poliomielite','tuberculose',
+  'chikungunya','dengue','febre-tifoide','hepatite-a','herpes-zoster','mpox','raiva','rotavirus','sarampo','varicela','vsr'];
 const normV = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function vacEntry(nome){ const n = normV(nome).trim(); return VACINAS.find(v=>normV(v.n)===n) || VACINAS.find(v=>v.a.some(a=>normV(a)===n)); }
 function diseaseKey(nome){
@@ -2108,12 +2109,22 @@ function gooResults(){
   if(!goo.list.length) return `<div class="empty">${illu('lupa-busca')}<h3>Nada encontrado no Google Maps</h3><p class="muted">Veja a lista do SUS, que vem do cadastro oficial de unidades.</p></div>`;
   return `<ul class="uni-list">${goo.list.map(gooItem).join('')}</ul>`;
 }
+/* O CNES descreve o turno em maiúsculas e sem acento ("ATENDIMENTOS NOS TURNOS DA MANHA E A TARDE"). Vira uma frase curta. */
+function turnoTxt(t){
+  const n = norm(t||''); if(!n) return '';
+  if(n.includes('24 horas') || n.includes('continuo')) return 'Atende 24 horas';
+  const p = [n.includes('manha')&&'de manhã', n.includes('tarde')&&'à tarde', n.includes('noite')&&'à noite'].filter(Boolean);
+  return p.length ? 'Atende ' + (p.length>1 ? p.slice(0,-1).join(', ')+' e '+p[p.length-1] : p[0]) : '';
+}
 function uniItem(u){
   const maps = u.lat!=null ? `https://www.google.com/maps/dir/?api=1&destination=${u.lat},${u.lon}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(u.nome+' '+u.end)}`;
+  /* Link grátis (não usa a API do Google): abre a unidade no Google Maps, onde aparecem horário, "aberto agora" e avaliações. */
+  const horario = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([u.nome, u.end, uni.mun ? uni.mun.nome+' '+uni.mun.uf : ''].filter(Boolean).join(', '))}`;
+  const turno = turnoTxt(u.turno);
   return `<li class="uni"><span class="pin-ic" aria-hidden="true">${icon('map-pin','sm')}</span>
     <div class="body"><h3>${esc(u.nome)}</h3><p class="small" style="margin:2px 0 0">${esc(u.end)}${u.cep?' · CEP '+esc(u.cep):''}</p>
-      <p class="xs muted" style="margin:4px 0 0">${[u.tipo, u.km!=null?(u.km<1?Math.round(u.km*1000)+' m de você':u.km.toFixed(1).replace('.',',')+' km de você'):'', u.atual?'Atualizado no CNES em '+fmt(u.atual):''].filter(Boolean).map(esc).join(' · ')}</p></div>
-    <div class="row uni-act">${u.tel?`<a class="btn sm" href="tel:${esc(u.tel.replace(/[^\d+]/g,''))}">${esc(u.tel)}</a>`:''}<a class="btn sm" href="${maps}" target="_blank" rel="noopener">Como chegar</a></div></li>`;
+      <p class="xs muted" style="margin:4px 0 0">${[u.tipo, turno, u.km!=null?(u.km<1?Math.round(u.km*1000)+' m de você':u.km.toFixed(1).replace('.',',')+' km de você'):'', u.atual?'Atualizado no CNES em '+fmt(u.atual):''].filter(Boolean).map(esc).join(' · ')}</p></div>
+    <div class="row uni-act">${u.tel?`<a class="btn sm" href="tel:${esc(u.tel.replace(/[^\d+]/g,''))}">${esc(u.tel)}</a>`:''}<a class="btn sm" href="${horario}" target="_blank" rel="noopener" aria-label="Ver horário de ${esc(u.nome)} no Google Maps">${icon('clock','sm')}Ver horário</a><a class="btn sm" href="${maps}" target="_blank" rel="noopener">Como chegar</a></div></li>`;
 }
 pages['unidades'] = () => {
   const p = qs(), q = p.get('q')||'', uf = p.get('uf')||'';
@@ -2149,7 +2160,7 @@ pages['unidades'] = () => {
     ${res}`}
   </section>
   ${tipsCard().replace('style="margin-bottom:16px"','style="margin:16px 0 0"')}
-  <div class="alert" style="margin:16px 0 0">${icon('info')}<p><strong>Confirme antes de ir</strong>O CNES não informa se a unidade tem sala de vacina nem quais vacinas há no dia. Os dados podem estar desatualizados: ligue para confirmar o horário e a disponibilidade.</p></div>`;
+  <div class="alert" style="margin:16px 0 0">${icon('info')}<p><strong>Confirme antes de ir</strong>O CNES não informa se a unidade tem sala de vacina nem quais vacinas há no dia. Os dados podem estar desatualizados. Em “Ver horário” você confere no Google Maps se a unidade está aberta, e vale ligar para confirmar as vacinas do dia.</p></div>`;
 };
 async function buscarPerto(){
   if(!geoPos){ askGeo(buscarPerto); return; }
