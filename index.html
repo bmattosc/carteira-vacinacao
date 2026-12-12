@@ -707,6 +707,19 @@ body.pub main{padding:0}
 .fam-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none;color:#14171c}
 .fam-av.c0{background:#b4f01e}.fam-av.c1{background:#ff7a1a}.fam-av.c2{background:#8b3cf6;color:#fff}.fam-av.c3{background:#1f4bf2;color:#fff}
 .fam-av.lg{width:48px;height:48px;font-size:16px}
+.csat{border:0;padding:0;margin:0}
+.csat legend{font-size:14px;font-weight:500;margin-bottom:10px;padding:0}
+.csat-op{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.csat-op label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1px solid var(--color-border-default);cursor:pointer;text-align:center}
+.csat-op label:hover{background:var(--color-bg-subtle,#f4f5f7)}
+.csat-b{font-size:28px;line-height:1}
+.csat-t{font-size:11px;line-height:14px;color:var(--color-text-secondary)}
+.csat-op label:has(input:checked){background:#14171c;border-color:#14171c}
+.csat-op label:has(input:checked) .csat-t{color:#fff}
+.csat-op label:has(input:focus-visible){outline:2px solid #1f4bf2;outline-offset:2px}
+.csat .err{display:none;color:var(--color-text-danger,#c62828);font-size:13px;margin-top:6px}
+.csat.invalid .err{display:block}
+.lnk-btn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:720px;margin:0 auto;background:#14171c;color:#fff;border-radius:20px;padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .consent p{margin:0;flex:1;min-width:240px;font-size:14px;line-height:20px;color:#d7dbe1}
 .consent strong{display:block;color:#fff;font-weight:600;margin-bottom:2px}
@@ -1357,6 +1370,7 @@ function accountMenu(btn){
   openMenu(btn, [
     {label:'Ver perfil', icon:'user', run:()=>go('#/perfil')},
     {label:'Carteiras da família', icon:'users', run:()=>go('#/familia')},
+    {label:'Deixe sua opinião', icon:'mail', run:abrirOpiniao},
     {label:ehEu()?'Baixar PDF da carteira':'Baixar PDF de '+pessoaAtiva().nome, icon:'download', run:downloadPDF},
     {label:sess?'Sair da conta':'Sair do modo de teste', icon:'log-out', run:logout}
   ], `<div class="menu-h"><b>${esc(userName())}</b><span>${sess?esc(emailOf()):'Modo de teste · dados fictícios'}</span></div>`);
@@ -1581,7 +1595,7 @@ const pages = {};
 /* ---- Site de abertura ---- */
 const brandLink = () => `<a class="brand" href="#/inicio" aria-label="Carteira — início"><span class="brand-mark">${icon('shield-check')}</span><span>Carteira</span></a>`;
 const lpFoot = () => `<footer class="lp-foot"><span>Projeto do curso Vibe Coding · Beatriz Matos</span>
-  <span><a href="https://github.com/bmattosc/carteira-vacinacao" target="_blank" rel="noopener">GitHub</a> · <a href="#/privacidade">Privacidade</a></span></footer>`;
+  <span><a href="https://github.com/bmattosc/carteira-vacinacao" target="_blank" rel="noopener">GitHub</a> · <a href="#/privacidade">Privacidade</a> · <button class="lnk-btn" onclick="abrirOpiniao()">Deixe sua opinião</button></span></footer>`;
 const scrollToId = id => document.getElementById(id)?.scrollIntoView({behavior:'smooth', block:'start'});
 const stk = (name, sm) => `<span class="stk ${sm?'sm':''}" aria-hidden="true">${illu(name)}</span>`;
 pages['inicio'] = () => `
@@ -1650,6 +1664,8 @@ pages['privacidade'] = () => `
     <p>A leitura usa o Tesseract.js, um programa gratuito que roda dentro do seu navegador. A imagem não é enviada para nenhum servidor. Na primeira vez, o navegador baixa os arquivos do programa e do idioma português do unpkg, um serviço público de arquivos. O texto lido vira sugestões que você confere antes de salvar.</p>
     <h2>Foto do perfil</h2>
     <p>Se você escolher uma foto, ela é cortada e reduzida para 160 × 160 pixels no próprio aparelho e guardada junto com a carteira: só no navegador, no modo de teste, ou na sua conta.</p>
+    <h2>Opinião</h2>
+    <p>Em “Deixe sua opinião”, a nota de 1 a 5, o comentário (se você escrever), a tela onde você estava, o tipo de aparelho e se está no modo de teste ou com conta passam pelo servidor do site e vão para o Make, um serviço de automação, que grava numa planilha do Google da autora do projeto e manda um e-mail de aviso. Nada da sua carteira é enviado. E-mails e números longos escritos no comentário são escondidos antes do envio.</p>
     <h2>Estatísticas de uso</h2>
     <p>Durante os testes, o app pode usar Microsoft Clarity, Google Analytics 4 e Amplitude para entender quais telas ajudam e onde as pessoas travam. Essas ferramentas só são carregadas se você tocar em “Pode medir” no aviso, e você pode mudar a escolha no Perfil. Elas recebem o nome da tela visitada, cliques, rolagem, tipo de aparelho e eventos como “lembrete criado”, sem vacina, data, lote, nome ou e-mail. No Clarity, as gravações mostram os textos da tela escondidos (***). Cada ferramenta guarda esses dados nos servidores da própria empresa, com as regras de privacidade dela.</p>
     <h2>Localização e mapa</h2>
@@ -2232,6 +2248,42 @@ window.addEventListener('beforeunload', e => { if(formDirty && routeName()==='ad
 
 /* ---- Ler carteirinha por foto ---- */
 let foto = {img:null, nome:'', sugs:[], ocr:null};
+
+/* ---- Deixe sua opinião (CSAT) ----
+   Nota de 1 a 5 e um comentário opcional. Vai para /api/opiniao (função do Netlify), que repassa ao Make:
+   o cenário grava numa planilha do Google e manda um e-mail de aviso. Nada da carteira é enviado. */
+const CSAT = [[1,'😞','Muito ruim'],[2,'🙁','Ruim'],[3,'😐','Regular'],[4,'🙂','Bom'],[5,'😄','Muito bom']];
+function abrirOpiniao(){
+  closeMenu?.();
+  dialog(`<h2>Deixe sua opinião</h2><p class="muted" style="margin:2px 0 16px">Estamos testando a Carteira. Sua resposta ajuda a decidir o que melhorar.</p>
+    <form id="opForm" novalidate>
+      <fieldset class="csat"><legend>Como está sendo usar a Carteira até agora?</legend>
+        <div class="csat-op">${CSAT.map(([n,e,t]) => `<label><input type="radio" name="nota" value="${n}" class="sr-only"><span class="csat-b" aria-hidden="true">${e}</span><span class="csat-t">${t}</span></label>`).join('')}</div>
+        <span class="err">Escolha uma nota.</span></fieldset>
+      <div class="field" style="margin-top:16px"><label for="opCom">O que podemos melhorar? (opcional)</label>
+        <textarea class="input" id="opCom" name="comentario" rows="3" maxlength="500" placeholder="Conte o que ajudou ou atrapalhou"></textarea>
+        <span class="hint">Não escreva dados de saúde, nome, e-mail ou telefone. Até 500 caracteres.</span></div>
+      <input type="text" name="site" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+      <div class="actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">Enviar opinião</button></div>
+    </form>`, ov => {
+      const f = ov.querySelector('#opForm');
+      f.addEventListener('change', e => { if(e.target.name==='nota') f.querySelector('.csat').classList.remove('invalid'); });
+      f.onsubmit = async e => {
+        e.preventDefault();
+        const nota = +(f.nota.value || 0), fs = f.querySelector('.csat');
+        fs.classList.toggle('invalid', !nota); if(!nota){ f.querySelector('input[name=nota]').focus(); return; }
+        const bt = f.querySelector('[type=submit]'); bt.disabled = true; bt.textContent = 'Enviando…';
+        const w = innerWidth, aparelho = w < 600 ? 'celular' : w < 1024 ? 'tablet' : 'computador';
+        try{
+          const r = await fetch('/api/opiniao', {method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({nota, comentario: f.comentario.value.trim().slice(0,500), tela: routeName() || 'inicio', modo: sess ? 'conta' : 'teste', aparelho, site: f.site.value})});
+          if(r.status===501){ closeDialog(); toast('O envio de opiniões ainda não está ligado neste site.'); return; }
+          if(!r.ok) throw new Error(r.status);
+          closeDialog(); toast('Obrigada pela sua opinião!'); rastrear('opiniao_enviada', {nota});
+        } catch(err){ bt.disabled = false; bt.textContent = 'Enviar opinião'; toast(navigator.onLine ? 'Não deu para enviar agora. Tente de novo em instantes.' : 'Sem internet. Tente de novo quando conectar.'); }
+      };
+    });
+}
 
 /* ---- Estatísticas de uso (Microsoft Clarity, Google Analytics 4 e Amplitude, planos gratuitos) ----
    Só carregam se a pessoa aceitar no aviso. Preencha os IDs abaixo (não são segredos: ficam visíveis no site
@@ -2914,6 +2966,8 @@ pages['perfil'] = () => {
         <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>`}
       ${analiseLigada() ? `<section class="card"><h3>Estatísticas de uso</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Clarity, Google Analytics e Amplitude medem telas visitadas e cliques, sem dados de saúde. ${consentimento()==='sim'?'Você permitiu a medição.':consentimento()==='nao'?'Você não permitiu a medição.':'Você ainda não escolheu.'}</p>
         ${consentimento()==='sim' ? '<button class="btn" onclick="definirConsentimento(\'nao\')">Parar de medir</button>' : '<button class="btn" onclick="definirConsentimento(\'sim\')">Permitir a medição</button>'}</section>` : ''}
+      <section class="card"><h3>Deixe sua opinião</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Conte em menos de um minuto como está sendo usar a Carteira.</p>
+        <button class="btn" onclick="abrirOpiniao()">${icon('mail','sm')}Dar minha opinião</button></section>
       <section class="card"><div class="card-ill">${illu('excluir-conta')}<div><h3>Excluir conta</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">${sess?'Apaga o seu login (e-mail e senha), todos os registros e os lembretes, na nuvem e neste aparelho. Não dá para desfazer.':'Apaga a conta, os registros, os comprovantes e os lembretes. Não dá para desfazer.'}</p></div></div>
         <div class="row" style="gap:8px">${sess?'<button class="btn danger" onclick="deleteAccount()">Excluir minha conta</button><button class="btn" onclick="clearAll()">Só apagar os registros</button>':'<button class="btn danger" onclick="notYet()">Excluir minha conta</button>'}</div></section>
     </aside>

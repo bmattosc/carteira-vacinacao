@@ -1,66 +1,64 @@
 # Carteira de Vacinação Digital
 
-Protótipo de uma carteira de vacinação no navegador, para quem já perdeu (ou tem medo de perder) a carteirinha de papel. Você registra as doses e elas aparecem num quadriculado parecido com o da carteirinha. Também dá para criar lembretes e conferir registros lidos de uma foto. Tudo com dados fictícios, salvos só no seu navegador.
+Uma carteira de vacinação no navegador, para quem já perdeu (ou tem medo de perder) a carteirinha de papel. Você registra as doses, elas aparecem em blocos parecidos com os da carteirinha, cria lembretes com as datas que escolher e guarda as carteiras da família numa conta só. Dá para testar sem cadastro, com dados fictícios, ou criar uma conta e abrir a carteira em qualquer aparelho.
 
-**[Ver online](https://carteira-vacinacao-fqdh.netlify.app)** · [Repositório](https://github.com/bmattosc/carteira-vacinacao)
+**[Ver online](https://carteira-vacinacao-fqdh.netlify.app)** · [Repositório](https://github.com/bmattosc/carteira-vacinacao) · Projeto do curso Vibe Coding (MVP)
 
-![Minha carteira](assets/illustrations/medalha.png)
+![Minha carteira](assets/illustrations/carteira-vacinacao.png)
 
 ## Pitch e motion
 
 - **Pitch (30 s):** _link a preencher_
-- **Motion (cerca de 39 s):** https://carteira-vacinacao-fqdh.netlify.app/video.html (arquivo `video.html`; o prompt usado está em `prompt-motion.md`). Para gravar sem a barrinha de progresso, abra com `?rec`.
+- **Motion (cerca de 39 s):** https://carteira-vacinacao-fqdh.netlify.app/video.html, também embutido na página inicial. O arquivo é o `video.html`, e o prompt usado está em `prompt-motion.md`. Para gravar sem a barrinha de progresso, abra com `?rec`.
 
 ## O problema
 
-A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer quais doses já tomou. Quando precisa provar uma vacina (para uma viagem, um trabalho ou uma campanha), a pessoa não encontra o registro. Este MVP testa se organizar as próprias doses num formato familiar, parecido com a carteirinha, ajuda a ter essa informação à mão.
+A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer quais doses já tomou. Quando precisa provar uma vacina (para uma viagem, um trabalho ou uma campanha), a pessoa não encontra o registro. Quem cuida de filhos ou dos pais tem o mesmo problema multiplicado. Este MVP testa se organizar as próprias doses num formato familiar, parecido com a carteirinha, ajuda a ter essa informação à mão.
 
-## Como funciona
+## Como funciona (entrada → processamento → saída)
 
-1. **Registre uma dose:** digite vacina, data e dose (como aparecem no comprovante), revise o resumo e confirme.
-2. **Veja a carteira:** cada vacina vira uma linha com a sua medalha e cada dose ganha um carimbo (“Registrado” ou “Conferir”). Também existe a visão em lista.
-3. **Acompanhe:** crie lembretes, veja o que precisa conferir no calendário e busque unidades de saúde (busca pronta para o CNES, ainda não conectado).
+1. **Entrada:** a pessoa digita vacina, data, dose e lote, ou envia uma foto da carteirinha.
+2. **Processamento:** o app valida os campos (data futura, campos obrigatórios) e mostra um resumo para confirmar. Na foto, a leitura automática (OCR) roda no próprio navegador e transforma o texto em sugestões. Nada é salvo sem a revisão da pessoa.
+3. **Saída:** a carteira em blocos (uma peça por vacina, uma casa por dose), a lista, os lembretes na agenda, o PDF para mostrar no posto e a busca de unidades de saúde perto de você.
 
 ### Telas
 
 | Tela | O que faz |
 |---|---|
-| Visão geral | Resumo das doses, comprovantes, lembretes e registros para revisar |
-| Minha carteira | Quadriculado (linhas = vacinas, colunas = doses) e visão em lista, com busca e filtro |
+| Página inicial | Apresentação, motion, como funciona e privacidade |
+| Criar conta / Entrar | Conta com e-mail e senha (Supabase), confirmação por e-mail e "esqueci a senha". Também há o modo de teste, sem cadastro |
+| Visão geral | Resumo das doses, próximos lembretes e atalhos |
+| Minha carteira | Blocos por vacina e visão em lista, com busca e filtro de situação |
+| Detalhes da vacina | Doses registradas e "Sobre a vacina", com fonte |
 | Adicionar / editar vacina | Formulário com validação e confirmação antes de salvar |
-| Ler carteirinha por foto | Envia a foto e preenche os registros olhando a imagem; nada é salvo sem revisão |
-| Calendário | Lembretes, registros que precisam ser conferidos e doses registradas |
-| Lembretes | Criar, editar, concluir e excluir lembretes |
-| Unidades de saúde | Busca por município, UF ou CEP e uso opcional da localização |
-| Perfil | Restaurar os dados de exemplo ou apagar tudo |
+| Ler carteirinha por foto | Leitura automática (em teste) que sugere os registros para revisar |
+| Agenda | Lembretes em lista ou mês, pendentes e concluídos, e envio para a agenda do celular (.ics) |
+| Família | Carteiras de até 10 pessoas na mesma conta |
+| Unidades de saúde | Busca por município, CEP ou localização, nos dados abertos do CNES e, quando configurado, no Google Maps |
+| Perfil | Nome, foto do perfil (iniciais, avatar ou foto), senha, PDF, cópia de segurança, estatísticas e exclusão da conta |
 
 ## Regras do produto
 
-- Só dados fictícios. Nenhum registro é oficial.
-- Integrações não são simuladas: a leitura automática da foto (OCR) e a lista de unidades (CNES) aparecem como “ainda não conectadas”.
-- Um registro vindo de foto nunca é salvo sem a revisão da pessoa.
-- O app não inventa recomendações clínicas, intervalos entre doses nem unidades de saúde.
-- A medalha identifica a vacina; ela não indica esquema completo.
+- Nenhum registro é oficial. O app não substitui a carteirinha.
+- O app não calcula a próxima dose nem a data dela: quem escolhe a data de cada lembrete é a pessoa.
+- Um registro vindo de foto nunca é salvo sem a revisão da pessoa, e a leitura automática não inventa dose, data nem lote.
+- Integrações não são simuladas: o que ainda não funciona aparece como indisponível.
+- Nenhum dado de saúde vai para ferramentas de estatística ou automação.
 
 ## Stack e decisões técnicas
 
-- **HTML, CSS e JavaScript puros** em um único `index.html`, sem build, para publicar arrastando a pasta no Netlify.
-- **LocalStorage** para salvar registros e lembretes no navegador (chave `carteira-vacinacao.v1`). Sem servidor e sem login.
-- **Ícones Lucide em SVG inline**, sem depender de CDN de ícones.
-- **Design system no Figma:** as cores, espaçamentos e raios do CSS usam os mesmos nomes das variáveis do Figma (`--color-bg-surface`, `--space-lg`, `--radius-md`…).
-- **Ilustrações 3D** geradas no Figma e salvas em `assets/illustrations/` (PNG 480 px). Os caminhos são relativos, então as imagens não quebram no deploy.
-- **Responsivo:** no celular a sidebar vira uma barra inferior e o quadriculado vira um card por vacina.
-- **Acessibilidade:** navegação por teclado, foco visível, rótulos nos campos e botões de ícone, tooltip com o nome dos itens quando o menu está recolhido.
-
-```
-.
-├── index.html               # app inteiro
-├── assets/
-│   ├── favicon.svg
-│   └── illustrations/       # medalha, carimbo, vírus e germe (3D)
-├── handoff-vacinacao.md     # notas de design e decisões
-└── README.md
-```
+- **HTML, CSS e JavaScript puros** num único `index.html`, sem etapa de build. Fica fácil de abrir, revisar e publicar.
+- **Contas e dados na nuvem: Supabase** (Auth e Postgres). A carteira de cada conta fica numa linha da tabela `carteiras`, protegida por regras de acesso (RLS): cada pessoa só lê e grava a própria linha (`supabase/carteiras.sql`). O site usa só a chave **pública** do Supabase; a chave secreta nunca vai para o front.
+- **Modo de teste no navegador:** sem conta, tudo fica no LocalStorage, com dados fictícios.
+- **Unidades de saúde:** dados abertos do CNES (Ministério da Saúde). Como a API não libera chamadas direto do navegador, o `netlify.toml` tem um redirecionamento (`/api/cnes/*`) que busca os dados pelo Netlify, sem chave. Mapa com OpenStreetMap e Leaflet; município pelo ViaCEP, IBGE e Nominatim.
+- **Google Maps (opcional):** a função `netlify/functions/postos.mjs` faz a busca no Google Places no servidor. A chave fica só na variável de ambiente `GOOGLE_PLACES_KEY` do Netlify; sem ela, a opção some do site.
+- **Leitura automática da foto:** Tesseract.js (gratuito, código aberto), carregado do unpkg com verificação de integridade (SRI). Roda no navegador, então a imagem não é enviada para nenhum servidor.
+- **PDF da carteira:** gerado no próprio aparelho.
+- **Opinião (CSAT) com Make:** o formulário "Deixe sua opinião" manda a nota de 1 a 5 e o comentário para a função `netlify/functions/opiniao.mjs`, que valida e repassa ao Make. O cenário do Make grava numa planilha do Google e manda um e-mail de aviso. O endereço do Make fica só na variável `MAKE_OPINIAO_URL`.
+- **Estatísticas de uso (Microsoft Clarity, Google Analytics 4 e Amplitude):** prontas, só carregam depois do consentimento da pessoa e recebem só o nome da tela e contagens, com os textos mascarados no Clarity.
+- **Segurança:** cabeçalhos no `netlify.toml` (CSP com a lista de endereços permitidos, proteção contra o site ser embutido por outros, HSTS) e limpeza de todos os dados que chegam de fora (arquivo importado, nuvem). Mais detalhes em `seguranca.md`.
+- **Design system no Figma:** as cores, espaçamentos e raios do CSS usam os mesmos nomes das variáveis do Figma (`--color-bg-surface`, `--space-lg`, `--radius-md`…). Ilustrações 3D e avatares próprios em `assets/`.
+- **Responsivo e acessível:** no celular, a barra lateral vira uma barra inferior. Navegação por teclado, foco visível, rótulos nos campos e nos botões de ícone, contraste conferido.
 
 ## Estrutura do projeto
 
@@ -72,8 +70,9 @@ Tudo o que o site precisa está neste repositório, então dá para levar para o
 | `video.html` | Motion de apresentação, também embutido na página inicial |
 | `assets/illustrations/` | Ilustrações usadas nas telas |
 | `assets/avatares/` | Avatares da foto do perfil (192 px) |
-| `netlify.toml` | Cabeçalhos de segurança (CSP) e redirecionamento da API do CNES. Em outra hospedagem, esses cabeçalhos precisam ser recriados no formato dela |
-| `netlify/functions/postos.mjs` | Função de servidor da busca de unidades no Google (a chave fica em variável de ambiente, nunca no código) |
+| `netlify.toml` | Cabeçalhos de segurança (CSP) e redirecionamento da API do CNES. Em outra hospedagem, precisam ser recriados no formato dela |
+| `netlify/functions/postos.mjs` | Busca de unidades no Google (chave em variável de ambiente) |
+| `netlify/functions/opiniao.mjs` | Recebe a opinião (CSAT) e repassa ao Make |
 | `supabase/carteiras.sql` | Tabela e regras de acesso do banco (Supabase) |
 | `Ilustrações/`, `carteira_vacinacao_microorganismos/` | Arquivos originais das ilustrações, em tamanho grande (não carregados pelo site) |
 | `motion/` | GIF do motion para redes sociais e Notion |
@@ -81,7 +80,7 @@ Tudo o que o site precisa está neste repositório, então dá para levar para o
 
 ## Como rodar localmente
 
-Não precisa instalar nada nem ter chave de API.
+Para o app básico, não precisa instalar nada nem ter chave de API.
 
 ```bash
 git clone https://github.com/bmattosc/carteira-vacinacao.git
@@ -89,20 +88,25 @@ cd carteira-vacinacao
 python3 -m http.server 8000
 ```
 
-Depois abra `http://localhost:8000`. Também funciona abrindo o `index.html` direto no navegador.
+Depois abra `http://localhost:8000` e entre em "Experimentar com dados de teste".
 
-Para começar do zero, vá em **Perfil → Restaurar dados de exemplo**.
+O que precisa do Netlify (busca do CNES, Google Maps e opinião) funciona com `netlify dev`, da Netlify CLI. Variáveis de ambiente usadas, todas opcionais e configuradas só no painel do Netlify, nunca no código:
+
+- `GOOGLE_PLACES_KEY`: busca de unidades no Google Maps.
+- `MAKE_OPINIAO_URL`: endereço do webhook do Make que recebe as opiniões.
 
 ## Testes e próximos passos
 
-**Testado à mão:** cadastro com validação (campos obrigatórios e data futura), confirmação antes de salvar, edição, exclusão, filtros da carteira, fluxo da foto com registros sem data (ficam como “Precisa conferir”), lembretes, menu recolhido e layout no celular.
+**Testes funcionais (à mão, no computador e no celular):** cadastro com validação (campos obrigatórios e data futura), confirmação antes de salvar, edição, exclusão com desfazer, filtros e busca da carteira, leitura da foto com sugestões e registros sem data (ficam como "Precisa conferir"), lembretes em lista e mês, envio para a agenda, carteiras da família, PDF, cópia de segurança, foto do perfil, busca de unidades e login.
+
+**Testes não funcionais:** avaliação pelas 10 heurísticas de Nielsen, Gestalt, UX writing e acessibilidade (WCAG 2.1 AA), registrada em `analise-ux-site.md`, com as correções aplicadas. Revisão de segurança em `seguranca.md`.
 
 **Próximos passos:**
 
-- Conectar a leitura automática da foto (OCR), mantendo a revisão obrigatória.
-- Conectar os dados abertos do CNES para listar unidades de saúde.
-- Exportar a carteira em PDF.
-- Testar com pessoas usuárias e medir se encontram uma dose mais rápido do que na carteirinha de papel.
+- Testar com três pessoas que não conhecem o projeto e registrar o resultado.
+- Testar a leitura automática com fotos reais de carteirinhas.
+- Configurar um serviço de e-mail próprio no Supabase para os e-mails de confirmação.
+- Ligar as estatísticas (Clarity, GA4 e Amplitude) e acompanhar onde as pessoas travam.
 
 ## Autora
 
