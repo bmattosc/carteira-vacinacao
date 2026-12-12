@@ -6,6 +6,8 @@ Atualizado em 12/12/2026. Projeto do curso de Vibe Coding (MVP).
 
 ## Mudanças de 12/12/2026 (prontas no computador, AINDA NÃO publicadas)
 
+**Onde está:** no GitHub, no ramo `preparacao` (não no `main`). O Netlify só publica o `main`, então subir para `preparacao` não gasta créditos. **Publicar = juntar `preparacao` no `main`** (merge), uma vez só, quando tudo estiver pronto. Desde 12/12/2026 também estão no GitHub os originais das ilustrações (`Ilustrações/`, `carteira_vacinacao_microorganismos/`), o plano de abertura e o GIF do motion (`motion/`).
+
 Combinado com a Beatriz: terminar tudo e publicar uma vez só no fim, pelo Netlify (o plano grátis tem 300 créditos por mês e cada publicação gasta créditos). Depois ela decide se assina o Netlify pago (US$ 9) ou se o site vai para o Cloudflare Pages.
 
 - **Cores da página inicial:** a primeira seção é lima em todos os tamanhos (antes era azul no computador e lima no celular). Os 3 passos ficaram roxo, laranja e azul, iguais no computador e no celular.
