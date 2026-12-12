@@ -464,7 +464,8 @@ body.pub main{padding:0}
 .lp-nav .lnk:hover{background:var(--color-bg-hover);text-decoration:none}
 .lp h1{font-size:64px;line-height:1.04;letter-spacing:-.035em;font-weight:600;margin:0}
 .lp-card{border-radius:32px;padding:40px;position:relative;overflow:hidden}
-.lp-hero{background:#1f4bf2;color:var(--color-text-primary);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:56px;margin-bottom:24px}
+/* Lima em todos os tamanhos: o texto escuro no azul ficava com pouco contraste (2,5:1); no lima passa de 13:1 */
+.lp-hero{background:#b4f01e;color:var(--color-text-primary);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:56px;margin-bottom:24px}
 .lp-hero .tags{display:flex;gap:8px;align-items:center;margin-bottom:24px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:var(--radius-full);padding:6px 12px;font-size:13px;font-weight:500}
 .pill svg{color:var(--color-icon-accent)}
@@ -492,8 +493,8 @@ body.pub main{padding:0}
 .lp-step h2{margin-top:auto;font-size:20px;line-height:28px}
 .lp-step p{margin:16px 0 0;font-size:14px;line-height:20px}
 .lp-step.purple{background:#8b3cf6}
-.lp-step.lime{background:#b4f01e;color:var(--color-text-primary)}
 .lp-step.orange{background:#ff7a1a;color:var(--color-text-primary)}
+.lp-step.blue{background:#1f4bf2;color:#fff}   /* mesmas cores no computador e no celular; lima fica só na primeira seção */
 .stk{background:#fff;border-radius:22px;padding:8px;box-shadow:0 6px 18px rgba(20,23,28,.14);transform:rotate(-4deg);display:grid;place-items:center}
 .stk .illu{width:96px;height:96px}
 .stk.sm .illu{width:48px;height:48px}
@@ -564,14 +565,12 @@ body.pub main{padding:0}
   .lp-nav .lnk,.lp-nav .hide-sm{display:none}
   .lp h1,.auth-side h1{font-size:40px}
   .lp-card{padding:24px;border-radius:24px}
-  .lp-hero{grid-template-columns:1fr;padding:28px 24px;background:#b4f01e}
+  .lp-hero{grid-template-columns:1fr;padding:28px 24px}
   .lp-hero .illu{order:2;max-width:320px}
   .lp-hero .btns .btn{width:100%}
   .lp-hero .btns .btn.light{background:#fff}
   .lp-steps{grid-template-columns:1fr;gap:16px}
   .lp-step{min-height:240px}
-  .lp-step.lime{background:#ff7a1a}
-  .lp-step.orange{background:#1f4bf2;color:#fff}
   .marcos{grid-template-columns:1fr 1fr;row-gap:24px;margin-top:24px}
   .ring{width:108px;height:108px}
   .lp-cta{flex-direction:column;align-items:stretch;padding:28px 24px;text-align:left}
@@ -708,6 +707,41 @@ body.pub main{padding:0}
 .fam-av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none;color:#14171c}
 .fam-av.c0{background:#b4f01e}.fam-av.c1{background:#ff7a1a}.fam-av.c2{background:#8b3cf6;color:#fff}.fam-av.c3{background:#1f4bf2;color:#fff}
 .fam-av.lg{width:48px;height:48px;font-size:16px}
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:720px;margin:0 auto;background:#14171c;color:#fff;border-radius:20px;padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.consent p{margin:0;flex:1;min-width:240px;font-size:14px;line-height:20px;color:#d7dbe1}
+.consent strong{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+.consent a{color:#b4f01e}
+.consent .row{gap:8px;flex-wrap:wrap}
+.consent .btn:not(.primary){background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.consent .btn.primary{background:#b4f01e;border-color:#b4f01e;color:#14171c}
+@media (max-width:860px){ body:not(.pub) .consent{bottom:84px} .consent .row{width:100%} .consent .row .btn{flex:1} }
+.foto-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+@media (max-width:1100px){ .foto-grid{grid-template-columns:1fr} .foto-grid .preview img{max-height:360px;object-fit:contain} }
+.ocr-box:not(:empty){margin-top:12px;padding:12px;border-radius:12px;background:var(--color-bg-subtle,#f4f5f7)}
+.ocr-txt{white-space:pre-wrap;font-size:12px;line-height:18px;max-height:200px;overflow:auto;margin:8px 0 0;font-family:ui-monospace,Menlo,monospace}
+.ocr-box .spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ocrgira .8s linear infinite;vertical-align:-1px}
+@keyframes ocrgira{to{transform:rotate(360deg)}}
+/* Foto do perfil personalizada: iniciais na cor escolhida, ilustração ou foto */
+.fam-av.c4{background:#14171c;color:#fff}.fam-av.c5{background:#e6e9ee}.fam-av.c6{background:#ff8fc7}.fam-av.c7{background:#ffd23f}
+.fam-av{overflow:hidden}
+.fam-av img{width:100%;height:100%;object-fit:cover;display:block}
+.fam-av.ilu{background:transparent}
+.fam-av.ilu img{object-fit:contain}
+.fam-av.xl{width:96px;height:96px;font-size:32px}
+.av-edit{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;flex:none}
+.av-edit:focus-visible{outline:2px solid var(--color-border-focus,#1f4bf2);outline-offset:3px}
+.av-pen{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--color-border-default);display:grid;place-items:center;color:var(--color-text-primary)}
+.av-pen svg{width:13px;height:13px}
+.av-ed{display:grid;gap:16px}
+.av-prev{display:flex;justify-content:center;padding:4px 0}
+.av-ed .lbl{font-size:13px;color:var(--color-text-secondary);margin:0 0 8px}
+.av-cores{display:flex;flex-wrap:wrap;gap:10px}
+.av-cores button{width:36px;height:36px;cursor:pointer;border:0;box-shadow:none;padding:0}
+.av-cores button svg{width:18px;height:18px}
+.av-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:10px;justify-items:center;max-height:240px;overflow:auto;padding:4px}
+.av-pick button{width:60px;height:60px;cursor:pointer;border:0;padding:0}
+.av-pick button[aria-pressed="true"]{outline:2px solid #14171c;outline-offset:2px}
+.pill-av{display:inline-flex}
 .fam-note{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--color-text-secondary);margin:-4px 0 16px}
 .fam-list{display:grid;gap:12px}
 .fam-item{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -734,7 +768,7 @@ body.pub main{padding:0}
   <div class="top-actions">
     <button class="icon-btn" id="gsBtn" aria-label="Buscar no app (vacinas e funções)" aria-keyshortcuts="/" onclick="openSearch()" data-icon="search"></button>
     <button class="profile-pill" data-menu aria-haspopup="menu" aria-expanded="false" aria-label="Menu da conta" onclick="accountMenu(this)">
-      <span class="avatar">PD</span>
+      <span class="pill-av"><span class="avatar">PD</span></span>
       <span class="who"><span class="n" style="display:block">Pessoa Demo</span><span class="s">Modo de teste</span></span>
       <span data-icon="chevron-down" class="hide-m"></span>
     </button>
@@ -902,13 +936,33 @@ function cleanData(d){
 const PARENTESCOS = ['Filha','Filho','Mãe','Pai','Companheira','Companheiro','Avó','Avô','Irmã','Irmão','Outra pessoa'];
 const MAX_PESSOAS = 10;
 const okPid = v => typeof v==='string' && /^[A-Za-z0-9_-]{1,40}$/.test(v) ? v : 'eu';
+/* Foto do perfil: iniciais na cor escolhida, um dos personagens do app ou uma foto pequena (JPEG de 160 px). */
+const AV_CORES = ['Lima','Laranja','Roxo','Azul','Preto','Cinza','Rosa','Amarelo'];
+/* Avatares ilustrados (assets/avatares, recortados da pasta Ilustrações/avatares_imunizacao_segunda_versao): já têm fundo e borda próprios. */
+const AV_ILUS = ['frasco-vacina','planeta-protegido','mulher-cachos-amarelo','homem-negro-barba-azul','idosa-oculos-roxos','homem-barba-verde','pessoa-cabelo-longo-acessorios',
+  'pessoa-gestante','profissional-saude','homem-idoso-chapeu','pessoa-cabelo-roxo','homem-negro-oculos','pessoa-cabelo-colorido','pessoa-bone-azul'];
+const AV_NOMES = {'frasco-vacina':'Frasco de vacina sorrindo','planeta-protegido':'Planeta com escudo','mulher-cachos-amarelo':'Mulher de cabelo cacheado e blusa amarela',
+  'homem-negro-barba-azul':'Homem de barba e camiseta azul','idosa-oculos-roxos':'Senhora de óculos roxos','homem-barba-verde':'Homem negro de barba',
+  'pessoa-cabelo-longo-acessorios':'Pessoa de cabelo longo com pena no cabelo','pessoa-gestante':'Pessoa gestante','profissional-saude':'Profissional de saúde',
+  'homem-idoso-chapeu':'Senhor de boné e óculos','pessoa-cabelo-roxo':'Pessoa de cabelo roxo','homem-negro-oculos':'Homem de óculos e barba',
+  'pessoa-cabelo-colorido':'Pessoa de cabelo colorido','pessoa-bone-azul':'Pessoa de boina azul'};
+function okAv(a){
+  if(!a || typeof a!=='object') return undefined;
+  const c = Number.isInteger(a.c) && a.c>=0 && a.c<AV_CORES.length ? a.c : 0;
+  if(a.t==='cor') return {t:'cor', c};
+  if(a.t==='ilu' && AV_ILUS.includes(a.k)) return {t:'ilu', k:a.k, c};
+  if(a.t==='foto' && typeof a.d==='string' && a.d.length < 80000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(a.d)) return {t:'foto', d:a.d};
+  return undefined;
+}
 function cleanPessoas(list){
   const out = [{id:'eu', nome:'', parentesco:'', nasc:''}], seen = new Set(['eu']);
   (Array.isArray(list) ? list : []).forEach(x => { if(!x || typeof x!=='object') return;
     const id = okPid(x.id);
-    if(id==='eu'){ out[0].nasc = okDate(x.nasc); return; }
+    if(id==='eu'){ out[0].nasc = okDate(x.nasc); const av = okAv(x.av); if(av) out[0].av = av; return; }
     if(seen.has(id) || out.length >= MAX_PESSOAS || !okTxt(x.nome,60).trim()) return; seen.add(id);
-    out.push({id, nome: okTxt(x.nome, 60).trim(), parentesco: PARENTESCOS.includes(x.parentesco) ? x.parentesco : 'Outra pessoa', nasc: okDate(x.nasc)}); });
+    const p = {id, nome: okTxt(x.nome, 60).trim(), parentesco: PARENTESCOS.includes(x.parentesco) ? x.parentesco : 'Outra pessoa', nasc: okDate(x.nasc)};
+    const av = okAv(x.av); if(av) p.av = av;
+    out.push(p); });
   return out;
 }
 function seed(){
@@ -1196,6 +1250,7 @@ function importData(input){
 /* PDF da carteira, gerado no próprio aparelho com jsPDF (nada é enviado). */
 const PDF_SRC = 'https://unpkg.com/jspdf@4.2.1/dist/jspdf.umd.min.js', PDF_SRI = 'sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3';
 async function downloadPDF(){
+  rastrear('pdf_baixado');
   if(!db.records.length){ toast(ehEu() ? 'Sua carteira ainda não tem vacinas para pôr no PDF.' : `A carteira de ${pessoaAtiva().nome} ainda não tem vacinas para pôr no PDF.`); return; }
   toast('Gerando o PDF…');
   try { if(!window.jspdf) await loadScript(PDF_SRC, PDF_SRI); } catch(e){ toast('Não foi possível gerar o PDF agora. Confira a internet e tente de novo.'); return; }
@@ -1539,8 +1594,8 @@ pages['inicio'] = () => `
   </section>
   <div class="lp-steps" id="como-funciona">
     <section class="lp-card lp-step purple"><span class="n">1</span>${stk('scanner-celular')}<h2>Registre do seu jeito</h2><p>Digite os dados ou envie a foto da carteirinha e preencha olhando a imagem. Nada é salvo sem você revisar.</p></section>
-    <section class="lp-card lp-step lime"><span class="n">2</span>${stk('carteira-vacinacao')}<h2>Veja como na de papel</h2><p>Cada bloco é uma vacina e cada casa é uma dose que você registrou.</p></section>
-    <section class="lp-card lp-step orange"><span class="n">3</span>${stk('lembrete-sino')}<h2>Lembretes que você cria</h2><p>Anote quando levar a carteirinha ou perguntar sobre uma campanha. O app não recomenda doses.</p></section>
+    <section class="lp-card lp-step orange"><span class="n">2</span>${stk('carteira-vacinacao')}<h2>Veja como na de papel</h2><p>Cada bloco é uma vacina e cada casa é uma dose que você registrou.</p></section>
+    <section class="lp-card lp-step blue"><span class="n">3</span>${stk('lembrete-sino')}<h2>Lembretes que você cria</h2><p>Anote quando levar a carteirinha ou perguntar sobre uma campanha. O app não recomenda doses.</p></section>
   </div>
   <section class="lp-card lp-motion" aria-labelledby="lp-motion-h">
     <div class="lp-motion-top"><div><h2 id="lp-motion-h">Veja o app em 40 segundos</h2><p>Da carteirinha de papel para o celular: blocos por vacina, lembretes que você cria e as carteiras da família.</p></div>
@@ -1559,7 +1614,7 @@ pages['inicio'] = () => `
   </div>
   <div class="lp-row b" id="privacidade">
     <section class="lp-card white"><div class="card-h">${stk('limites-do-app')}<h2>O que o app não faz</h2></div>
-      <ul class="nope">${['Não é registro oficial e não substitui a carteirinha.','Não recomenda vacinas nem calcula intervalos.','A leitura automática da foto ainda não está conectada.','Na dúvida, confirme numa unidade de saúde.'].map(t=>`<li>${icon('info','sm')}${t}</li>`).join('')}</ul></section>
+      <ul class="nope">${['Não é registro oficial e não substitui a carteirinha.','Não recomenda vacinas nem calcula intervalos.','A leitura automática da foto está em teste e sempre pede a sua revisão.','Na dúvida, confirme numa unidade de saúde.'].map(t=>`<li>${icon('info','sm')}${t}</li>`).join('')}</ul></section>
     <section class="lp-card dark"><div class="card-h">${stk('escudo-privacidade')}<h2>Seus dados de saúde são seus</h2></div>
       <p>Só você vê o que registra. Baixe uma cópia ou apague tudo quando quiser. No modo de teste nada é enviado: fica só no seu navegador.</p>
       <a class="btn light sm" style="margin-top:20px" href="#/privacidade">Ler a política de privacidade</a></section>
@@ -1584,6 +1639,12 @@ pages['privacidade'] = () => `
     <p>Esta página descreve o que o protótipo faz hoje.</p>
     <h2>Modo de teste</h2>
     <p>Os registros, lembretes e o nome que você digita ficam só no armazenamento deste navegador (LocalStorage). Nada é enviado a um servidor. Imagens da carteirinha ficam só na tela e não são salvas.</p>
+    <h2>Leitura automática da foto</h2>
+    <p>A leitura usa o Tesseract.js, um programa gratuito que roda dentro do seu navegador. A imagem não é enviada para nenhum servidor. Na primeira vez, o navegador baixa os arquivos do programa e do idioma português do unpkg, um serviço público de arquivos. O texto lido vira sugestões que você confere antes de salvar.</p>
+    <h2>Foto do perfil</h2>
+    <p>Se você escolher uma foto, ela é cortada e reduzida para 160 × 160 pixels no próprio aparelho e guardada junto com a carteira: só no navegador, no modo de teste, ou na sua conta.</p>
+    <h2>Estatísticas de uso</h2>
+    <p>Durante os testes, o app pode usar Microsoft Clarity, Google Analytics 4 e Amplitude para entender quais telas ajudam e onde as pessoas travam. Essas ferramentas só são carregadas se você tocar em “Pode medir” no aviso, e você pode mudar a escolha no Perfil. Elas recebem o nome da tela visitada, cliques, rolagem, tipo de aparelho e eventos como “lembrete criado”, sem vacina, data, lote, nome ou e-mail. No Clarity, as gravações mostram os textos da tela escondidos (***). Cada ferramenta guarda esses dados nos servidores da própria empresa, com as regras de privacidade dela.</p>
     <h2>Localização e mapa</h2>
     <p>A localização só é pedida quando você toca em “Usar minha localização”. Com a sua permissão, as coordenadas são enviadas ao serviço Nominatim, do OpenStreetMap, só para descobrir o seu município. O mapa é carregado do OpenStreetMap. A localização não é salva.</p>
     <p>Na aba “Google Maps” da busca de unidades, o município e a sua localização aproximada (arredondada para cerca de 1 km) passam pelo servidor do site e vão para o Google, só para fazer a busca. Nada disso é guardado pelo site.</p>
@@ -1705,6 +1766,7 @@ function mountAuth(){
         const { data, error } = await sb.auth.signUp({email, password:pw, options:{data:{nome:f.nome.value.trim()}, emailRedirectTo: location.origin + location.pathname}});
         if(error) throw error;
         if(data.user && !data.user.identities?.length) throw new Error('already registered');
+        rastrear('conta_criada');
         if(!data.session) document.querySelector('.auth-card').innerHTML = sentCard('envelope-confirmacao', 'Confirme o seu e-mail', `Enviamos um link para ${esc(email)}. Abra o link neste aparelho para entrar na sua conta.`,
           `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-email="${esc(email)}" onclick="resendConfirm(this.dataset.email)">Enviar de novo</button><a class="btn ghost" href="#/entrar">Já confirmei, entrar</a></div>`);
       } else {
@@ -2136,7 +2198,7 @@ function mountAdicionar(){
       ov => {
         const doSave = () => {
           if(rec){ Object.assign(rec, d, {comprovante:comp}); if(rec.status==='conferir') rec.status='registrado'; }
-          else db.records.push({id:uid(), ...d, comprovante:comp, origem:'digitado', status:'registrado', criadoEm:Date.now()});
+          else { db.records.push({id:uid(), ...d, comprovante:comp, origem:'digitado', status:'registrado', criadoEm:Date.now()}); rastrear('registro_adicionado', {origem:'digitado'}); }
           if(comProx) db.reminders.push(lemb(pdose, pdata));
           /* Veio de um lembrete ("Registrar dose"): o lembrete fica como concluído. */
           const rm = remId && db.reminders.find(x=>x.id===remId); if(rm && !rm.done){ rm.done = true; rm.doneAt = today(); }
@@ -2162,7 +2224,154 @@ document.addEventListener('click', e => {
 window.addEventListener('beforeunload', e => { if(formDirty && routeName()==='adicionar'){ e.preventDefault(); e.returnValue = ''; } });
 
 /* ---- Ler carteirinha por foto ---- */
-let foto = {img:null, nome:'', sugs:[]};
+let foto = {img:null, nome:'', sugs:[], ocr:null};
+
+/* ---- Estatísticas de uso (Microsoft Clarity, Google Analytics 4 e Amplitude, planos gratuitos) ----
+   Só carregam se a pessoa aceitar no aviso. Preencha os IDs abaixo (não são segredos: ficam visíveis no site
+   de qualquer forma). Com o ID vazio, a ferramenta não é carregada.
+   Regra do app: nenhum dado de saúde vai para essas ferramentas. Só o nome da tela (sem nada depois do "?")
+   e alguns eventos com contagens. O Clarity grava a sessão com todo o texto mascarado. */
+const ANALISE = {
+  clarity: '',     // Clarity → Settings → Overview → Project ID (ex.: abcd1234ef)
+  ga4: '',         // Google Analytics → Admin → Data streams → Measurement ID (ex.: G-XXXXXXXXXX)
+  amplitude: ''    // Amplitude → Settings → Projects → API Key
+};
+const CONSENT_KEY = 'carteira-vacinacao.consentimento';
+const analiseLigada = () => Object.values(ANALISE).some(Boolean);
+const consentimento = () => { try{ return localStorage.getItem(CONSENT_KEY); }catch(e){ return null; } };
+let analiseOn = false;
+function addScript(src, extra={}){ const sc = document.createElement('script'); sc.async = true; sc.src = src; Object.assign(sc, extra); document.head.appendChild(sc); return sc; }
+function iniciarAnalise(){
+  if(analiseOn || consentimento()!=='sim' || !analiseLigada()) return;
+  analiseOn = true;
+  document.body.setAttribute('data-clarity-mask', 'True');   // Clarity: textos aparecem como *** nas gravações
+  if(ANALISE.clarity){
+    window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+    addScript('https://www.clarity.ms/tag/' + encodeURIComponent(ANALISE.clarity));
+  }
+  if(ANALISE.ga4){
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', ANALISE.ga4, {send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false});
+    addScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALISE.ga4));
+  }
+  if(ANALISE.amplitude){
+    addScript('https://unpkg.com/@amplitude/analytics-browser@2.11.1/lib/scripts/amplitude-min.js', {
+      integrity:'sha384-XxDPxKDB79eXOLF+koPFe4h9iVF6LgQ1J6Do9sdhcohvTlVMK7EJE74b1b0iK3uK', crossOrigin:'anonymous',
+      onload: () => { window.amplitude?.init(ANALISE.amplitude, {defaultTracking:{pageViews:false, sessions:true, formInteractions:false, fileDownloads:false, attribution:false}, autocapture:false});
+        rastrearTela(); } });
+  }
+  rastrearTela();
+}
+let ultimaTela = '';
+function rastrearTela(forcar){
+  if(!analiseOn) return;
+  const tela = routeName() || 'inicio';
+  if(tela===ultimaTela && !forcar) return; ultimaTela = tela;
+  const props = {tela, modo: sess ? 'conta' : 'teste'};
+  if(window.gtag && ANALISE.ga4) gtag('event', 'page_view', {page_title: tela, page_location: location.origin + location.pathname + '#/' + tela});
+  window.amplitude?.track?.('tela_vista', props);
+  window.clarity?.('set', 'tela', tela);
+}
+/* Eventos: só nomes e contagens, nunca vacina, data, lote, nome ou e-mail. */
+function rastrear(evento, props={}){
+  if(!analiseOn) return;
+  if(window.gtag && ANALISE.ga4) gtag('event', evento, props);
+  window.amplitude?.track?.(evento, props);
+  window.clarity?.('event', evento);
+}
+function avisoConsentimento(){
+  if(!analiseLigada() || consentimento() || document.getElementById('consent')) return;
+  document.body.insertAdjacentHTML('beforeend', `<div class="consent" id="consent" role="region" aria-label="Estatísticas de uso">
+    <p><strong>Podemos medir como o app é usado?</strong>Estamos em teste e queremos saber quais telas ajudam e onde as pessoas travam. Usamos Microsoft Clarity, Google Analytics e Amplitude. Nenhum dado de saúde é enviado: só as telas visitadas e cliques, com os textos escondidos. <a href="#/privacidade">Saiba mais</a></p>
+    <div class="row"><button class="btn" onclick="definirConsentimento('nao')">Não permitir</button><button class="btn primary" onclick="definirConsentimento('sim')">Pode medir</button></div></div>`);
+}
+function definirConsentimento(v){
+  try{ localStorage.setItem(CONSENT_KEY, v); }catch(e){}
+  document.getElementById('consent')?.remove();
+  if(v==='sim') iniciarAnalise();
+  else if(analiseOn){ toast('Pronto. As estatísticas param ao recarregar a página.'); setTimeout(() => location.reload(), 1200); }
+  if(routeName()==='perfil') render();
+}
+
+/* ---- Leitura automática (OCR) ----
+   Usa o Tesseract.js, gratuito e de código aberto, que roda dentro do navegador: a imagem não sai do aparelho.
+   Só os arquivos do programa e do idioma português são baixados (uma vez, cerca de 4 MB) do unpkg.
+   O resultado é só uma sugestão: a pessoa revisa cada campo, e a dose nunca é inventada. */
+const TESS = 'https://unpkg.com/tesseract.js@5.1.1/dist/';
+let tessLoad = null;
+function carregarTesseract(){
+  if(window.Tesseract) return Promise.resolve();
+  return tessLoad ||= new Promise((ok, falha) => {
+    const sc = document.createElement('script'); sc.src = TESS + 'tesseract.min.js';
+    sc.integrity = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'; sc.crossOrigin = 'anonymous';
+    sc.onload = ok; sc.onerror = () => { tessLoad = null; falha(new Error('script')); }; document.head.appendChild(sc);
+  });
+}
+function ocrBoxHTML(){
+  const o = foto.ocr; if(!o) return '';
+  if(o.st==='lendo') return `<p class="small" style="margin:0"><span class="spin" aria-hidden="true"></span> <span id="ocrSt" role="status">${esc(o.msg||'Preparando a leitura…')}</span></p>`;
+  if(o.st==='erro') return `<p class="small" style="margin:0">Não deu para ler a imagem automaticamente${o.msg?' ('+esc(o.msg)+')':''}. Preencha olhando a foto. <button class="btn ghost sm" onclick="lerFotoOCR()">Tentar de novo</button></p>`;
+  return `<p class="small" style="margin:0 0 8px">${o.n ? `Leitura terminada: ${o.n} ${o.n===1?'registro sugerido':'registros sugeridos'}. Confira cada campo olhando a foto.` : 'Leitura terminada, mas nenhuma vacina foi reconhecida no texto. Preencha olhando a foto.'}</p>
+    <details class="more"><summary class="small">Ver o texto lido</summary><pre class="ocr-txt">${esc(o.texto || '(nenhum texto encontrado)')}</pre></details>`;
+}
+function ocrPinta(){ const b = document.getElementById('ocrBox'); if(b){ b.innerHTML = ocrBoxHTML(); hydrateIcons(b); } }
+async function lerFotoOCR(){
+  if(!foto.img) return;
+  const img = foto.img;
+  foto.ocr = {st:'lendo', msg:'Baixando o leitor (só na primeira vez)…'}; ocrPinta();
+  let worker;
+  try{
+    await carregarTesseract();
+    const etapas = {'loading tesseract core':'Baixando o leitor (só na primeira vez)…', 'loading language traineddata':'Baixando o português (só na primeira vez)…', 'recognizing text':'Lendo a imagem'};
+    worker = await Tesseract.createWorker('por', 1, {
+      workerPath: TESS + 'worker.min.js', corePath: 'https://unpkg.com/tesseract.js-core@5.1.1', langPath: 'https://unpkg.com/@tesseract.js-data/por@1.0.0/4.0.0_best_int',
+      logger: m => { if(foto.img!==img || !foto.ocr) return; const t = etapas[m.status]; if(!t) return;
+        foto.ocr.msg = m.status==='recognizing text' ? `${t}… ${Math.round((m.progress||0)*100)}%` : t;
+        const el = document.getElementById('ocrSt'); if(el) el.textContent = foto.ocr.msg; } });
+    const { data } = await worker.recognize(img);
+    if(foto.img!==img) return;   // a pessoa trocou ou removeu a imagem no meio
+    const sugs = ocrSugestoes(data.text || '');
+    const intocado = foto.sugs.length===1 && !foto.sugs[0].vacina && !foto.sugs[0].data && !foto.sugs[0].lote;
+    if(sugs.length) foto.sugs = intocado ? sugs : [...foto.sugs, ...sugs];
+    foto.ocr = {st:'ok', texto:(data.text||'').trim(), n:sugs.length}; rastrear('leitura_automatica', {sugeridos: sugs.length});
+    render();
+  } catch(e){
+    if(foto.img===img){ foto.ocr = {st:'erro', msg: navigator.onLine ? '' : 'sem internet'}; ocrPinta(); }
+  } finally { worker?.terminate(); }
+}
+/* Procura, linha a linha, nomes de vacinas do catálogo, datas (dd/mm/aaaa) e lotes.
+   Data ou lote numa linha sem vacina vão para a vacina da linha anterior. */
+function ocrSugestoes(texto){
+  const termos = [];
+  VACINAS.forEach(v => [v.n, v.n.replace(/\s*\(.*\)/,''), (v.n.match(/\((.*)\)/)||[])[1]||'', ...v.a].forEach((t,i) => { const n = norm(t).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); if(n.length>=3) termos.push({n, v:v.n, nome: i<3}); }));
+  termos.sort((a,b) => b.n.length - a.n.length || b.nome - a.nome);   // empate: o nome da vacina ganha do apelido
+  const out = []; let ult = null;
+  texto.split(/\n+/).forEach(linha => {
+    const nl = ' ' + norm(linha).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ') + ' ';
+    const achou = termos.find(t => nl.includes(' ' + t.n + ' '));
+    const data = ocrData(linha), lote = (linha.match(/lote\s*[:.\-]?\s*([A-Za-z0-9][A-Za-z0-9\-]{2,19})/i) || [])[1] || '';
+    if(achou){
+      ult = {id:uid(), on:true, vacina:achou.v, data, dose:ocrDose(nl, achou.v), lote};
+      out.push(ult);
+    } else if(ult){ if(!ult.data && data) ult.data = data; if(!ult.lote && lote) ult.lote = lote; }
+  });
+  return out.slice(0, 30);
+}
+function ocrData(linha){
+  const m = linha.match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{4}|\d{2})(?!\d)/); if(!m) return '';
+  let [ , d, mo, a] = m; if(a.length===2){ const yy = +today().slice(2,4); a = (+a <= yy ? '20' : '19') + a; }
+  const iso = `${a}-${mo.padStart(2,'0')}-${d.padStart(2,'0')}`, dt = new Date(iso + 'T12:00:00');
+  return !isNaN(dt) && dt.toISOString().slice(0,10)===iso && iso <= today() && +a >= 1900 ? iso : '';
+}
+function ocrDose(nl, vac){
+  const ops = dosesFor(vac), tem = x => ops.includes(x) ? x : '';
+  let m = nl.match(/ (\d) ?(a|o)? dose /); if(m) return tem(m[1] + 'ª dose');
+  if(/ unica /.test(nl)) return tem('Dose única');
+  m = nl.match(/ (\d) ?(o)? reforco /); if(m) return tem(m[1] + 'º reforço') || ops.find(o=>/refor/i.test(o)) || '';
+  if(/ reforco /.test(nl)) return ops.find(o=>/refor/i.test(o)) || '';
+  return '';
+}
 const blankSug = () => ({id:uid(), on:true, vacina:'', data:'', dose:'', lote:''});
 pages['ler-foto'] = () => {
   const stepN = foto.img ? 2 : 1;
@@ -2172,19 +2381,20 @@ pages['ler-foto'] = () => {
   ${famNote()}
   <div class="page-head"><div><h1>Ler carteirinha por foto</h1><p class="lead">Envie uma imagem, preencha cada registro olhando a foto e confirme. Nada é salvo automaticamente.</p></div></div>
   <div class="steps">${step(1,'Enviar imagem')}<span class="step-line"></span>${step(2,'Revisar dados')}<span class="step-line"></span>${step(3,'Confirmar e salvar')}</div>
-  <div class="alert warn">${icon('alert-triangle')}<p><strong>Leitura automática ainda não conectada</strong>A imagem fica só na tela, não é enviada nem salva. Por enquanto você preenche os campos olhando a foto. Quando o OCR for integrado, os campos chegarão pré-preenchidos e continuarão exigindo a sua revisão.</p></div>
+  <div class="alert">${icon('info')}<p><strong>Leitura automática em teste</strong>A leitura roda no seu navegador: a imagem não é enviada para nenhum servidor nem salva. Funciona melhor com texto impresso e foto nítida; letra à mão costuma sair errada. Confira cada campo olhando a foto antes de salvar.</p></div>
   ${!foto.img ? `<div class="card"><label class="drop" id="fdrop" for="fimg" style="padding:40px 16px">
       ${illu('scanner-celular')}<strong style="font-weight:500">Arraste a foto da carteirinha</strong><span class="xs muted">ou selecione do computador · JPG ou PNG até 10 MB</span>
       <span class="btn primary sm">${icon('upload','sm')}Selecionar imagem</span></label>
       <input type="file" id="fimg" accept="image/jpeg,image/png" class="sr-only">
       <label class="btn wide cam-only" for="fcam" style="margin-top:12px">${icon('camera','sm')}Tirar foto agora</label>
       <input type="file" id="fcam" accept="image/*" capture="environment" class="sr-only"></div>`
-  : `<div class="grid-2" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)">
+  : `<div class="grid-2 foto-grid">
     <section class="card"><h2>Imagem enviada</h2><p class="muted" style="margin:2px 0 12px">Compare os campos com a imagem original</p>
       <div class="preview"><img src="${foto.img}" alt="Foto da carteirinha enviada"></div>
-      <div class="row" style="margin-top:12px;justify-content:space-between"><span class="small">${esc(foto.nome)}</span><button class="btn ghost sm" onclick="resetFoto()">${icon('trash','sm')}Remover imagem</button></div></section>
+      <div class="row" style="margin-top:12px;justify-content:space-between"><span class="small">${esc(foto.nome)}</span><button class="btn ghost sm" onclick="resetFoto()">${icon('trash','sm')}Remover imagem</button></div>
+      <div class="ocr-box" id="ocrBox">${ocrBoxHTML()}</div></section>
     <section>
-      <div class="card-head" style="margin-bottom:12px"><div><h2>Registros da foto</h2><p class="muted">${foto.sugs.filter(s=>s.on).length} selecionados para salvar</p></div>
+      <div class="card-head" style="margin-bottom:12px;flex-wrap:wrap;gap:12px"><div><h2>Registros da foto</h2><p class="muted">${foto.sugs.filter(s=>s.on).length} selecionados para salvar</p></div>
         <div class="row"><button class="btn ghost sm" onclick="exampleSugs()">Preencher com exemplo fictício</button><button class="btn sm" onclick="addSug()">${icon('plus','sm')}Adicionar registro</button></div></div>
       <form id="sugForm" novalidate>
       ${foto.sugs.map((s,i)=>`<div class="sug ${s.on?'':'off'}" data-i="${i}">
@@ -2207,7 +2417,7 @@ function mountFoto(){
   if(fi){
     const drop = document.getElementById('fdrop');
     const take = file => { if(!file) return; if(!/^image\/(jpeg|png|heic|heif|webp)$/.test(file.type)){ toast('Envie uma imagem JPG ou PNG.'); return; } if(file.size>10*1024*1024){ toast('Imagem maior que 10 MB.'); return; }
-      const rd = new FileReader(); rd.onload = () => { foto = {img:rd.result, nome:file.name, sugs:[blankSug()]}; render(); }; rd.readAsDataURL(file); };
+      const rd = new FileReader(); rd.onload = () => { foto = {img:rd.result, nome:file.name, sugs:[blankSug()], ocr:null}; render(); lerFotoOCR(); }; rd.readAsDataURL(file); };
     fi.onchange = () => take(fi.files[0]);
     const fc = document.getElementById('fcam'); if(fc) fc.onchange = () => take(fc.files[0]);
     drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
@@ -2232,11 +2442,12 @@ function mountFoto(){
       ov => ov.querySelector('#okFoto').onclick = () => {
         on.forEach(s => db.records.push({id:uid(), vacina:s.vacina.trim(), dose:s.dose, data:s.data, lote:s.lote.trim(), unidade:'', fabricante:'', obs:s.data?'':'Data ilegível na foto',
           origem:'foto', status:s.data?'registrado':'conferir', comprovante:foto.nome, criadoEm:Date.now()}));
+        rastrear('registros_da_foto', {quantidade: on.length, leitura_automatica: !!foto.ocr?.n});
         save(); closeDialog(); const n = on.length; resetFoto(true); toast(`${n} ${n===1?'registro salvo':'registros salvos'} na carteira.`); go('#/carteira?hl='+encodeURIComponent(on[0].vacina.trim()));
       });
   };
 }
-function resetFoto(silent){ foto = {img:null,nome:'',sugs:[]}; if(!silent) render(); }
+function resetFoto(silent){ foto = {img:null,nome:'',sugs:[],ocr:null}; if(!silent) render(); }
 function addSug(){ foto.sugs.push(blankSug()); render(); }
 function sugDel(i){ foto.sugs.splice(i,1); if(!foto.sugs.length) foto.sugs.push(blankSug()); render(); }
 function sugToggle(i,v){ foto.sugs[i].on = v; render(); }
@@ -2331,7 +2542,7 @@ function mountAgenda(){
     [['titulo',!d.titulo],['data',!d.data]].forEach(([k,bad]) => { f[k].closest('.field').classList.toggle('invalid',bad); if(bad && ok){ f[k].focus(); ok=false; } });
     if(!ok) return;
     const ex = id && db.reminders.find(r=>r.id===id);
-    let rid; if(ex){ Object.assign(ex,d); rid = ex.id; } else { rid = uid(); db.reminders.push({id:rid,...d,done:false}); }
+    let rid; if(ex){ Object.assign(ex,d); rid = ex.id; } else { rid = uid(); db.reminders.push({id:rid,...d,done:false}); rastrear('lembrete_criado'); }
     save(); remTab='pend'; agMes = d.data.slice(0,7);
     remAberto = false;
     if(ex) go('#/agenda'+(qs().get('view')==='mes'?'?view=mes':'')); else render();
@@ -2529,8 +2740,60 @@ function mountUnidades(){
 /* ---- Carteira da família ---- */
 const slugNome = n => normV(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'pessoa';
 const tituloCarteira = () => ehEu() ? 'Minha carteira' : 'Carteira de ' + pessoaAtiva().nome;
-const corPessoa = p => 'c' + (Math.max(0, db.pessoas.indexOf(p)) % 4);
-const avPessoa = (p, cls='') => `<span class="fam-av ${corPessoa(p)} ${cls}" aria-hidden="true">${esc(initials(nomePessoa(p)))}</span>`;
+const corPessoa = p => 'c' + (Number.isInteger(p.av?.c) ? p.av.c : Math.max(0, db.pessoas.findIndex(x=>x.id===p.id)) % 4);
+const avMiolo = p => p.av?.t==='foto' ? `<img src="${p.av.d}" alt="">` : p.av?.t==='ilu' ? `<img src="assets/avatares/${p.av.k}.png" alt="">` : esc(initials(nomePessoa(p)));
+const avPessoa = (p, cls='') => `<span class="fam-av ${p.av?.t==='foto'||p.av?.t==='ilu'?'':corPessoa(p)} ${p.av?.t||''} ${cls}" aria-hidden="true">${avMiolo(p)}</span>`;
+const avBotao = (p, cls='lg') => `<button type="button" class="av-edit" onclick="editarAvatar('${p.id}')" aria-label="Personalizar a foto ${p.id==='eu'?'do seu perfil':'de '+esc(p.nome)}">${avPessoa(p, cls)}<span class="av-pen">${icon('pencil','sm')}</span></button>`;
+const eu = () => db.pessoas.find(x=>x.id==='eu') || {id:'eu'};
+
+/* Editor da foto: mexe num rascunho e só grava ao clicar em Salvar. */
+let avRasc = null;
+function editarAvatar(id){
+  const p = db.pessoas.find(x=>x.id===id); if(!p) return;
+  avRasc = {id, t: p.av?.t || 'cor', c: Number.isInteger(p.av?.c) ? p.av.c : Math.max(0, db.pessoas.indexOf(p)) % 4, k: p.av?.k || AV_ILUS[0], d: p.av?.d || ''};
+  dialog(`<h2>Foto ${id==='eu'?'do seu perfil':'de '+esc(p.nome)}</h2><p class="muted" style="margin:2px 0 16px">Escolha as iniciais numa cor, um avatar ilustrado ou uma foto.</p><div class="av-ed" id="avEd"></div>`, () => desenharAv());
+}
+function desenharAv(){
+  const box = document.getElementById('avEd'), r = avRasc; if(!box) return;
+  const foco = document.activeElement?.closest('#avEd') ? document.activeElement.getAttribute('onclick') : null;
+  const p = db.pessoas.find(x=>x.id===r.id);
+  const prev = {...p, av: r.t==='foto' ? (r.d ? {t:'foto', d:r.d} : {t:'cor', c:r.c}) : {t:r.t, c:r.c, k:r.k}};
+  box.innerHTML = `
+    <div class="av-prev">${avPessoa(prev,'xl')}</div>
+    <div class="tabs seg" role="tablist" aria-label="Tipo de foto" style="justify-self:center">${[['cor','Iniciais'],['ilu','Avatar'],['foto','Foto']].map(([t,l]) =>
+      `<button type="button" class="tab ${r.t===t?'active':''}" role="tab" aria-selected="${r.t===t}" onclick="avSet({t:'${t}'})">${l}</button>`).join('')}</div>
+    ${r.t==='cor' ? `<div><p class="lbl">Cor do fundo</p><div class="av-cores">${AV_CORES.map((n,i) =>
+      `<button type="button" class="fam-av c${i}" aria-label="${n}" aria-pressed="${r.c===i}" onclick="avSet({c:${i}})">${r.c===i?icon('check','sm'):''}</button>`).join('')}</div></div>` : ''}
+    ${r.t==='ilu' ? `<div><p class="lbl">Escolha um avatar</p><div class="av-pick">${AV_ILUS.map(k =>
+      `<button type="button" class="fam-av ilu" aria-label="${AV_NOMES[k]}" aria-pressed="${r.k===k}" onclick="avSet({k:'${k}'})"><img src="assets/avatares/${k}.png" alt="" loading="lazy"></button>`).join('')}</div></div>` : ''}
+    ${r.t==='foto' ? `<div class="stack" style="gap:8px"><label class="btn" for="avFile" style="justify-self:start">${icon('upload','sm')}${r.d?'Trocar foto':'Escolher foto'}</label>
+      <input type="file" id="avFile" accept="image/*" class="sr-only" onchange="avFoto(this)">
+      <p class="xs muted" style="margin:0">A foto é cortada no centro, reduzida para 160 × 160 pixels e guardada junto com a carteira${sess?', na sua conta':', só neste navegador'}.</p></div>` : ''}
+    <div class="actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="button" onclick="avSalvar()" ${r.t==='foto'&&!r.d?'disabled':''}>Salvar</button></div>`;
+  hydrateIcons(box);
+  if(foco) box.querySelector(`[onclick="${foco}"]`)?.focus();
+}
+function avSet(o){ Object.assign(avRasc, o); desenharAv(); }
+function avFoto(inp){
+  const f = inp.files[0]; if(!f) return;
+  if(!/^image\//.test(f.type)){ toast('Escolha uma imagem.'); return; }
+  if(f.size > 15*1024*1024){ toast('Imagem maior que 15 MB.'); return; }
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const S = 160, cv = document.createElement('canvas'); cv.width = cv.height = S;
+    const lado = Math.min(img.naturalWidth, img.naturalHeight);
+    cv.getContext('2d').drawImage(img, (img.naturalWidth-lado)/2, (img.naturalHeight-lado)/2, lado, lado, 0, 0, S, S);
+    URL.revokeObjectURL(url); avSet({t:'foto', d: cv.toDataURL('image/jpeg', .82)});
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('Não deu para abrir essa imagem. Tente uma foto JPG ou PNG.'); };
+  img.src = url;
+}
+function avSalvar(){
+  const r = avRasc, p = db.pessoas.find(x=>x.id===r.id); if(!p) return;
+  const av = okAv(r.t==='foto' ? {t:'foto', d:r.d} : r.t==='ilu' ? {t:'ilu', k:r.k, c:r.c} : {t:'cor', c:r.c});
+  if(!av){ toast('Não deu para usar essa foto. Tente outra.'); return; }
+  p.av = av; db.pessoas = [...db.pessoas]; save(); closeDialog(); render(); toast('Foto atualizada.'); rastrear('foto_perfil', {tipo: av.t});
+}
 function idadeTxt(nasc){
   if(!nasc) return '';
   const [y,m,d] = nasc.split('-').map(Number), [ty,tm,td] = today().split('-').map(Number);
@@ -2563,7 +2826,7 @@ pages['familia'] = () => {
   <div class="grid-2">
     <section class="fam-list" aria-label="Pessoas">
       ${P.map(p => { const c = contaPessoa(p.id), id = idadeTxt(p.nasc);
-        return `<div class="card fam-item">${avPessoa(p,'lg')}
+        return `<div class="card fam-item">${avBotao(p)}
           <div class="body"><h3>${p.id==='eu'?esc(userName())+' <span class="badge">Você</span>':esc(p.nome)}</h3>
             <p class="small muted" style="margin:2px 0 0">${[p.id==='eu'?'Titular da conta':p.parentesco, id].filter(Boolean).map(esc).join(' · ')}</p>
             <p class="xs muted" style="margin:4px 0 0">${c.doses} ${c.doses===1?'dose registrada':'doses registradas'} · ${c.lembr} ${c.lembr===1?'lembrete pendente':'lembretes pendentes'}</p></div>
@@ -2618,7 +2881,8 @@ pages['perfil'] = () => {
   return `
   <div class="page-head"><div><h1>Perfil</h1><p class="lead">Sua conta, o seu acesso e os seus dados.</p></div></div>
   ${sess ? '' : `<div class="alert warn">${icon('alert-triangle')}<p><strong>Você está no modo de teste</strong>${cloudOn()?'Os dados são fictícios e ficam só neste navegador. <a href="#/criar-conta">Crie uma conta</a> para guardar a sua carteira de verdade.':'Os dados da conta são fictícios. Trocar senha e excluir conta passam a funcionar quando o login for ligado.'}</p></div>`}
-  <section class="card prof-head"><span class="avatar lg">${esc(initials(userName()))}</span><div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">${esc(emailOf())}</p></div>
+  <section class="card prof-head">${avBotao(eu(),'xl')}<div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">${esc(emailOf())}</p>
+    <button class="btn ghost sm" style="margin:6px 0 0 -10px" onclick="editarAvatar('eu')">${icon('pencil','sm')}Personalizar foto</button></div>
     <span class="spacer"></span>${sess?'<span class="badge ok">Salvo na sua conta</span>':'<span class="badge">Modo de teste</span>'}<button class="btn" onclick="logout()">${icon('log-out','sm')}${sess?'Sair da conta':'Sair do modo de teste'}</button></section>
   <div class="grid-2">
     <div class="stack">
@@ -2642,6 +2906,8 @@ pages['perfil'] = () => {
       : `<section class="card stack"><div class="card-ill">${illu('frasco-teste')}<div><h3>Dados de teste</h3><p class="small muted" style="margin:4px 0 0">Útil para apresentar o protótipo do zero.</p></div></div>
         <button class="btn" onclick="resetDemo()">${icon('rotate','sm')}Restaurar dados de exemplo</button>
         <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>`}
+      ${analiseLigada() ? `<section class="card"><h3>Estatísticas de uso</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Clarity, Google Analytics e Amplitude medem telas visitadas e cliques, sem dados de saúde. ${consentimento()==='sim'?'Você permitiu a medição.':consentimento()==='nao'?'Você não permitiu a medição.':'Você ainda não escolheu.'}</p>
+        ${consentimento()==='sim' ? '<button class="btn" onclick="definirConsentimento(\'nao\')">Parar de medir</button>' : '<button class="btn" onclick="definirConsentimento(\'sim\')">Permitir a medição</button>'}</section>` : ''}
       <section class="card"><div class="card-ill">${illu('excluir-conta')}<div><h3>Excluir conta</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">${sess?'Apaga o seu login (e-mail e senha), todos os registros e os lembretes, na nuvem e neste aparelho. Não dá para desfazer.':'Apaga a conta, os registros, os comprovantes e os lembretes. Não dá para desfazer.'}</p></div></div>
         <div class="row" style="gap:8px">${sess?'<button class="btn danger" onclick="deleteAccount()">Excluir minha conta</button><button class="btn" onclick="clearAll()">Só apagar os registros</button>':'<button class="btn danger" onclick="notYet()">Excluir minha conta</button>'}</div></section>
     </aside>
@@ -2685,6 +2951,7 @@ const MOUNT = {familia:mountFamilia, 'nova-senha':mountNovaSenha, 'visao-geral':
 let lastRoute = '';
 const ALIAS = {lembretes:'', calendario:'view=mes'};
 function render(){
+  setTimeout(() => { iniciarAnalise(); rastrearTela(); avisoConsentimento(); }, 0);
   let r = routeName();
   if(r in ALIAS){ const q = [location.hash.split('?')[1], ALIAS[r]].filter(Boolean).join('&'); history.replaceState(null,'','#/agenda'+(q?'?'+q:'')); r = 'agenda'; }
   if(sess && ['criar-conta','entrar'].includes(r)){ history.replaceState(null,'','#/visao-geral'); r = 'visao-geral'; }
@@ -2694,7 +2961,7 @@ function render(){
   const app = document.getElementById('app');
   app.innerHTML = fn() + (['visao-geral','carteira'].includes(r) ? testNotice() : '');
   renderNav(); hydrateIcons(app);
-  document.querySelector('.profile-pill .n').textContent = userName(); document.querySelector('.profile-pill .avatar').textContent = initials(userName());
+  document.querySelector('.profile-pill .n').textContent = userName(); document.querySelector('.profile-pill .pill-av').innerHTML = avPessoa(eu());
   document.querySelector('.profile-pill .s').textContent = pillSub();
   MOUNT[r] && MOUNT[r]();
   const titles = {familia:'Carteiras da família','visao-geral':'Visão geral','carteira':tituloCarteira(),'adicionar':'Adicionar vacina','ler-foto':'Ler carteirinha','agenda':'Agenda','unidades':'Unidades de saúde','perfil':'Perfil','vacina':'Detalhes da vacina','inicio':'Início','criar-conta':'Criar conta','entrar':'Entrar','nova-senha':'Senha nova','privacidade':'Privacidade'};

@@ -4,6 +4,19 @@ Atualizado em 12/12/2026. Projeto do curso de Vibe Coding (MVP).
 
 > **Para retomar:** leia primeiro **"Versão com família"**, depois **"Estado do site em 11/12/2026"** e os **Próximos passos**. O resto do arquivo é referência do Figma e histórico de decisões.
 
+## Mudanças de 12/12/2026 (prontas no computador, AINDA NÃO publicadas)
+
+Combinado com a Beatriz: terminar tudo e publicar uma vez só no fim, pelo Netlify (o plano grátis tem 300 créditos por mês e cada publicação gasta créditos). Depois ela decide se assina o Netlify pago (US$ 9) ou se o site vai para o Cloudflare Pages.
+
+- **Cores da página inicial:** a primeira seção é lima em todos os tamanhos (antes era azul no computador e lima no celular). Os 3 passos ficaram roxo, laranja e azul, iguais no computador e no celular.
+- **Foto do perfil:** no Perfil (e na foto de cada pessoa em Família), dá para escolher iniciais numa das 8 cores, um dos 14 avatares ilustrados (`assets/avatares/`, recortados e reduzidos para 192 px a partir de `Ilustrações/avatares_imunizacao_segunda_versao/`; já têm fundo roxo e borda, então não usam a cor), ou uma foto (cortada e reduzida para 160 × 160 no aparelho, JPEG de poucos KB). Fica no campo `av` de cada pessoa e vai junto com a carteira (navegador ou Supabase). `okAv()` só aceita o formato esperado. As bolinhas de cor são lisas, sem borda; a escolhida mostra um ✓.
+- **Leitura automática (OCR) em teste:** Tesseract.js 5.1.1 (grátis, roda no navegador; a imagem não sai do aparelho). Na primeira leitura baixa cerca de 4 MB do unpkg (programa + português). Começa sozinha ao enviar a foto; reconhece nomes do catálogo (com apelidos), datas dd/mm/aaaa, "Lote" e, quando escrito, a dose ("1a dose", "reforço", "dose única"). Tudo vira sugestão para revisar; o texto lido aparece em "Ver o texto lido". Letra à mão costuma falhar. Textos de "ainda não conectada" foram trocados.
+- **Estatísticas de uso (Clarity, GA4, Amplitude, planos grátis):** código pronto, desligado até a Beatriz criar as contas e colar os IDs em `ANALISE` no `index.html` (não são segredos). Só carregam depois do "Pode medir" no aviso (LGPD); a escolha muda no Perfil. Nenhum dado de saúde é enviado: só o nome da tela e eventos com contagens (`registro_adicionado`, `registros_da_foto`, `leitura_automatica`, `lembrete_criado`, `conta_criada`, `pdf_baixado`, `foto_perfil`). O Clarity mascara todo o texto (`data-clarity-mask` no body). A política de privacidade foi atualizada (OCR, foto do perfil e estatísticas).
+- **`netlify.toml`:** a CSP passou a aceitar `'wasm-unsafe-eval'`, `worker-src blob:` e `connect-src` unpkg/data: (OCR) e os domínios do Clarity, Google e Amplitude.
+- **Tela Ler carteirinha:** em telas até 1100 px, imagem e registros ficam empilhados (antes apertavam lado a lado).
+- **Ainda falta antes de publicar:** a Beatriz criar as contas e mandar os 3 IDs; testar com uma foto real de carteirinha; publicar (commit + push); conferir no site publicado que o OCR e o aviso funcionam com os cabeçalhos do Netlify.
+- **Teste com 50 pessoas:** cabe nos planos grátis (Supabase até 50 mil usuários ativos por mês). O gargalo é o e-mail de confirmação do Supabase sem SMTP próprio (poucos e-mails por hora): configurar um SMTP grátis (por exemplo, Resend) antes de chamar as pessoas, ou pedir que testem no modo de teste.
+
 ## Versão com família (no ar desde 11/12/2026 à noite)
 
 **No ar:** a versão de teste foi juntada à `main` pela PR #1 (https://github.com/bmattosc/carteira-vacinacao/pull/1), commit de junção `1def91a`. Conferido no site: faixa da família, busca global e nenhum erro no console. O site principal tem tudo que está abaixo.
@@ -88,7 +101,7 @@ Atualizado em 12/12/2026. Projeto do curso de Vibe Coding (MVP).
 | Versão expressiva v2 (abertura, criar conta, boas-vindas) | Feito (8 telas, y=9200 na `41:4`). **Beatriz escolheu a v2**; cores vivas e microrganismos aplicados |
 | Projeto no Supabase | Feito (11/12/2026), projeto `exgweyoisjiytfmfzpct` |
 | Contas, preset e abertura no `index.html` | Feito e publicado (11/12/2026) |
-| Motion (`video.html`) | Feito em 12/12/2026: cerca de 39 s, 7 cenas, no ar em `/video.html`; prompt em `prompt-motion.md`; GIF em `motion/` (fora do GitHub) |
+| Motion (`video.html`) | Feito em 12/12/2026: cerca de 39 s, 7 cenas, no ar em `/video.html` e embutido na página inicial (seção "Veja o app em 40 segundos", depois dos 3 passos; `video.html?embed` toca quando aparece na tela, pausa ao sair e repete; o `netlify.toml` passou a permitir que só o próprio site embuta páginas dele); prompt em `prompt-motion.md`; GIF em `motion/` (fora do GitHub) |
 | Pitch de 30 s | **Pendente** |
 
 ## Páginas do Figma

@@ -1,0 +1,25 @@
+PACK FINAL — CARTEIRA DE VACINAÇÃO DIGITAL
+
+15 arquivos PNG com canal alfa (fundo transparente).
+
+CENAS INSTITUCIONAIS
+- batalha_defesa.png — o frasco-herói protege o território com escudo.
+- batalha_ataque.png — o frasco-herói avança contra os microrganismos.
+- batalha_vitoria.png — o frasco-herói celebra a vitória.
+
+PERSONAGENS DE DOENÇAS
+- influenza.png
+- hepatite-b.png
+- hpv.png
+- covid-19.png
+- poliomielite.png
+- febre-amarela.png
+- tuberculose.png
+- tetano.png
+- difteria.png
+- coqueluche.png
+- pneumococo.png
+- meningite.png
+
+Os personagens são representações estilizadas para comunicação visual, não representações científicas dos agentes.
+A coleção de objetos de interface (calendário, sino, computador, celular etc.) fica para uma próxima etapa, conforme combinado.

@@ -12,14 +12,16 @@
 
 # Cabeçalhos de segurança para todas as páginas.
 # - Content-Security-Policy: o navegador só aceita scripts, conexões e imagens dos endereços listados.
-#   Se alguém conseguir injetar código, ele não consegue mandar os dados (nem o login) para outro servidor.
+#   unpkg + 'wasm-unsafe-eval' + worker blob: = leitura automática da foto (Tesseract.js, roda no navegador).
+#   clarity.ms, bing.com, googletagmanager/google-analytics e amplitude = estatísticas de uso, só depois do "Pode medir".
+#   Se alguém conseguir injetar código, ele só consegue falar com os endereços desta lista.
 # - frame-ancestors/X-Frame-Options: nenhum outro site pode embutir este em outra página para enganar cliques.
 #   Só o próprio site pode (a página inicial embute o vídeo de apresentação, video.html).
 # - Permissions-Policy: localização e câmera só para o próprio site; microfone e o resto, para ninguém.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://exgweyoisjiytfmfzpct.supabase.co wss://exgweyoisjiytfmfzpct.supabase.co https://viacep.com.br https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://unpkg.com https://www.clarity.ms https://*.clarity.ms https://www.googletagmanager.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://unpkg.com https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' data: https://exgweyoisjiytfmfzpct.supabase.co wss://exgweyoisjiytfmfzpct.supabase.co https://viacep.com.br https://servicodados.ibge.gov.br https://nominatim.openstreetmap.org https://unpkg.com https://*.clarity.ms https://c.bing.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://api2.amplitude.com https://*.amplitude.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
     X-Frame-Options = "SAMEORIGIN"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

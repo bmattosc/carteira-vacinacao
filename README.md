@@ -62,6 +62,23 @@ A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer qu
 └── README.md
 ```
 
+## Estrutura do projeto
+
+Tudo o que o site precisa está neste repositório, então dá para levar para outra hospedagem (Cloudflare Pages, Vercel etc.) sem depender do computador de ninguém.
+
+| Caminho | O que é |
+|---|---|
+| `index.html` | O app inteiro (HTML, CSS e JavaScript, sem etapa de build) |
+| `video.html` | Motion de apresentação, também embutido na página inicial |
+| `assets/illustrations/` | Ilustrações usadas nas telas |
+| `assets/avatares/` | Avatares da foto do perfil (192 px) |
+| `netlify.toml` | Cabeçalhos de segurança (CSP) e redirecionamento da API do CNES. Em outra hospedagem, esses cabeçalhos precisam ser recriados no formato dela |
+| `netlify/functions/postos.mjs` | Função de servidor da busca de unidades no Google (a chave fica em variável de ambiente, nunca no código) |
+| `supabase/carteiras.sql` | Tabela e regras de acesso do banco (Supabase) |
+| `Ilustrações/`, `carteira_vacinacao_microorganismos/` | Arquivos originais das ilustrações, em tamanho grande (não carregados pelo site) |
+| `motion/` | GIF do motion para redes sociais e Notion |
+| `*.md` | Documentação: handoff, planos, segurança, análise de UX e prompts |
+
 ## Como rodar localmente
 
 Não precisa instalar nada nem ter chave de API.
