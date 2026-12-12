@@ -1667,7 +1667,7 @@ pages['privacidade'] = () => `
     <h2>Opinião</h2>
     <p>Em “Deixe sua opinião”, a nota de 1 a 5, o comentário (se você escrever), a tela onde você estava, o tipo de aparelho e se está no modo de teste ou com conta passam pelo servidor do site e vão para o Make, um serviço de automação, que grava numa planilha do Google da autora do projeto e manda um e-mail de aviso. Nada da sua carteira é enviado. E-mails e números longos escritos no comentário são escondidos antes do envio.</p>
     <h2>Estatísticas de uso</h2>
-    <p>Durante os testes, o app pode usar Microsoft Clarity, Google Analytics 4 e Amplitude para entender quais telas ajudam e onde as pessoas travam. Essas ferramentas só são carregadas se você tocar em “Pode medir” no aviso, e você pode mudar a escolha no Perfil. Elas recebem o nome da tela visitada, cliques, rolagem, tipo de aparelho e eventos como “lembrete criado”, sem vacina, data, lote, nome ou e-mail. No Clarity, as gravações mostram os textos da tela escondidos (***). Cada ferramenta guarda esses dados nos servidores da própria empresa, com as regras de privacidade dela.</p>
+    <p>Durante os testes, o app pode usar Google Analytics 4 e Amplitude para entender quais telas ajudam e onde as pessoas travam. Essas ferramentas só são carregadas se você tocar em “Pode medir” no aviso, e você pode mudar a escolha no Perfil. Elas recebem o nome da tela visitada, tipo de aparelho e eventos como “lembrete criado”, sem vacina, data, lote, nome, e-mail ou o que você digita. Nenhuma das duas grava a tela. Cada ferramenta guarda esses dados nos servidores da própria empresa, com as regras de privacidade dela.</p>
     <h2>Localização e mapa</h2>
     <p>A localização só é pedida quando você toca em “Usar minha localização”. Com a sua permissão, as coordenadas são enviadas ao serviço Nominatim, do OpenStreetMap, só para descobrir o seu município. O mapa é carregado do OpenStreetMap. A localização não é salva.</p>
     <p>Na aba “Google Maps” da busca de unidades, o município e a sua localização aproximada (arredondada para cerca de 1 km) passam pelo servidor do site e vão para o Google, só para fazer a busca. Nada disso é guardado pelo site.</p>
@@ -2285,15 +2285,16 @@ function abrirOpiniao(){
     });
 }
 
-/* ---- Estatísticas de uso (Microsoft Clarity, Google Analytics 4 e Amplitude, planos gratuitos) ----
+/* ---- Estatísticas de uso (Google Analytics 4 e Amplitude, planos gratuitos) ----
    Só carregam se a pessoa aceitar no aviso. Preencha os IDs abaixo (não são segredos: ficam visíveis no site
    de qualquer forma). Com o ID vazio, a ferramenta não é carregada.
    Regra do app: nenhum dado de saúde vai para essas ferramentas. Só o nome da tela (sem nada depois do "?")
-   e alguns eventos com contagens. O Clarity grava a sessão com todo o texto mascarado. */
+   e alguns eventos com contagens.
+   O Microsoft Clarity saiu em 12/12/2026: os termos dele proíbem dados de saúde e ele gravaria o endereço
+   completo das páginas, que traz o nome da vacina (ex.: #/vacina?n=HPV). */
 const ANALISE = {
-  clarity: '',     // Clarity → Settings → Overview → Project ID (ex.: abcd1234ef)
-  ga4: '',         // Google Analytics → Admin → Data streams → Measurement ID (ex.: G-XXXXXXXXXX)
-  amplitude: ''    // Amplitude → Settings → Projects → API Key
+  ga4: 'G-64SQMKWT2L',   // Google Analytics → Admin → Data streams → Measurement ID (métrica otimizada desligada no fluxo)
+  amplitude: 'bf127b08f284ca2945afea887280cb19'    // Amplitude → Settings → Projects → API Key (projeto default, região us)
 };
 const CONSENT_KEY = 'carteira-vacinacao.consentimento';
 const analiseLigada = () => Object.values(ANALISE).some(Boolean);
@@ -2303,15 +2304,11 @@ function addScript(src, extra={}){ const sc = document.createElement('script'); 
 function iniciarAnalise(){
   if(analiseOn || consentimento()!=='sim' || !analiseLigada()) return;
   analiseOn = true;
-  document.body.setAttribute('data-clarity-mask', 'True');   // Clarity: textos aparecem como *** nas gravações
-  if(ANALISE.clarity){
-    window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
-    addScript('https://www.clarity.ms/tag/' + encodeURIComponent(ANALISE.clarity));
-  }
   if(ANALISE.ga4){
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
     gtag('js', new Date());
-    gtag('config', ANALISE.ga4, {send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false});
+    // page_location sem o que vem depois do # (o endereço pode ter o nome da vacina); a tela vai em rastrearTela.
+    gtag('config', ANALISE.ga4, {send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false, page_location: location.origin + location.pathname});
     addScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALISE.ga4));
   }
   if(ANALISE.amplitude){
@@ -2330,19 +2327,17 @@ function rastrearTela(forcar){
   const props = {tela, modo: sess ? 'conta' : 'teste'};
   if(window.gtag && ANALISE.ga4) gtag('event', 'page_view', {page_title: tela, page_location: location.origin + location.pathname + '#/' + tela});
   window.amplitude?.track?.('tela_vista', props);
-  window.clarity?.('set', 'tela', tela);
 }
 /* Eventos: só nomes e contagens, nunca vacina, data, lote, nome ou e-mail. */
 function rastrear(evento, props={}){
   if(!analiseOn) return;
   if(window.gtag && ANALISE.ga4) gtag('event', evento, props);
   window.amplitude?.track?.(evento, props);
-  window.clarity?.('event', evento);
 }
 function avisoConsentimento(){
   if(!analiseLigada() || consentimento() || document.getElementById('consent')) return;
   document.body.insertAdjacentHTML('beforeend', `<div class="consent" id="consent" role="region" aria-label="Estatísticas de uso">
-    <p><strong>Podemos medir como o app é usado?</strong>Estamos em teste e queremos saber quais telas ajudam e onde as pessoas travam. Usamos Microsoft Clarity, Google Analytics e Amplitude. Nenhum dado de saúde é enviado: só as telas visitadas e cliques, com os textos escondidos. <a href="#/privacidade">Saiba mais</a></p>
+    <p><strong>Podemos medir como o app é usado?</strong>Estamos em teste e queremos saber quais telas ajudam e onde as pessoas travam. Usamos Google Analytics e Amplitude. Nenhum dado de saúde é enviado: só o nome das telas visitadas e algumas ações, sem o que você digita. <a href="#/privacidade">Saiba mais</a></p>
     <div class="row"><button class="btn" onclick="definirConsentimento('nao')">Não permitir</button><button class="btn primary" onclick="definirConsentimento('sim')">Pode medir</button></div></div>`);
 }
 function definirConsentimento(v){
@@ -2964,7 +2959,7 @@ pages['perfil'] = () => {
       : `<section class="card stack"><div class="card-ill">${illu('frasco-teste')}<div><h3>Dados de teste</h3><p class="small muted" style="margin:4px 0 0">Útil para apresentar o protótipo do zero.</p></div></div>
         <button class="btn" onclick="resetDemo()">${icon('rotate','sm')}Restaurar dados de exemplo</button>
         <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>`}
-      ${analiseLigada() ? `<section class="card"><h3>Estatísticas de uso</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Clarity, Google Analytics e Amplitude medem telas visitadas e cliques, sem dados de saúde. ${consentimento()==='sim'?'Você permitiu a medição.':consentimento()==='nao'?'Você não permitiu a medição.':'Você ainda não escolheu.'}</p>
+      ${analiseLigada() ? `<section class="card"><h3>Estatísticas de uso</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Google Analytics e Amplitude medem as telas visitadas e algumas ações, sem dados de saúde. ${consentimento()==='sim'?'Você permitiu a medição.':consentimento()==='nao'?'Você não permitiu a medição.':'Você ainda não escolheu.'}</p>
         ${consentimento()==='sim' ? '<button class="btn" onclick="definirConsentimento(\'nao\')">Parar de medir</button>' : '<button class="btn" onclick="definirConsentimento(\'sim\')">Permitir a medição</button>'}</section>` : ''}
       <section class="card"><h3>Deixe sua opinião</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Conte em menos de um minuto como está sendo usar a Carteira.</p>
         <button class="btn" onclick="abrirOpiniao()">${icon('mail','sm')}Dar minha opinião</button></section>

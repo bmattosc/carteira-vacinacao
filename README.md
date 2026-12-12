@@ -55,7 +55,7 @@ A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer qu
 - **Leitura automática da foto:** Tesseract.js (gratuito, código aberto), carregado do unpkg com verificação de integridade (SRI). Roda no navegador, então a imagem não é enviada para nenhum servidor.
 - **PDF da carteira:** gerado no próprio aparelho.
 - **Opinião (CSAT) com Make:** o formulário "Deixe sua opinião" manda a nota de 1 a 5 e o comentário para a função `netlify/functions/opiniao.mjs`, que valida e repassa ao Make. O cenário do Make grava numa planilha do Google e manda um e-mail de aviso. O endereço do Make fica só na variável `MAKE_OPINIAO_URL`.
-- **Estatísticas de uso (Microsoft Clarity, Google Analytics 4 e Amplitude):** prontas, só carregam depois do consentimento da pessoa e recebem só o nome da tela e contagens, com os textos mascarados no Clarity.
+- **Estatísticas de uso (Google Analytics 4 e Amplitude):** prontas, só carregam depois do consentimento da pessoa e recebem só o nome da tela e contagens. O Microsoft Clarity foi descartado porque os termos dele proíbem dados de saúde.
 - **Segurança:** cabeçalhos no `netlify.toml` (CSP com a lista de endereços permitidos, proteção contra o site ser embutido por outros, HSTS) e limpeza de todos os dados que chegam de fora (arquivo importado, nuvem). Mais detalhes em `seguranca.md`.
 - **Design system no Figma:** as cores, espaçamentos e raios do CSS usam os mesmos nomes das variáveis do Figma (`--color-bg-surface`, `--space-lg`, `--radius-md`…). Ilustrações 3D e avatares próprios em `assets/`.
 - **Responsivo e acessível:** no celular, a barra lateral vira uma barra inferior. Navegação por teclado, foco visível, rótulos nos campos e nos botões de ícone, contraste conferido.
@@ -106,7 +106,7 @@ O que precisa do Netlify (busca do CNES, Google Maps e opinião) funciona com `n
 - Testar com três pessoas que não conhecem o projeto e registrar o resultado.
 - Testar a leitura automática com fotos reais de carteirinhas.
 - Configurar um serviço de e-mail próprio no Supabase para os e-mails de confirmação.
-- Ligar as estatísticas (Clarity, GA4 e Amplitude) e acompanhar onde as pessoas travam.
+- Ligar as estatísticas (GA4 e Amplitude) e acompanhar onde as pessoas travam.
 
 ## Autora
 
