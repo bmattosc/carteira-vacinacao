@@ -2,7 +2,7 @@
 
 Atualizado em 12/12/2026. Projeto do curso de Vibe Coding (MVP).
 
-> **Para retomar:** leia primeiro **"Versão com família"**, depois **"Estado do site em 11/12/2026"** e os **Próximos passos**. O resto do arquivo é referência do Figma e histórico de decisões.
+> **Para retomar:** leia primeiro **"Mudanças de 12/12/2026"** e **"Opinião com Make"** (o que está pronto e ainda não foi publicado), depois **"Versão com família"**, depois **"Estado do site em 11/12/2026"** e os **Próximos passos**. O resto do arquivo é referência do Figma e histórico de decisões.
 
 ## Mudanças de 12/12/2026 (prontas no computador, AINDA NÃO publicadas)
 
@@ -17,10 +17,43 @@ Combinado com a Beatriz: terminar tudo e publicar uma vez só no fim, pelo Netli
 - **`netlify.toml`:** a CSP passou a aceitar `'wasm-unsafe-eval'`, `worker-src blob:` e `connect-src` unpkg/data: (OCR) e os domínios do Clarity, Google e Amplitude.
 - **Tela Ler carteirinha:** em telas até 1100 px, imagem e registros ficam empilhados (antes apertavam lado a lado).
 - **README reescrito** para a entrega (problema, como funciona, telas, regras, stack, segurança, como rodar). O link do pitch ainda está como "_link a preencher_".
-- **Deixe sua opinião (CSAT) com Make:** botão no menu da conta, no Perfil e no rodapé da página inicial. Nota de 1 a 5 (Muito ruim → Muito bom; CSAT = % de notas 4 e 5) e comentário opcional (até 500 caracteres, com aviso para não escrever dados de saúde). O site manda para `/api/opiniao` (`netlify/functions/opiniao.mjs`), que confere a origem, valida, esconde e-mails e números longos do comentário, ignora robôs (campo escondido `site`), limita 5 envios por minuto por IP e repassa ao Make. Sem a variável `MAKE_OPINIAO_URL` no Netlify, o site avisa "O envio de opiniões ainda não está ligado". Privacidade atualizada.
-- **Cenário do Make** (conta do Make com o e-mail "belizmount", organização 9903591, time 3631602, cenário 7417987): Webhook "Carteira de Vacinação - Opinião (CSAT)" → Google Sheets "Add a Row" na planilha "Opiniões (CSAT) - Carteira de Vacinação", aba "Respostas" (criada pelo próprio Make, porque a conexão Google do Make só enxerga arquivos que ele criou) → Gmail "Send an email" (sai da conta Google belizmount e vai para ela mesma; assunto com a nota, corpo com nota, comentário, tela e data). Cenário **ligado** (roda na hora que chega uma opinião). Testado em 12/12/2026 com uma opinião fictícia: os 3 passos deram certo (3 créditos por opinião) e a linha "Teste da automação (pode apagar)" ficou na planilha. O endereço do webhook não vai para o código: ele entra só na variável `MAKE_OPINIAO_URL` no Netlify. Uma primeira planilha de mesmo nome, criada à mão na conta Google principal da Beatriz, ficou sem uso e pode ir para a lixeira.
-- **Ainda falta antes de publicar:** pôr `MAKE_OPINIAO_URL` no Netlify (Site configuration → Environment variables); a Beatriz criar as contas e mandar os 3 IDs; testar com uma foto real de carteirinha; publicar (commit + push); conferir no site publicado que o OCR e o aviso funcionam com os cabeçalhos do Netlify.
+- **Deixe sua opinião (pesquisa de satisfação):** ver a seção "Opinião com Make" logo abaixo.
+- **Ainda falta antes de publicar:** pôr o endereço do Make no Netlify (ver "Opinião com Make"); a Beatriz criar as contas e mandar os 3 IDs; testar com uma foto real de carteirinha; publicar (commit + push); conferir no site publicado que o OCR e o aviso funcionam com os cabeçalhos do Netlify.
 - **Teste com 50 pessoas:** cabe nos planos grátis (Supabase até 50 mil usuários ativos por mês). O gargalo é o e-mail de confirmação do Supabase sem SMTP próprio (poucos e-mails por hora): configurar um SMTP grátis (por exemplo, Resend) antes de chamar as pessoas, ou pedir que testem no modo de teste.
+
+## Opinião com Make (pronto em 12/12/2026, AINDA NÃO publicado no site)
+
+**Resumo:** a automação no Make já funciona. O formulário do site só vai mandar opiniões depois de publicar e de pôr o endereço do Make no Netlify.
+
+**Como funciona, passo a passo:**
+1. A pessoa clica em **"Deixe sua opinião"** (no menu da foto, no Perfil ou no rodapé da página inicial).
+2. Escolhe uma nota de 1 a 5 (Muito ruim, Ruim, Regular, Bom, Muito bom) e, se quiser, escreve um comentário de até 500 letras. A tela pede para não escrever dados de saúde, nome, e-mail ou telefone.
+3. O site manda a opinião para o servidor do próprio site (arquivo `netlify/functions/opiniao.mjs`). Ele confere se veio do site, apaga e-mails e números longos que alguém tenha escrito, ignora robôs e aceita no máximo 5 envios por minuto da mesma pessoa.
+4. O servidor repassa para o **Make**, que:
+   - escreve uma linha na planilha **"Opiniões (CSAT) - Carteira de Vacinação"**, aba **"Respostas"** (colunas: Data, Nota, Avaliação, Comentário, Tela, Modo, Aparelho);
+   - manda um e-mail de aviso para a conta Google **belizmount**, com a nota, o comentário, a tela e a data.
+
+Nada da carteira de vacinação é enviado. A página de Privacidade explica isso.
+
+**Como ler o resultado (CSAT):** CSAT é a porcentagem de notas 4 e 5. Exemplo: 10 respostas com 8 notas 4 ou 5 = CSAT de 80%.
+
+**Onde fica cada coisa no Make:**
+- Conta do Make **belizmount** (a conta principal da Beatriz estava com metade dos créditos).
+- Cenário "Integration Webhooks, Google Sheets", **ligado** (roda na hora que chega uma opinião).
+- A planilha e o e-mail usam a conta Google **belizmount**. A planilha foi criada pelo próprio Make, porque o Make só consegue escrever em planilhas que ele mesmo criou.
+- Cada opinião gasta 3 créditos do Make. Mesmo 50 pessoas cabem com folga no plano grátis.
+- A conexão do Gmail pede para entrar de novo na conta Google até **10/06/2027**.
+
+**Teste feito em 12/12/2026:** mandei uma opinião de teste direto para o Make. A linha "Teste da automação (pode apagar)" apareceu na planilha e o histórico do Make mostra os 3 passos com sucesso. Ainda não testado: o envio a partir do site publicado.
+
+**O que falta para funcionar no site:**
+1. Publicar (juntar `preparacao` no `main`).
+2. No Netlify: **Site configuration → Environment variables → Add a variable**, nome `MAKE_OPINIAO_URL`, valor = endereço do webhook do Make (está no Make, em Webhooks, "Carteira de Vacinação - Opinião (CSAT)"). Esse endereço não vai para o código nem para o GitHub.
+3. Mandar uma opinião pelo site publicado e conferir a linha na planilha e o e-mail.
+
+Enquanto o passo 2 não for feito, o site mostra "O envio de opiniões ainda não está ligado neste site."
+
+**Limpeza:** uma primeira planilha com o mesmo nome, criada à mão na conta Google principal da Beatriz, ficou sem uso e pode ir para a lixeira. A linha de teste da planilha do Make também pode ser apagada.
 
 ## Versão com família (no ar desde 11/12/2026 à noite)
 
