@@ -9,7 +9,7 @@ Protótipo de uma carteira de vacinação no navegador, para quem já perdeu (ou
 ## Pitch e motion
 
 - **Pitch (30 s):** _link a preencher_
-- **Motion:** _a preencher (`video.html` neste repositório)_
+- **Motion (cerca de 39 s):** https://carteira-vacinacao-fqdh.netlify.app/video.html (arquivo `video.html`; o prompt usado está em `prompt-motion.md`). Para gravar sem a barrinha de progresso, abra com `?rec`.
 
 ## O problema
 

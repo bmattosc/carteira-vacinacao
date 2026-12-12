@@ -1,6 +1,61 @@
 # Handoff — Carteira de Vacinação Digital
 
-Atualizado em 09/12/2026 (noite). Projeto do curso de Vibe Coding (MVP).
+Atualizado em 12/12/2026. Projeto do curso de Vibe Coding (MVP).
+
+> **Para retomar:** leia primeiro **"Versão com família"**, depois **"Estado do site em 11/12/2026"** e os **Próximos passos**. O resto do arquivo é referência do Figma e histórico de decisões.
+
+## Versão com família (no ar desde 11/12/2026 à noite)
+
+**No ar:** a versão de teste foi juntada à `main` pela PR #1 (https://github.com/bmattosc/carteira-vacinacao/pull/1), commit de junção `1def91a`. Conferido no site: faixa da família, busca global e nenhum erro no console. O site principal tem tudo que está abaixo.
+
+**Para voltar à versão anterior, se precisar:** no Netlify, em *Deploys*, abrir o deploy do commit `76b17ac` e clicar em "Publish deploy" (volta na hora, sem mexer no código). Ou, no código, desfazer a junção com `git revert -m 1 1def91a` e enviar para a `main`. Só com o OK da Beatriz.
+
+**O que tem nessa versão:**
+- **Carteiras da família:** até 10 pessoas (`db.pessoas`, `'eu'` sempre primeiro). Cada registro e lembrete tem `pessoa`. Faixa de pessoas no topo da Visão geral, Carteira e Agenda (sem o texto "Carteira de"); página `#/familia` para adicionar, editar e remover (com desfazer). Títulos "Minha carteira" / "Carteira de Lia"; PDF, .ics e exportação levam o nome da pessoa. Na memória, `db.records`/`db.reminders` guardam só a pessoa aberta e `db.outros` as demais (`setDb`, `splitData`, `fullData`). A junção entre aparelhos (`merge3`) agora cobre pessoas também. Chave do modo de teste passou a `carteira-vacinacao.v3` (dados de exemplo: Lia, filha, e Antônio, pai).
+- **Lembretes no cadastro de vacina:** opção "Já tomei" / "Ainda vou tomar". "Ainda vou tomar" cria só um lembrete na data que a pessoa escolher. Em "Já tomei" dá para marcar "Lembrete da próxima dose" (dose sugerida pela lista, data escolhida pela pessoa; o app não calcula). Botão "Registrar dose" no lembrete abre o cadastro preenchido e conclui o lembrete ao salvar. Vacinas só com lembrete aparecem na Carteira como "planejada por você".
+- **Alertas no estilo do Figma** (`12:610`): fundo `#eceef1`, ícone branco num círculo colorido. O aviso de modo de teste foi para o fim da Visão geral e da Carteira, sem ícone.
+- **Busca global:** a lupa do topo abre um campo que procura vacinas, pessoas, lembretes e funções. Atalhos "/" e Ctrl/⌘+K.
+- **Ajustes de layout pedidos pela Beatriz:** indicadores da Visão geral sem a linha de baixo; na Carteira, Carteira/Lista, busca e status na mesma linha, sem os botões repetidos no celular e sem a legenda das casas (ficou só a de cor); seta dos selects com respiro de 12 px; nos detalhes da vacina, check da dose na cor da vacina, ilustração grande à esquerda no "Sobre a vacina e a doença" e voltar só com ícone ao lado do título, tudo alinhado por cima com os botões; na Agenda, sem "Novo lembrete" no computador (formulário sempre aberto) e, no celular, formulário fechado que o botão abre; Lista/Mês e Pendentes/Concluídos lado a lado quando cabem.
+
+**Para continuar:** trabalhar na `main` como antes. A branch `teste-familia` já foi juntada e pode ser ignorada.
+
+## Estado do site em 11/12/2026
+
+**No ar:** https://carteira-vacinacao-fqdh.netlify.app · último commit `76b17ac` na `main` (GitHub https://github.com/bmattosc/carteira-vacinacao). Nada ficou sem commit além das pastas de origem `Ilustrações/`, `carteira_vacinacao_microorganismos/` e `plano-abertura-onboarding.md`, que nunca foram para o repositório.
+
+### Contas e dados na nuvem (Supabase)
+- Projeto Supabase `exgweyoisjiytfmfzpct` (plano grátis, ligado ao GitHub). No `index.html`: `const SUPABASE = {url, anonKey}` com a **chave publishable** (pública por natureza). A chave secreta nunca vai para o site nem para o chat.
+- Banco: tabela `carteiras` (uma linha por pessoa, `dados` jsonb com `records` e `reminders`), RLS só para o dono, permissões só para `authenticated`, função `excluir_minha_conta()` (security definer, apaga só `auth.uid()`). Tudo em `supabase/carteiras.sql`; já foi rodado no projeto.
+- Login: e-mail com confirmação; senha mínima de 8 caracteres com letras e números (no Supabase e no site); Site URL = Netlify; redirects = Netlify `/**` e `http://localhost:5173/**`.
+- Telas: Criar conta, Entrar, Esqueceu a senha, Nova senha (`#/nova-senha`), Perfil com dados reais, trocar senha por link, excluir conta (digitar EXCLUIR) e "Só apagar os registros".
+- Modo de teste continua: dados fictícios só no navegador (`carteira-vacinacao.v2`). Com conta, a cópia local fica em `carteira-vacinacao.conta.<id>` e é apagada ao sair.
+- **Dois aparelhos:** junção registro por registro (base × aparelho × nuvem, `merge3`), com trava pela data de gravação (`atualizado_em`) e nova rodada se outro aparelho gravou no meio. Ao voltar para a aba, busca o que mudou. Se os dois editaram o mesmo registro, fica o deste aparelho e aparece um aviso.
+- Guia passo a passo: `configurar-conta-supabase.md`.
+
+### Menu da conta e PDF
+- Clicar na foto abre: Ver perfil, **Baixar PDF da carteira** (jsPDF, gerado no aparelho), Sair. A Beatriz escreveu "importar PDF"; foi interpretado como baixar.
+
+### Unidades de saúde
+- Fonte principal: CNES (dados abertos do Ministério da Saúde) via proxy `/api/cnes/*` no Netlify; CEP pelo ViaCEP; município pelo IBGE; localização pelo Nominatim; mapa OpenStreetMap/Leaflet.
+- Cada unidade mostra o turno em frase simples ("Atende de manhã e à tarde") e os botões **"Ver horário"** (link grátis para o Google Maps, sem API) e "Como chegar".
+- **API do Google Places: não ativada** (decisão de 11/12/2026). O Google pediu cartão e pré-pagamento de R$ 170. A função `netlify/functions/postos.mjs` e a aba "Google Maps" estão prontas, mas a aba só aparece se existir a variável `GOOGLE_PLACES_KEY` no Netlify. No Google Cloud, a Places API (New) ficou parada na verificação da conta (nada cobrado).
+
+### Segurança (relatório em `seguranca.md`)
+- Security Advisor do Supabase: 0 erros (1 aviso esperado sobre `excluir_minha_conta`).
+- Teste de isolamento entre contas feito e desfeito: uma conta não vê, altera, apaga nem toma a carteira de outra.
+- Site: limpeza de todos os dados que entram (`cleanData`), CSP e cabeçalhos de segurança no `netlify.toml`, SRI nas bibliotecas externas, limite de 30 buscas/min na função do Google.
+
+### Ilustrações
+- Todas as vacinas da lista têm personagem. As 11 novas (chikungunya, dengue, febre tifoide, hepatite A, herpes-zóster, mpox, raiva, rotavírus, sarampo, varicela, VSR) vieram de `Ilustrações/personagens_novas_doencas/`, reduzidas para 256 px em `assets/illustrations/doenca-*.png` e listadas em `ILLU_OK`. Tríplice viral e Tetraviral usam a de sarampo.
+
+### Correções de UX (análise em `analise-ux-site.md`)
+- Agenda única (Lista/Mês) no lugar de Calendário + Lembretes; barra inferior no celular (Início, Carteira, +, Agenda, Unidades); "Desfazer" ao excluir; aviso de dose duplicada; "Salvar e registrar outra dose"; aviso ao sair sem salvar; "Tirar foto agora"; lembretes para a agenda do celular (.ics); cores da carteira por agente (vírus roxo, bactéria lima, os dois laranja, outra azul).
+
+### Como testar localmente
+- Preview: configuração "carteira-vacinacao" em `/Users/beatrizmatos/Documents/.claude/launch.json` (porta 5173). Ela serve uma **cópia** em `/private/tmp/claude-501/s/444900484782/scratchpad/site` (o servidor não lê `Documents`). Antes de testar: `rsync -a index.html assets <cópia>/`. O `devserver.py` da cópia também faz o proxy do CNES; se o scratchpad tiver sido limpo, é preciso recriar os dois.
+- Não há node no computador; para achar erro de sintaxe, carregar o script e ler `window.onerror`.
+- Cuidado: não testar cadastro direto na API com e-mail válido (cria conta real no projeto).
+
 
 ## Onde estão as coisas
 
@@ -23,7 +78,7 @@ Atualizado em 09/12/2026 (noite). Projeto do curso de Vibe Coding (MVP).
 | Dashboard com atalhos coloridos (10/12/2026) | Padrão definido pela Beatriz no teste `104:6983` e levado para `15:5`, `25:2895` (localização ativa), `30:3878` (menu recolhido) e `16:391` (mobile). Ordem do conteúdo: Indicadores no topo; depois três atalhos coloridos (Adicionar vacina verde-limão, Ler carteirinha roxo, Próximos lembretes laranja), cada um com adesivo à esquerda e título, texto e botão à direita, raio 32; depois Próximos lembretes + Unidades e o Histórico. Saíram a saudação, os botões do cabeçalho, o banner "Dados fictícios" e o bloco azul. No mobile os atalhos ficam empilhados, com adesivo de 72 e raio 24 |
 | Perfil com dados da conta (10/12/2026) | Feito em desktop (`37:4944` conta ativa, `89:5251` e-mail não confirmado) e mobile (`91:5299`, `91:5512`). Os indicadores saíram (já estão na Visão geral). Regras: **e-mail** só para ver, campo desativado (trocar o e-mail exigiria a senha ou uma autorização pelo e-mail original, então não fica disponível aqui); **senha** só para ver, campo desativado com máscara fixa de 8 pontos (não mostra o número real de caracteres), sem botão de mostrar; o botão "Trocar senha" manda um link para o e-mail cadastrado (sem formulário de senha atual/nova); **confirmação do e-mail**: se ainda não foi confirmado, o card mostra só "Reenviar e-mail de confirmação" e o "Trocar senha" fica desativado até a confirmação. O nome continua editável. Cards: topo (nome, e-mail, selo, Sair da conta), Dados da conta, Senha, Confirmação do e-mail, Excluir conta. No mobile o Perfil não está na barra de baixo; o acesso é pelo avatar do cabeçalho. Desde 10/12/2026 o Perfil também saiu da Sidebar (as duas variantes do componente `30:1062`): o único caminho no desktop é o bloco do usuário na Top Bar |
 | Ilustrações como componentes (página Componentes) | Feito: `Ilustração / Cena` `80:1359` (Cena=Defesa, Ataque, Vitória), `Ilustração / Microrganismo` `80:1384` (Doença=12 variantes), `Ilustração / Objeto` `80:1397` (Objeto=Carteira, Calendário, Lembrete, Scanner, Computador, Perfil protegido). Adesivo, Célula de imunização, Feedback State (Illustrated) e Banner ilustrado agora têm a propriedade de troca "Ilustração" em vez de imagem solta. Os quadros vazios do álbum escondem a ilustração. O frame `57:4` dos Fundamentos usa instâncias |
-| Site (`index.html`) | Feito: troquei carimbo/germe/medalha/vírus pelos objetos novos em `assets/illustrations/` (computador-painel, lembrete-sino, carteira-vacinacao, calendario, scanner-celular e microrganismo-busca = tuberculose). Sem commit |
+| Site (`index.html`) | Feito e publicado (ver "Estado do site em 11/12/2026") |
 | Pack final de ilustrações (arquivos) | Feito: 3 cenas da batalha (defesa, ataque, vitória), 12 microrganismos e 6 objetos de interface transparentes (`Ilustrações/ilustracoes_interface_transparentes/`). Os 12 de `ilustracoes_interface_vacinacao/` têm fundo e vêm cortados; não foram usados |
 | `index.html` (HTML/CSS/JS puro) | Feito e testado à mão (desktop e mobile) |
 | README e repositório no GitHub | Feito: https://github.com/bmattosc/carteira-vacinacao (público) |
@@ -31,9 +86,10 @@ Atualizado em 09/12/2026 (noite). Projeto do curso de Vibe Coding (MVP).
 | Plano de abertura, contas e preset de teste | Feito: `plano-abertura-onboarding.md` |
 | Telas de abertura e contas no Figma (página `41:4`) | Feito (22 telas); faltam algumas versões de celular |
 | Versão expressiva v2 (abertura, criar conta, boas-vindas) | Feito (8 telas, y=9200 na `41:4`). **Beatriz escolheu a v2**; cores vivas e microrganismos aplicados |
-| Projeto no Supabase | **Pendente** (Beatriz cria e passa URL e chave pública) |
-| Contas, preset e abertura no `index.html` | **Pendente** |
-| Pitch e motion (`video.html`) | **Pendente** |
+| Projeto no Supabase | Feito (11/12/2026), projeto `exgweyoisjiytfmfzpct` |
+| Contas, preset e abertura no `index.html` | Feito e publicado (11/12/2026) |
+| Motion (`video.html`) | Feito em 12/12/2026: cerca de 39 s, 7 cenas, no ar em `/video.html`; prompt em `prompt-motion.md`; GIF em `motion/` (fora do GitHub) |
+| Pitch de 30 s | **Pendente** |
 
 ## Páginas do Figma
 
@@ -127,9 +183,9 @@ Button, Icon Button, Badge, Checkbox, Text Field, Select, Menu (+ Menu Option), 
 
 ## Regras do produto (do prompt original — valem para o index.html)
 
-- `index.html` único, HTML/CSS/JS puro, LocalStorage, ícones Lucide, sem API keys.
+- `index.html` único, HTML/CSS/JS puro, ícones Lucide. Desde 10/12/2026: **nenhuma chave secreta no front** (a chave pública do Supabase pode ficar no site; chaves secretas e do Google só no servidor).
 - Só dados fictícios.
-- Não simular integrações: OCR e CNES aparecem como "ainda não conectados".
+- Não simular integrações: o OCR aparece como "ainda não conectado". O CNES está conectado de verdade desde 10/12/2026.
 - OCR nunca salva sem revisão do usuário.
 - Nada de status "oficial" ou "confirmado" sem dados reais.
 - Não inventar recomendações clínicas, intervalos de dose nem unidades de saúde.
@@ -167,20 +223,23 @@ Button, Icon Button, Badge, Checkbox, Text Field, Select, Menu (+ Menu Option), 
 
 ## Repositório
 
-- Pasta: `/Users/beatrizmatos/Documents/carteira-vacinacao/` (`index.html`, `assets/`, `README.md`, `.gitignore`, este handoff).
+- Pasta: `/Users/beatrizmatos/Documents/carteira-vacinacao/` (`index.html`, `assets/`, `netlify.toml`, `netlify/functions/`, `supabase/`, `README.md`, guias `.md`, este handoff).
 - GitHub: https://github.com/bmattosc/carteira-vacinacao (público, branch `main`). Commits com o e-mail noreply.
 - Netlify: https://carteira-vacinacao-fqdh.netlify.app (produção pública).
 - Para testar no preview do app: o servidor Python não lê `Documents` (permissão do macOS), então o teste roda numa cópia temporária.
 
 ## Próximos passos
 
-1. Beatriz: revisar as cores vivas da v2 e fazer os ajustes de usabilidade no Figma. A v1 pode ser apagada quando ela quiser.
-2. Beatriz: criar o projeto no Supabase e passar a URL e a chave pública (ver `plano-abertura-onboarding.md`).
-3. Implementar contas, preset de teste e abertura no `index.html`; commit e push quando ela pedir.
-4. Pitch de 30 s e motion (`video.html`), e colocar os links no README.
-5. Opcional: desligar o selo "Powered by Netlify", que cobre a barra inferior no celular.
+1. **Beatriz:** criar a própria conta no site com um e-mail real, confirmar pelo link e registrar uma vacina, para testar o salvamento na nuvem (o envio de e-mail do Supabase é limitado a poucos por hora).
+2. **Beatriz:** testar num iPhone de verdade (abrir o site no Safari, criar conta, foto, agenda .ics).
+3. Leitura automática da foto (OCR): ainda não conectada. Precisa escolher o serviço; nunca salvar sem revisão.
+4. **Beatriz:** testar a versão com família no celular, no site principal. Ainda falta: métricas de uso; telas da família, da busca e dos lembretes no Figma.
+5. Pitch de 30 s e colocar o link no README (o motion já está lá). O README também precisa citar contas, Supabase e o PDF.
+6. Opcional: serviço de e-mail próprio no Supabase (SMTP, ex.: Resend) para uso com mais gente; fotos dos comprovantes no Storage do Supabase (hoje só o nome do arquivo é guardado); apagar `assets/illustrations/computador-painel.png` se não for mais usado; desligar o selo "Powered by Netlify", que cobre a barra inferior no celular.
+7. Figma: ainda faltam telas de Agenda única, menu da conta, nova senha, excluir conta com EXCLUIR e as versões de celular listadas abaixo. O site está à frente do Figma nesses pontos.
+8. Antes de uso real com pessoas de verdade: revisão jurídica da política de privacidade (dados de saúde, LGPD).
 
-## Site atualizado a partir do Figma (10/12/2026)
+## Histórico: site atualizado a partir do Figma (10/12/2026)
 - Visão geral: indicadores no topo e 3 atalhos coloridos (Adicionar vacina, Ler carteirinha, Próximos lembretes), como em `15:5`. Saiu o banner "Dados fictícios" e a saudação.
 - Minha carteira: a visão Carteira virou a pilha de blocos (`61:4406`): um bloco por vacina, empilhado pela data da primeira dose, 9 casas no desktop, 5 no tablet e 4 no celular; casas que sobram ficam como espaço livre. Lembretes ligados à vacina aparecem como casa tracejada "Lembrete"; registros a conferir em amarelo. A Lista usa a ilustração da doença.
 - Nova rota `#/vacina?n=<nome>`: Detalhes da imunização (`72:4828`, `128:5958`), com bloco, números, card "Sobre a vacina e a doença" (só HPV e Hepatite B, os textos conferidos), doses, lembretes, histórico e excluir vacina.
@@ -190,7 +249,7 @@ Button, Icon Button, Badge, Checkbox, Text Field, Select, Menu (+ Menu Option), 
 - Dados de exemplo trocados pelos do Figma; a chave do LocalStorage passou para `carteira-vacinacao.v2`, então quem já abriu o site vê os dados novos.
 - Diferença do Figma: no atalho laranja o texto ficou escuro, porque branco sobre #ff7a1a não passa no contraste.
 
-## Site público: abertura, criar conta e entrar (10/12/2026)
+## Histórico: abertura, criar conta e entrar (10/12/2026; contas ligadas em 11/12/2026)
 - Seguem o padrão da seção "padrão" (`131:9745`): Abertura v2 (`53:1608`, mobile `53:1823`) e Criar conta v2 (`56:1735`).
 - Rotas: `#/` e `#/inicio` (abertura), `#/criar-conta`, `#/entrar` e `#/privacidade`. Essas páginas escondem o menu e a barra do app. "Experimentar com dados de teste" leva para `#/visao-geral`.
 - A tela de Entrar não existia no Figma: ela usa o mesmo lado verde e o mesmo card da Criar conta, com e-mail, senha, "Esqueceu a senha?" e o link para criar conta.
