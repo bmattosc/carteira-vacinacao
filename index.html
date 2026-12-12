@@ -649,7 +649,7 @@ body.pub main{padding:0}
   .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--color-bg-surface);
     border-top:1px solid var(--color-border-default);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
   .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--color-text-tertiary);padding:6px 0;position:relative}
-  .bottom-nav a.active{color:var(--color-text-primary);font-weight:600}
+  .bottom-nav a.active{color:var(--color-text-primary);font-weight:600;background:#eceef1;border-radius:14px;margin:0 4px}
   .bottom-nav a:hover{text-decoration:none}
   .bottom-nav .dot{position:absolute;top:4px;left:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--color-bg-accent)}
   .stat .num{font-size:28px}
@@ -1301,6 +1301,12 @@ const testNotice = () => {
   return `<div class="alert notice test-notice"><div><p><strong>Você está no modo de teste</strong>${cloudOn()?'Os dados ficam só neste navegador. Crie uma conta para guardar a carteira e abrir em qualquer aparelho.':'Os dados ficam só neste navegador. Se limpar o histórico, eles somem. Quando as contas forem ligadas, eles poderão ficar guardados na sua conta.'}</p>
   <div class="row" style="margin-top:10px">${cloudOn()?`<a class="btn sm primary" href="#/criar-conta">Criar conta</a>`:`<button class="btn sm" onclick="exportData()">${icon('download','sm')}Baixar cópia</button>`}<button class="btn ghost sm" onclick="db.ui.avisoNav=true;save();render()">Entendi</button></div></div></div>`;
 };
+
+/* No Perfil o aviso fica sempre (não tem "Entendi"): é lá que a pessoa procura o que vale para a conta. */
+const testNoticePerfil = () => sess ? '' : `<div class="alert notice test-notice"><div><p><strong>Você está no modo de teste</strong>${cloudOn()
+  ? 'Os dados são fictícios e ficam só neste navegador. Crie uma conta para guardar a sua carteira de verdade e abrir em qualquer aparelho.'
+  : 'Os dados da conta são fictícios. Trocar senha e excluir conta passam a funcionar quando o login for ligado.'}</p>
+  ${cloudOn() ? '<div class="row" style="margin-top:10px"><a class="btn sm primary" href="#/criar-conta">Criar conta</a></div>' : ''}</div></div>`;
 
 /* ---- Lembrete na agenda do celular (arquivo .ics, sem servidor) ---- */
 function icsEvent(r){
@@ -2881,9 +2887,9 @@ pages['perfil'] = () => {
   const conf = sess?.user.email_confirmed_at;
   return `
   <div class="page-head"><div><h1>Perfil</h1><p class="lead">Sua conta, o seu acesso e os seus dados.</p></div></div>
-  ${sess ? '' : `<div class="alert warn">${icon('alert-triangle')}<p><strong>Você está no modo de teste</strong>${cloudOn()?'Os dados são fictícios e ficam só neste navegador. <a href="#/criar-conta">Crie uma conta</a> para guardar a sua carteira de verdade.':'Os dados da conta são fictícios. Trocar senha e excluir conta passam a funcionar quando o login for ligado.'}</p></div>`}
-  <section class="card prof-head">${avBotao(eu(),'xl')}<div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">${esc(emailOf())}</p></div>
-    <span class="spacer"></span>${sess?'<span class="badge ok">Salvo na sua conta</span>':'<span class="badge">Modo de teste</span>'}<button class="btn" onclick="logout()">${icon('log-out','sm')}${sess?'Sair da conta':'Sair do modo de teste'}</button></section>
+  <section class="card prof-head">${avBotao(eu(),'xl')}<div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">${esc(emailOf())}</p>
+    <p style="margin:8px 0 0">${sess?'<span class="badge ok">Salvo na sua conta</span>':'<span class="badge">Modo de teste</span>'}</p></div>
+    <span class="spacer"></span><button class="btn" onclick="logout()">${icon('log-out','sm')}${sess?'Sair da conta':'Sair do modo de teste'}</button></section>
   <div class="grid-2">
     <div class="stack">
       <form class="card" id="contaForm" novalidate><h2>Dados da conta</h2><p class="muted" style="margin:2px 0 16px">O nome aparece só para você. O e-mail é usado para entrar e não pode ser trocado por aqui.</p>
@@ -2959,7 +2965,7 @@ function render(){
   document.body.classList.toggle('pub', PUBLIC.includes(r) || !pages[r]);
   closeMenu();
   const app = document.getElementById('app');
-  app.innerHTML = fn() + (['visao-geral','carteira'].includes(r) ? testNotice() : '');
+  app.innerHTML = fn() + (['visao-geral','carteira'].includes(r) ? testNotice() : r==='perfil' ? testNoticePerfil() : '');
   renderNav(); hydrateIcons(app);
   document.querySelector('.profile-pill .n').textContent = userName(); document.querySelector('.profile-pill .pill-av').innerHTML = avPessoa(eu());
   document.querySelector('.profile-pill .s').textContent = pillSub();
