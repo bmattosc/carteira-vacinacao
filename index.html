@@ -730,7 +730,8 @@ body.pub main{padding:0}
 .fam-av.xl{width:96px;height:96px;font-size:32px}
 .av-edit{position:relative;border:0;background:none;padding:0;cursor:pointer;border-radius:50%;flex:none}
 .av-edit:focus-visible{outline:2px solid var(--color-border-focus,#1f4bf2);outline-offset:3px}
-.av-pen{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--color-border-default);display:grid;place-items:center;color:var(--color-text-primary)}
+/* O centro do botão fica sobre a linha do círculo (a 45°, embaixo à direita): metade dentro, metade fora. */
+.av-pen{position:absolute;left:calc(85.36% - 12px);top:calc(85.36% - 12px);width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid var(--color-border-default);display:grid;place-items:center;color:var(--color-text-primary)}
 .av-pen svg{width:13px;height:13px}
 .av-ed{display:grid;gap:16px}
 .av-prev{display:flex;justify-content:center;padding:4px 0}
@@ -2881,8 +2882,7 @@ pages['perfil'] = () => {
   return `
   <div class="page-head"><div><h1>Perfil</h1><p class="lead">Sua conta, o seu acesso e os seus dados.</p></div></div>
   ${sess ? '' : `<div class="alert warn">${icon('alert-triangle')}<p><strong>Você está no modo de teste</strong>${cloudOn()?'Os dados são fictícios e ficam só neste navegador. <a href="#/criar-conta">Crie uma conta</a> para guardar a sua carteira de verdade.':'Os dados da conta são fictícios. Trocar senha e excluir conta passam a funcionar quando o login for ligado.'}</p></div>`}
-  <section class="card prof-head">${avBotao(eu(),'xl')}<div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">${esc(emailOf())}</p>
-    <button class="btn ghost sm" style="margin:6px 0 0 -10px" onclick="editarAvatar('eu')">${icon('pencil','sm')}Personalizar foto</button></div>
+  <section class="card prof-head">${avBotao(eu(),'xl')}<div><h2>${esc(userName())}</h2><p class="muted" style="margin:0">${esc(emailOf())}</p></div>
     <span class="spacer"></span>${sess?'<span class="badge ok">Salvo na sua conta</span>':'<span class="badge">Modo de teste</span>'}<button class="btn" onclick="logout()">${icon('log-out','sm')}${sess?'Sair da conta':'Sair do modo de teste'}</button></section>
   <div class="grid-2">
     <div class="stack">
