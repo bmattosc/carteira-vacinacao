@@ -778,7 +778,6 @@ const ICONS = {
   'shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'pencil':'<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/>',
   'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-  'external':'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   'arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
   'chevron-left':'<path d="m15 18-6-6 6-6"/>',
   'lock':'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -1538,17 +1537,17 @@ pages['inicio'] = () => `
     </div>
     <img class="illu" src="assets/illustrations/mascote-abertura.png" alt="" width="800" height="600">
   </section>
-  <section class="lp-card lp-motion" aria-labelledby="lp-motion-h">
-    <div class="lp-motion-top"><div><h2 id="lp-motion-h">Veja o app em 40 segundos</h2><p>Da carteirinha de papel para o celular: blocos por vacina, lembretes que você cria e as carteiras da família.</p></div>
-      <a class="btn light sm" href="video.html" target="_blank" rel="noopener">${icon('external','sm')}Ver em tela cheia</a></div>
-    <div class="lp-video"><iframe src="video.html?embed" title="Vídeo de apresentação da Carteira de Vacinação Digital, com dados fictícios" loading="lazy"></iframe></div>
-    <p class="lp-motion-note">Dados fictícios. Clique no vídeo para pausar.</p>
-  </section>
   <div class="lp-steps" id="como-funciona">
     <section class="lp-card lp-step purple"><span class="n">1</span>${stk('scanner-celular')}<h2>Registre do seu jeito</h2><p>Digite os dados ou envie a foto da carteirinha e preencha olhando a imagem. Nada é salvo sem você revisar.</p></section>
     <section class="lp-card lp-step lime"><span class="n">2</span>${stk('carteira-vacinacao')}<h2>Veja como na de papel</h2><p>Cada bloco é uma vacina e cada casa é uma dose que você registrou.</p></section>
     <section class="lp-card lp-step orange"><span class="n">3</span>${stk('lembrete-sino')}<h2>Lembretes que você cria</h2><p>Anote quando levar a carteirinha ou perguntar sobre uma campanha. O app não recomenda doses.</p></section>
   </div>
+  <section class="lp-card lp-motion" aria-labelledby="lp-motion-h">
+    <div class="lp-motion-top"><div><h2 id="lp-motion-h">Veja o app em 40 segundos</h2><p>Da carteirinha de papel para o celular: blocos por vacina, lembretes que você cria e as carteiras da família.</p></div>
+</div>
+    <div class="lp-video"><iframe src="video.html?embed" title="Vídeo de apresentação da Carteira de Vacinação Digital, com dados fictícios" loading="lazy"></iframe></div>
+    <p class="lp-motion-note">Dados fictícios. Clique no vídeo para pausar.</p>
+  </section>
   <div class="lp-row a">
     <section class="lp-card dark"><h2>Sua carteira vira um álbum</h2>
       <div class="album" aria-hidden="true">${['hepatite-b','','covid','','meningite','','hpv','','influenza'].map(k=>k?`<span class="t">${illu('doenca-'+k)}</span>`:'<span class="e"></span>').join('')}</div>
