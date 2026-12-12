@@ -477,6 +477,14 @@ body.pub main{padding:0}
 .btn.light:hover{background:#f1f3f6}
 .btn.onblue{background:transparent;border-color:transparent;color:#fff}
 .btn.onblue:hover{background:rgba(255,255,255,.14)}
+/* Vídeo de apresentação (video.html embutido) */
+.lp-motion{background:#14171c;color:#fff;margin-bottom:24px}
+.lp-motion-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.lp-motion h2{color:#fff;margin:0 0 6px}
+.lp-motion-top p{margin:0;color:#c7ccd4;max-width:640px}
+.lp-video{aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#f4f5f7}
+.lp-video iframe{display:block;width:100%;height:100%;border:0}
+.lp-motion-note{margin:12px 0 0;font-size:13px;color:#9aa2ad}
 .lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:24px}
 .lp-step{min-height:300px;display:flex;flex-direction:column;color:#fff;padding:32px}
 .lp-step .n{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--color-text-primary);display:grid;place-items:center;font-size:14px;font-weight:600}
@@ -770,6 +778,7 @@ const ICONS = {
   'shield-check':'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'pencil':'<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/>',
   'arrow-right':'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  'external':'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   'arrow-up':'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
   'chevron-left':'<path d="m15 18-6-6 6-6"/>',
   'lock':'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
@@ -1528,6 +1537,12 @@ pages['inicio'] = () => `
       <div class="btns"><a class="btn primary" href="#/criar-conta">Criar conta grátis</a><a class="btn light" href="#/visao-geral">${icon('flask','sm')}Experimentar com dados de teste</a></div>
     </div>
     <img class="illu" src="assets/illustrations/mascote-abertura.png" alt="" width="800" height="600">
+  </section>
+  <section class="lp-card lp-motion" aria-labelledby="lp-motion-h">
+    <div class="lp-motion-top"><div><h2 id="lp-motion-h">Veja o app em 40 segundos</h2><p>Da carteirinha de papel para o celular: blocos por vacina, lembretes que você cria e as carteiras da família.</p></div>
+      <a class="btn light sm" href="video.html" target="_blank" rel="noopener">${icon('external','sm')}Ver em tela cheia</a></div>
+    <div class="lp-video"><iframe src="video.html?embed" title="Vídeo de apresentação da Carteira de Vacinação Digital, com dados fictícios" loading="lazy"></iframe></div>
+    <p class="lp-motion-note">Dados fictícios. Clique no vídeo para pausar.</p>
   </section>
   <div class="lp-steps" id="como-funciona">
     <section class="lp-card lp-step purple"><span class="n">1</span>${stk('scanner-celular')}<h2>Registre do seu jeito</h2><p>Digite os dados ou envie a foto da carteirinha e preencha olhando a imagem. Nada é salvo sem você revisar.</p></section>

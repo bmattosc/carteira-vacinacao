@@ -135,6 +135,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smooth
 /* Barra de progresso discreta (some na gravação com ?rec) */
 #bar{position:absolute;left:0;bottom:0;height:5px;background:var(--accent);width:0;z-index:50;opacity:.7}
 body.rec #bar{display:none}
+body.embed{background:var(--bg);cursor:pointer}
 </style>
 </head>
 <body>
@@ -269,7 +270,9 @@ const stage = document.getElementById('stage');
 function fit(){ const s = Math.min(innerWidth/1920, innerHeight/1080);
   stage.style.transform = `translate(${-960*s}px,${-540*s}px) scale(${s})`; }
 addEventListener('resize', fit); fit();
-if(new URLSearchParams(location.search).has('rec')) document.body.classList.add('rec');
+const EMBED = new URLSearchParams(location.search).has('embed');   // dentro da página inicial do site
+if(new URLSearchParams(location.search).has('rec') || EMBED) document.body.classList.add('rec');
+if(EMBED) document.body.classList.add('embed');
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const ILL = n => `assets/illustrations/doenca-${n}.png`;
@@ -505,13 +508,39 @@ function build(){
   tl.timeScale(+(new URLSearchParams(location.search).get('vel')) || 0.8);
 }
 
-function restart(){ location.reload(); }
-addEventListener('click', restart);
-addEventListener('keydown', e => { if(e.key==='r' || e.key==='R') restart(); if(e.code==='Space'){ e.preventDefault(); tl.paused(!tl.paused()); } });
+/* Volta os textos que a linha do tempo troca, para recomeçar sem recarregar a página */
+function resetDom(){
+  $('#dl3').textContent = 'Data da aplicação';
+  $('#date3').textContent = 'dd/mm/aaaa'; $('#date3').style.color = '#9aa2ad';
+  $('#regL').style.display = ''; $('#spin3').style.display = 'none'; $('#ok3').style.display = 'none';
+  $$('#chips4 .chip[data-p]').forEach(c => c.classList.toggle('on', c.dataset.p === '0'));
+  $('#pt4').textContent = PEOPLE[0].t; $('#ps4').textContent = PEOPLE[0].s;
+}
+function restart(){ if(EMBED){ resetDom(); tl.restart(); } else location.reload(); }
+
+if(EMBED){
+  // No site: começa quando aparece na tela, pausa quando sai, repete no fim. Clique pausa e continua.
+  let visivel = false, pausadoPelaPessoa = false, fimTimer = null;
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('click', () => { pausadoPelaPessoa = !pausadoPelaPessoa; tl.paused(pausadoPelaPessoa || !visivel); });
+  window.startEmbed = () => {
+    if(reduz){ tl.pause(); tl.seek(tl.duration(), false); return; }   // quem prefere menos movimento vê só o quadro final
+    tl.pause();
+    tl.eventCallback('onComplete', () => { fimTimer = setTimeout(() => { if(visivel && !pausadoPelaPessoa) restart(); }, 2500); });
+    new IntersectionObserver(([e]) => {
+      visivel = e.isIntersecting;
+      if(visivel && !pausadoPelaPessoa){ if(tl.progress() === 1){ clearTimeout(fimTimer); restart(); } else tl.play(); }
+      else tl.pause();
+    }, {threshold:.45}).observe(document.body);
+  };
+} else {
+  addEventListener('click', restart);
+  addEventListener('keydown', e => { if(e.key==='r' || e.key==='R') restart(); if(e.code==='Space'){ e.preventDefault(); tl.paused(!tl.paused()); } });
+}
 
 /* Começa depois de carregar fontes e ilustrações */
 Promise.all([document.fonts.ready, ...$$('img').map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))])
-  .then(() => setTimeout(build, 150));
+  .then(() => setTimeout(() => { build(); if(EMBED) startEmbed(); }, 150));
 </script>
 </body>
 </html>
