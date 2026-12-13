@@ -24,6 +24,12 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - Tela de boas-vindas: ao voltar pelo link de confirmação do e-mail (`?code=`), aparece uma tela toda azul (#1f4bf2), com texto branco: "Bem-vindo à sua carteira de vacinação digital". Ela fica pelo menos 2,4 s, enquanto a conta conecta, e depois some. Evento: `email_confirmado`.
 - Para ver a tela sem criar conta, abra o site com `?boas-vindas=1` no endereço. Ela não aparece no link de nova senha.
 
+**Demonstração para o pitch (`demo.html`)**
+- Tem uns 30 s, em 1920×1080. O próprio site (`index.html`) roda num iframe dentro de um celular, no modo de teste, e o roteiro clica e digita nele. O roteiro mostra a Visão geral (família e pet), a Carteira e o cadastro manual: Hepatite A, 10/03/2026, 1ª dose, revisar e salvar. Depois a dose aparece destacada na carteira, e o vídeo termina com a assinatura em azul.
+- Antes de começar, a página guarda os dados do modo de teste e a escolha de estatísticas do navegador e devolve tudo no fim. Durante a demonstração, a escolha de estatísticas fica em "não medir", então nada é medido.
+- O canto inferior esquerdo fica livre para o rosto. Os parâmetros do endereço são: `?guia` mostra onde o rosto entra, `?rec` grava sem a barra de progresso e `?vel=1.2` deixa mais rápido.
+- Movimentos inspirados no prompt "Showreel de estúdio digital" do SuperHumano Motion.
+
 **Eventos (GA4 e Amplitude, só depois do consentimento)**
 
 Nenhum evento leva o nome da vacina, datas, lote, nomes ou e-mail. Só categorias e contagens.

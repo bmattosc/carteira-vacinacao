@@ -9,6 +9,7 @@ Uma carteira de vacinação no navegador, para quem já perdeu (ou tem medo de p
 ## Pitch e motion
 
 - **Pitch (30 s):** _link a preencher_
+- **Demonstração para o pitch (cerca de 30 s):** https://carteira-vacinacao-fenl.netlify.app/demo.html. É o próprio site, em formato de celular, sendo usado para cadastrar uma vacina à mão. O arquivo é o `demo.html`. Para gravar, abra com `?rec`; com `?guia` aparece onde entra o vídeo do rosto.
 - **Motion (cerca de 39 s):** https://carteira-vacinacao-fenl.netlify.app/video.html, também embutido na página inicial. O arquivo é o `video.html`, e o prompt usado está em `prompt-motion.md`. Para gravar sem a barrinha de progresso, abra com `?rec`.
 
 ## O problema
