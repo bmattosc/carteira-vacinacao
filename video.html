@@ -136,6 +136,8 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smooth
 #bar{position:absolute;left:0;bottom:0;height:5px;background:var(--accent);width:0;z-index:50;opacity:.7}
 body.rec #bar{display:none}
 body.embed{background:var(--bg);cursor:pointer}
+/* Dentro da página inicial, o selo do Netlify já aparece na página: esconde a segunda cópia que ele injeta no vídeo. */
+body.embed #nl-badge-frame{display:none !important}
 </style>
 </head>
 <body>
