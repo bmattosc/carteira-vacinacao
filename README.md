@@ -136,23 +136,31 @@ Eventos principais:
 
 **Como foi feito:** testei o app com **3 pessoas que não conheciam o projeto**, seguindo o exercício do curso. A tarefa era cadastrar uma vacina digitando os dados, criar um lembrete e adicionar um perfil da família. Anotei o que cada uma pediu ou estranhou.
 
-**Resultado:** as **3 pessoas concluíram** o fluxo principal: cadastrar uma vacina à mão, criar o lembrete e adicionar o perfil da família. O app funcionou bem no iPhone.
+**Resultado:** as **3 pessoas concluíram** o fluxo principal: cadastrar uma vacina à mão, criar o lembrete e adicionar o perfil da família. O app funcionou bem no **iPhone e no Android**.
 
-**Leitura da foto (OCR):** testei a leitura da carteirinha por foto. Ela funciona com texto impresso, mas **não lê bem o que foi escrito à mão**, que é o mais comum nas carteirinhas. Por isso a revisão antes de salvar continua obrigatória e o cadastro digitado é o caminho principal.
+### Testes funcionais: o app faz o que deveria?
 
-**O que os testes mostraram:**
-
-| Tipo | Problema ou pedido | Proposta |
+| Resultado | O que foi visto | Proposta |
 |---|---|---|
-| Funcional | As informações sobre a doença não aparecem nos detalhes da vacina | Corrigir a exibição |
-| Funcional | A lista de seleção que sobe de baixo fica atrás do teclado no celular | Subir a lista acima do teclado |
-| Funcional | Datas fora de ordem entre as doses passam sem aviso (ex.: 2ª dose antes da 1ª) | Ordenar as doses e avisar quando a data não bate |
-| Funcional | Só dá para marcar uma dose por vez | Permitir marcar várias doses tomadas de uma vez (1ª, 2ª, 3ª…) |
-| Não funcional | Quando a vacina pesquisada não existe no catálogo, não há saída | Mostrar "Adicionar «nome pesquisado»" no resultado da busca |
-| Não funcional | Algumas buscas mostram as vacinas sem as ilustrações | Usar as ilustrações em todas as buscas |
-| Não funcional | Criar o lembrete da próxima dose fica longe da vacina | Botão de lembrete nos detalhes da vacina e no card da lista |
-| Não funcional | O filtro "mais recente / mais antigo" ocupa muito espaço em telas pequenas | Trocar por um menu compacto com seta para baixo |
-| Não funcional | O OCR não lê escrita à mão | Estudar um modelo de leitura de manuscrito |
+| ✅ Passou | Cadastrar uma vacina digitando os dados, do começo ao fim (3 de 3 pessoas) | — |
+| ✅ Passou | Criar lembrete (3 de 3 pessoas) | — |
+| ✅ Passou | Adicionar perfil da família (3 de 3 pessoas) | — |
+| ❌ Falhou | As informações sobre a doença não aparecem nos detalhes da vacina | Corrigir a exibição |
+| ❌ Falhou | A lista de seleção que sobe de baixo fica atrás do teclado no celular | Subir a lista acima do teclado |
+| ❌ Falhou | Datas fora de ordem entre as doses passam sem aviso (ex.: 2ª dose antes da 1ª) | Ordenar as doses e avisar quando a data não bate |
+| ❌ Falhou | A leitura da foto (OCR) não lê bem carteirinhas escritas à mão. Com texto impresso, funciona. | Estudar um modelo de leitura de manuscrito. Até lá, a revisão antes de salvar continua obrigatória. |
+| ➕ Falta | Quando a vacina pesquisada não existe no catálogo, não há como adicioná-la | Mostrar "Adicionar «nome pesquisado»" no resultado da busca |
+| ➕ Falta | Só dá para marcar uma dose por vez | Permitir marcar várias doses tomadas de uma vez (1ª, 2ª, 3ª…) |
+| ➕ Falta | Criar o lembrete da próxima dose a partir da própria vacina | Botão de lembrete nos detalhes da vacina e no card da lista |
+
+### Testes não funcionais: a experiência é boa?
+
+| Aspecto | Resultado | O que foi visto | Proposta |
+|---|---|---|---|
+| Compatibilidade e responsivo | ✅ Passou | Funciona bem no iPhone e no Android | — |
+| Usabilidade em tela pequena | ⚠️ Melhorar | O filtro "mais recente / mais antigo" ocupa muito espaço | Trocar por um menu compacto com seta para baixo |
+| Consistência visual | ⚠️ Melhorar | Algumas buscas mostram as vacinas sem as ilustrações | Usar as ilustrações em todas as buscas |
+| Usabilidade no celular | ⚠️ Melhorar | A lista de seleção atrás do teclado também atrapalha a experiência, além de travar a escolha | Mesma correção da tabela funcional |
 
 **O que corrigir primeiro (maior impacto, menor esforço):**
 
@@ -162,7 +170,7 @@ Eventos principais:
 
 **Testes funcionais (à mão, no computador e no celular):** cadastro com validação (campos obrigatórios e data futura), confirmação antes de salvar, edição, exclusão com desfazer, filtros e busca da carteira, leitura da foto com sugestões e registros sem data (ficam como "Precisa conferir"), lembretes em lista e mês, envio para a agenda, carteiras da família e de pets, PDF, cópia de segurança, foto do perfil, busca de unidades, login, recuperar senha e excluir conta.
 
-**Testes não funcionais:** avaliação pelas 10 heurísticas de Nielsen, Gestalt, UX writing e acessibilidade (WCAG 2.1 AA), registrada em `analise-ux-site.md`, com as correções aplicadas. Revisão de segurança em `seguranca.md`. Responsivo conferido no iPhone.
+**Testes não funcionais:** avaliação pelas 10 heurísticas de Nielsen, Gestalt, UX writing e acessibilidade (WCAG 2.1 AA), registrada em `analise-ux-site.md`, com as correções aplicadas. Revisão de segurança em `seguranca.md`. Responsivo conferido no iPhone e no Android.
 
 ## Próximos passos (v2)
 

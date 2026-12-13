@@ -16,8 +16,8 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 ## Testes com pessoas e estatísticas no README (13/12/2026)
 
 - O README ganhou as seções **"Estatísticas de uso"** (GA4 e Amplitude, com a tabela de eventos) e **"Testes com pessoas"**.
-- Resultado dos testes: as 3 pessoas concluíram o cadastro manual de vacina, os lembretes e o perfil da família. Funciona bem no iPhone. O OCR não lê bem carteirinhas escritas à mão.
-- As anotações da Beatriz viraram a tabela de problemas, separada em funcional e não funcional. Ainda **não foram corrigidas**; são a lista da v2. Ordem sugerida: lista de seleção atrás do teclado, aviso de datas fora de ordem, informações da doença nos detalhes.
+- Resultado dos testes: as 3 pessoas concluíram o cadastro manual de vacina, os lembretes e o perfil da família. Funciona bem no iPhone e no Android. O OCR não lê bem carteirinhas escritas à mão.
+- As anotações da Beatriz viraram duas tabelas no README: testes funcionais (passou, falhou, falta) e não funcionais (por aspecto). Ainda **não foram corrigidas**; são a lista da v2. Ordem sugerida: lista de seleção atrás do teclado, aviso de datas fora de ordem, informações da doença nos detalhes.
 
 ## Pets, eventos novos, excluir conta e boas-vindas (13/12/2026)
 
