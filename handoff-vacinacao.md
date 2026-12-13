@@ -2,7 +2,15 @@
 
 Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 
-> **Para retomar:** leia **"Pets, eventos novos, excluir conta e boas-vindas"** e **"Site novo no Netlify"** (onde o site está hoje e como publicar), depois os **Próximos passos**. **"Mudanças de 12/12/2026"**, **"Opinião com Make"**, **"Versão com família"** e **"Estado do site em 11/12/2026"** descrevem o que o site tem. O resto do arquivo é referência do Figma e histórico de decisões.
+> **Para retomar:** leia **"Entrega do projeto final"**, depois **"Pets, eventos novos, excluir conta e boas-vindas"** e **"Site novo no Netlify"** (onde o site está hoje e como publicar), depois os **Próximos passos**. **"Mudanças de 12/12/2026"**, **"Opinião com Make"**, **"Versão com família"** e **"Estado do site em 11/12/2026"** descrevem o que o site tem. O resto do arquivo é referência do Figma e histórico de decisões.
+
+## Entrega do projeto final (13/12/2026)
+
+- O ramo `main` foi atualizado com tudo o que estava em `preparacao`. A versão entregue tem a tag `v1.0` e uma release no GitHub chamada "v1.0 · Projeto final", com o MP4 da demonstração anexado.
+- O "Website" do repositório no GitHub (em About) aponta para o site novo.
+- Pela regra do curso (Módulo 4, slide do Projeto final), o formulário recebe dois links: o da app e o do repositório. Os links do pitch e do motion ficam no README, na tabela "Entrega do projeto final".
+- Falta o link do pitch. Ele está como "_link a preencher_" na tabela e na seção "Pitch e motion". O pitch é o vídeo da Beatriz falando, montado no CapCut com `motion/demonstracao-carteira-vacinacao.mp4` por cima.
+- O MP4 foi gravado com Playwright (Chromium) e convertido com ffmpeg, numa pasta temporária. Para gravar de novo, abra `demo.html?rec` em tela cheia e grave com o QuickTime.
 
 ## Pets, eventos novos, excluir conta e boas-vindas (13/12/2026)
 
