@@ -16,6 +16,7 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 | Repositório | https://github.com/bmattosc/carteira-vacinacao |
 | Pitch em vídeo (30 s) | _link a preencher_ |
 | Motion da app | https://carteira-vacinacao-fenl.netlify.app/video.html |
+| Automação com o Make | [automacao-make.md](automacao-make.md) |
 | Demonstração do cadastro | [MP4](motion/demonstracao-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/demo.html) |
 
 ## Pitch e motion
@@ -67,7 +68,7 @@ A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer qu
 - **Google Maps (opcional):** a função `netlify/functions/postos.mjs` faz a busca no Google Places no servidor. A chave fica só na variável de ambiente `GOOGLE_PLACES_KEY` do Netlify; sem ela, a opção some do site.
 - **Leitura automática da foto:** Tesseract.js (gratuito, código aberto), carregado do unpkg com verificação de integridade (SRI). Roda no navegador, então a imagem não é enviada para nenhum servidor.
 - **PDF da carteira:** gerado no próprio aparelho.
-- **Opinião (CSAT) com Make:** o formulário "Deixe sua opinião" manda a nota de 1 a 5 e o comentário para a função `netlify/functions/opiniao.mjs`, que valida e repassa ao Make. O cenário do Make grava numa planilha do Google e manda um e-mail de aviso. O endereço do Make fica só na variável `MAKE_OPINIAO_URL`.
+- **Opinião (CSAT) com Make:** o formulário "Deixe sua opinião" manda a nota de 1 a 5 e o comentário para a função `netlify/functions/opiniao.mjs`, que valida e repassa ao Make. O cenário do Make grava numa planilha do Google e manda um e-mail de aviso. O endereço do Make fica só na variável `MAKE_OPINIAO_URL`. Detalhes em [automacao-make.md](automacao-make.md).
 - **Estatísticas de uso (Google Analytics 4 e Amplitude, planos grátis):** ligadas, só carregam depois do consentimento da pessoa ("Pode medir") e recebem só o nome da tela, sem o que vem depois do `#`, e eventos com contagens. No GA4, a métrica otimizada fica desligada. O Microsoft Clarity foi descartado porque os termos dele proíbem dados de saúde.
 - **Segurança:** cabeçalhos no `netlify.toml` (CSP com a lista de endereços permitidos, proteção contra o site ser embutido por outros, HSTS) e limpeza de todos os dados que chegam de fora (arquivo importado, nuvem). Mais detalhes em `seguranca.md`.
 - **Design system no Figma:** as cores, espaçamentos e raios do CSS usam os mesmos nomes das variáveis do Figma (`--color-bg-surface`, `--space-lg`, `--radius-md`…). Ilustrações 3D e avatares próprios em `assets/`.
@@ -86,6 +87,7 @@ Tudo o que o site precisa está neste repositório, então dá para levar para o
 | `netlify.toml` | Cabeçalhos de segurança (CSP) e redirecionamento da API do CNES. Em outra hospedagem, precisam ser recriados no formato dela |
 | `netlify/functions/postos.mjs` | Busca de unidades no Google (chave em variável de ambiente) |
 | `netlify/functions/opiniao.mjs` | Recebe a opinião (CSAT) e repassa ao Make |
+| `automacao-make.md` | Como funciona a automação de opiniões com o Make |
 | `supabase/carteiras.sql` | Tabela e regras de acesso do banco (Supabase) |
 | `Ilustrações/`, `carteira_vacinacao_microorganismos/` | Arquivos originais das ilustrações, em tamanho grande (não carregados pelo site) |
 | `motion/` | GIF do motion para redes sociais e Notion |
