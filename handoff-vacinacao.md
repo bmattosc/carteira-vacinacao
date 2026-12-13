@@ -2,9 +2,9 @@
 
 Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 
-> **Para retomar:** leia **"Pets e eventos novos"** e **"Site novo no Netlify"** (onde o site está hoje e como publicar), depois os **Próximos passos**. **"Mudanças de 12/12/2026"**, **"Opinião com Make"**, **"Versão com família"** e **"Estado do site em 11/12/2026"** descrevem o que o site tem. O resto do arquivo é referência do Figma e histórico de decisões.
+> **Para retomar:** leia **"Pets, eventos novos, excluir conta e boas-vindas"** e **"Site novo no Netlify"** (onde o site está hoje e como publicar), depois os **Próximos passos**. **"Mudanças de 12/12/2026"**, **"Opinião com Make"**, **"Versão com família"** e **"Estado do site em 11/12/2026"** descrevem o que o site tem. O resto do arquivo é referência do Figma e histórico de decisões.
 
-## Pets e eventos novos (13/12/2026)
+## Pets, eventos novos, excluir conta e boas-vindas (13/12/2026)
 
 **Carteira de pet**
 - Em Carteiras da família, o formulário agora pergunta "Familiar" ou "Pet". Para o pet, pede a espécie (cão ou gato) em vez do parentesco. Os dados ficam em `db.pessoas` com `tipo:'pet'` e `especie:'cao'|'gato'`, validados em `cleanPessoas`.
@@ -17,6 +17,12 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - No formulário de vacina do pet, o campo "Unidade de saúde" vira "Clínica ou local", e aparece um aviso com as fontes.
 - Fontes: [Prefeitura de SP: vacinação contra a raiva](https://prefeitura.sp.gov.br/web/saude/w/vigilancia_em_saude/controle_de_zoonoses/vacinacao_raiva), [Instituto Pasteur (SES-SP): informe técnico](https://www.saude.sp.gov.br/resources/instituto-pasteur/pdf/nota-tecnica/informetecnicoip01_vacinacaoantirrabicaparacaes-gatos.pdf), [Diretrizes WSAVA 2024 (PT)](https://wsava.org/wp-content/uploads/2024/07/WSAVA-VC-Guidelines-2024-Portuguese.pdf).
 - Ainda não tem: outras espécies, ilustração própria para as polivalentes (usam a ilustração padrão), e a seção "Sobre a vacina" das vacinas de pet.
+
+**Excluir conta e boas-vindas**
+- "Excluir conta e todos os dados" aparece no menu da conta, em vermelho, só com login. Também continua no fim do Perfil.
+- Para confirmar, a pessoa digita EXCLUIR. Isso chama a função `excluir_minha_conta` do Supabase (`supabase/carteiras.sql`), que já está instalada: uma chamada sem login recebe "permission denied". A função apaga o login e a carteira na nuvem, e o app apaga a cópia do aparelho. Evento: `conta_excluida`.
+- Tela de boas-vindas: ao voltar pelo link de confirmação do e-mail (`?code=`), aparece uma tela toda azul (#1f4bf2), com texto branco: "Bem-vindo à sua carteira de vacinação digital". Ela fica pelo menos 2,4 s, enquanto a conta conecta, e depois some. Evento: `email_confirmado`.
+- Para ver a tela sem criar conta, abra o site com `?boas-vindas=1` no endereço. Ela não aparece no link de nova senha.
 
 **Eventos (GA4 e Amplitude, só depois do consentimento)**
 
@@ -40,6 +46,7 @@ Nenhum evento leva o nome da vacina, datas, lote, nomes ou e-mail. Só categoria
 | `login_feito` / `login_erro` | entrar | motivo no erro (credenciais, email_nao_confirmado, sem_conexao…) |
 | `recuperacao_senha_pedida` / `recuperacao_senha_erro` | "Esqueceu a senha?" (entrar) ou "Trocar senha" (perfil) | origem, motivo no erro |
 | `senha_redefinida` / `senha_nova_erro` | salvou a senha nova pelo link | motivo no erro |
+| `email_confirmado` / `conta_excluida` | voltou pelo link de confirmação / excluiu a conta | — |
 | `salvar_nuvem_erro` | a sincronização com o Supabase falhou (uma vez por visita) | — |
 | `pdf_baixado`, `opiniao_enviada` (nota), `foto_perfil` (tipo) | já existiam | — |
 
