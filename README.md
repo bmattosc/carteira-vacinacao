@@ -16,6 +16,7 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 | Repositório | https://github.com/bmattosc/carteira-vacinacao |
 | Pitch em vídeo (30 s) | [Assistir no Google Drive](https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing) |
 | Motion da app | https://carteira-vacinacao-fenl.netlify.app/video.html |
+| Testes e estatísticas | Seções "Testes com pessoas" e "Estatísticas de uso" abaixo |
 | Automação com o Make | [automacao-make.md](automacao-make.md) |
 | Abertura do pitch (8 s, fundo para o vídeo vertical) | [MP4](motion/abertura-pitch-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/intro.html) |
 | Demonstração do cadastro | [MP4](motion/demonstracao-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/demo.html) |
@@ -111,16 +112,62 @@ O que precisa do Netlify (busca do CNES, Google Maps e opinião) funciona com `n
 - `GOOGLE_PLACES_KEY`: busca de unidades no Google Maps.
 - `MAKE_OPINIAO_URL`: endereço do webhook do Make que recebe as opiniões.
 
-## Testes e próximos passos
+## Estatísticas de uso (Google Analytics 4 e Amplitude)
 
-**Testes funcionais (à mão, no computador e no celular):** cadastro com validação (campos obrigatórios e data futura), confirmação antes de salvar, edição, exclusão com desfazer, filtros e busca da carteira, leitura da foto com sugestões e registros sem data (ficam como "Precisa conferir"), lembretes em lista e mês, envio para a agenda, carteiras da família e de pets, PDF, cópia de segurança, foto do perfil, busca de unidades e login.
+O site mede o uso com o **Google Analytics 4** e o **Amplitude**, nos planos grátis. Os dois só carregam depois que a pessoa aceita no aviso "Pode medir". Quem recusa não é medido.
 
-**Testes não funcionais:** avaliação pelas 10 heurísticas de Nielsen, Gestalt, UX writing e acessibilidade (WCAG 2.1 AA), registrada em `analise-ux-site.md`, com as correções aplicadas. Revisão de segurança em `seguranca.md`.
+- **Google Analytics 4:** visitas, telas mais vistas, aparelho e origem do acesso.
+- **Amplitude:** os eventos do produto, para ver onde as pessoas avançam e onde travam.
 
-**Próximos passos:**
+Eventos principais:
 
-- Testar com três pessoas que não conhecem o projeto e registrar o resultado.
-- Testar a leitura automática com fotos reais de carteirinhas.
+| Parte do app | Eventos |
+|---|---|
+| Cadastro de vacina | `vacina_adicionada` (digitada ou por foto, com ou sem lembrete), `vacina_erro` (quais campos faltaram), `vacina_editada` |
+| Leitura da foto (OCR) | `leitura_automatica`, `leitura_automatica_erro`, `ocr_resultado` (quantas sugestões foram salvas sem mudar, corrigidas ou descartadas, e a taxa de acerto) |
+| Lembretes | `lembrete_criado` |
+| Família e pets | `familiar_adicionado` (familiar ou pet, e o total da família), `familiar_removido`, `carteira_trocada` |
+| Conta | `login_feito`, `login_erro`, `cadastro_erro`, `email_confirmado`, `recuperacao_senha_pedida`, `senha_redefinida`, `conta_excluida` |
+| Nuvem | `salvar_nuvem_erro` |
+
+**Nenhum dado de saúde é enviado:** nem nomes de vacinas, datas, doses, lotes ou nomes de pessoas. Os eventos levam só categorias e contagens, como "digitada ou por foto" e "familiar ou pet". O endereço da tela vai sem o que vem depois do `#`.
+
+## Testes com pessoas
+
+**Como foi feito:** testei o app com **3 pessoas que não conheciam o projeto**, seguindo o exercício do curso. A tarefa era cadastrar uma vacina digitando os dados, criar um lembrete e adicionar um perfil da família. Anotei o que cada uma pediu ou estranhou.
+
+**Resultado:** as **3 pessoas concluíram** o fluxo principal: cadastrar uma vacina à mão, criar o lembrete e adicionar o perfil da família. O app funcionou bem no iPhone.
+
+**Leitura da foto (OCR):** testei a leitura da carteirinha por foto. Ela funciona com texto impresso, mas **não lê bem o que foi escrito à mão**, que é o mais comum nas carteirinhas. Por isso a revisão antes de salvar continua obrigatória e o cadastro digitado é o caminho principal.
+
+**O que os testes mostraram:**
+
+| Tipo | Problema ou pedido | Proposta |
+|---|---|---|
+| Funcional | As informações sobre a doença não aparecem nos detalhes da vacina | Corrigir a exibição |
+| Funcional | A lista de seleção que sobe de baixo fica atrás do teclado no celular | Subir a lista acima do teclado |
+| Funcional | Datas fora de ordem entre as doses passam sem aviso (ex.: 2ª dose antes da 1ª) | Ordenar as doses e avisar quando a data não bate |
+| Funcional | Só dá para marcar uma dose por vez | Permitir marcar várias doses tomadas de uma vez (1ª, 2ª, 3ª…) |
+| Não funcional | Quando a vacina pesquisada não existe no catálogo, não há saída | Mostrar "Adicionar «nome pesquisado»" no resultado da busca |
+| Não funcional | Algumas buscas mostram as vacinas sem as ilustrações | Usar as ilustrações em todas as buscas |
+| Não funcional | Criar o lembrete da próxima dose fica longe da vacina | Botão de lembrete nos detalhes da vacina e no card da lista |
+| Não funcional | O filtro "mais recente / mais antigo" ocupa muito espaço em telas pequenas | Trocar por um menu compacto com seta para baixo |
+| Não funcional | O OCR não lê escrita à mão | Estudar um modelo de leitura de manuscrito |
+
+**O que corrigir primeiro (maior impacto, menor esforço):**
+
+1. Lista de seleção atrás do teclado, porque trava o cadastro no celular.
+2. Aviso de datas fora de ordem entre as doses, porque evita registro errado.
+3. Informações sobre a doença nos detalhes da vacina.
+
+**Testes funcionais (à mão, no computador e no celular):** cadastro com validação (campos obrigatórios e data futura), confirmação antes de salvar, edição, exclusão com desfazer, filtros e busca da carteira, leitura da foto com sugestões e registros sem data (ficam como "Precisa conferir"), lembretes em lista e mês, envio para a agenda, carteiras da família e de pets, PDF, cópia de segurança, foto do perfil, busca de unidades, login, recuperar senha e excluir conta.
+
+**Testes não funcionais:** avaliação pelas 10 heurísticas de Nielsen, Gestalt, UX writing e acessibilidade (WCAG 2.1 AA), registrada em `analise-ux-site.md`, com as correções aplicadas. Revisão de segurança em `seguranca.md`. Responsivo conferido no iPhone.
+
+## Próximos passos (v2)
+
+- Aplicar as correções dos testes com pessoas, começando pelas três acima.
+- Melhorar a leitura de carteirinhas escritas à mão.
 - Configurar um serviço de e-mail próprio no Supabase para os e-mails de confirmação.
 - Acompanhar nas estatísticas (GA4 e Amplitude) e nas opiniões (CSAT) onde as pessoas travam.
 

@@ -13,6 +13,12 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - **Abertura do pitch (`intro.html`, 8 s):** é o fundo, no mesmo visual da demonstração, para o vídeo vertical da Beatriz falando. Mostra a pergunta "Onde está a sua carteirinha?", os problemas (no papel, espalhada, difícil de acompanhar) e a frase "reúne tudo em um só lugar". A moldura da direita tem 540×960 px, com o centro em x 1420 e y 540, e fica no mesmo lugar do celular da demonstração: um vídeo 1080×1920 cabe com escala de 50%. Termina no fundo escuro vazio, igual ao primeiro quadro da demonstração. O MP4 está em `motion/abertura-pitch-carteira-vacinacao.mp4`.
 - O MP4 foi gravado com Playwright (Chromium) e convertido com ffmpeg, numa pasta temporária. Para gravar de novo, abra `demo.html?rec` em tela cheia e grave com o QuickTime.
 
+## Testes com pessoas e estatísticas no README (13/12/2026)
+
+- O README ganhou as seções **"Estatísticas de uso"** (GA4 e Amplitude, com a tabela de eventos) e **"Testes com pessoas"**.
+- Resultado dos testes: as 3 pessoas concluíram o cadastro manual de vacina, os lembretes e o perfil da família. Funciona bem no iPhone. O OCR não lê bem carteirinhas escritas à mão.
+- As anotações da Beatriz viraram a tabela de problemas, separada em funcional e não funcional. Ainda **não foram corrigidas**; são a lista da v2. Ordem sugerida: lista de seleção atrás do teclado, aviso de datas fora de ordem, informações da doença nos detalhes.
+
 ## Pets, eventos novos, excluir conta e boas-vindas (13/12/2026)
 
 **Carteira de pet**
