@@ -173,7 +173,9 @@ async function digitar(input, texto, passoMs=110){ for(let i=1;i<=texto.length;i
 function guia(alvo, texto, lado='esq'){ const e = typeof alvo==='string' ? el(alvo) : alvo, r = e.getBoundingClientRect();
   const x = ORIGEM.x + r.left*ESCALA, y = ORIGEM.y + r.top*ESCALA, w = r.width*ESCALA, h = r.height*ESCALA;
   gsap.set('#gd', {left:x-8, top:y-8, width:w+16, height:h+16}); gsap.fromTo('#gd', {opacity:0, scale:1.08}, {opacity:1, scale:1, duration:.35});
-  $('#ms').textContent = texto; gsap.set('#ms', {left: lado==='esq' ? x - 24 - $('#ms').offsetWidth : x + w + 24, top: y + h/2 - 18});
+  $('#ms').textContent = texto; const mw = $('#ms').offsetWidth;
+  /* a etiqueta fica sempre fora do celular, à esquerda dele */
+  gsap.set('#ms', {left: lado==='esq' ? Math.min(x - 24 - mw, 1190 - 22 - mw) : x + w + 24, top: y + h/2 - 18});
   gsap.fromTo('#ms', {opacity:0, x: lado==='esq' ? 20 : -20}, {opacity:1, x:0, duration:.35}); }
 const tiraGuia = () => gsap.to(['#gd','#ms'], {opacity:0, duration:.25});
 
@@ -226,7 +228,7 @@ async function roteiro(){
   await tocar(el('#overlay a[href="#/adicionar"]'));
   W.closeDialog(); W.location.hash = '#/adicionar'; await wait(700);
   /* vacina */
-  passo(1); await rolar('#f-vac', 'start'); await wait(150);
+  passo(1); await rolar('#f-vac'); await wait(150);
   guia('#f-vac', 'Busca por nome, sigla ou doença');
   await tocar('#f-vac'); el('#f-vac').click(); await wait(900); tiraGuia();
   const q = D.querySelector('.vp-q'); await digitar(q, 'hep', 160); await wait(500);
