@@ -8,7 +8,7 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 
 **Carteira de pet**
 - Em Carteiras da família, o formulário agora pergunta "Familiar" ou "Pet". Para o pet, pede a espécie (cão ou gato) em vez do parentesco. Os dados ficam em `db.pessoas` com `tipo:'pet'` e `especie:'cao'|'gato'`, validados em `cleanPessoas`.
-- O avatar do pet ganha um selo preto com a patinha branca no canto superior esquerdo. Isso vale em todo lugar onde o avatar aparece: faixa "Carteira de quem?" no topo das páginas, lista da família, aviso do formulário e busca. O pet não tem a aba "Avatar", porque as ilustrações são de pessoas.
+- O avatar do pet ganha um selo preto com a patinha branca no canto superior esquerdo. Isso vale em todo lugar onde o avatar aparece: faixa "Carteira de quem?" no topo das páginas, lista da família, aviso do formulário e busca. Na aba "Avatar", o pet tem 8 ilustrações próprias (`assets/avatares/pet-*.png`, tiradas de `Ilustrações/avatares_pets` e reduzidas para 192 px), com as da espécie primeiro. Pet novo já começa com o primeiro avatar da espécie.
 - O avatar do canto de cima à direita continua sendo o da dona da conta, que nunca é um pet.
 - Com a carteira de um pet aberta, o seletor de vacina e a leitura por foto usam o catálogo `VACINAS_PET`, filtrado pela espécie:
   - "Obrigatória por lei": Antirrábica, para cães e gatos. É exigida em leis municipais e estaduais, e o Ministério da Saúde diz que é a única obrigatória por lei.

@@ -984,11 +984,18 @@ const AV_NOMES = {'frasco-vacina':'Frasco de vacina sorrindo','planeta-protegido
   'pessoa-cabelo-longo-acessorios':'Pessoa de cabelo longo com pena no cabelo','pessoa-gestante':'Pessoa gestante','profissional-saude':'Profissional de saúde',
   'homem-idoso-chapeu':'Senhor de boné e óculos','pessoa-cabelo-roxo':'Pessoa de cabelo roxo','homem-negro-oculos':'Homem de óculos e barba',
   'pessoa-cabelo-colorido':'Pessoa de cabelo colorido','pessoa-bone-azul':'Pessoa de boina azul'};
+/* Avatares dos pets (assets/avatares/pet-*.png). Cães e gatos aparecem primeiro conforme a espécie. */
+const AV_ILUS_PET = ['pet-cao-caramelo-orelhas-caidas','pet-cao-dourado-cacheado','pet-cao-preto-branco','pet-cao-schnauzer-cinza',
+  'pet-gato-calico','pet-gato-cinza-tigrado','pet-gato-laranja-tigrado','pet-gato-preto-branco'];
+Object.assign(AV_NOMES, {'pet-cao-caramelo-orelhas-caidas':'Cão caramelo de orelhas caídas','pet-cao-dourado-cacheado':'Cão dourado de pelo cacheado',
+  'pet-cao-preto-branco':'Cão preto e branco','pet-cao-schnauzer-cinza':'Cão schnauzer cinza','pet-gato-calico':'Gata tricolor',
+  'pet-gato-cinza-tigrado':'Gato cinza tigrado','pet-gato-laranja-tigrado':'Gato laranja tigrado','pet-gato-preto-branco':'Gato preto e branco'});
+const avIlusDe = p => p?.tipo==='pet' ? [...AV_ILUS_PET].sort((a,b) => (b.includes(p.especie)) - (a.includes(p.especie))) : AV_ILUS;
 function okAv(a){
   if(!a || typeof a!=='object') return undefined;
   const c = Number.isInteger(a.c) && a.c>=0 && a.c<AV_CORES.length ? a.c : 0;
   if(a.t==='cor') return {t:'cor', c};
-  if(a.t==='ilu' && AV_ILUS.includes(a.k)) return {t:'ilu', k:a.k, c};
+  if(a.t==='ilu' && (AV_ILUS.includes(a.k) || AV_ILUS_PET.includes(a.k))) return {t:'ilu', k:a.k, c};
   if(a.t==='foto' && typeof a.d==='string' && a.d.length < 80000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(a.d)) return {t:'foto', d:a.d};
   return undefined;
 }
@@ -2857,7 +2864,7 @@ const eu = () => db.pessoas.find(x=>x.id==='eu') || {id:'eu'};
 let avRasc = null;
 function editarAvatar(id){
   const p = db.pessoas.find(x=>x.id===id); if(!p) return;
-  avRasc = {id, t: p.av?.t || 'cor', c: Number.isInteger(p.av?.c) ? p.av.c : Math.max(0, db.pessoas.indexOf(p)) % 4, k: p.av?.k || AV_ILUS[0], d: p.av?.d || ''};
+  avRasc = {id, t: p.av?.t || 'cor', c: Number.isInteger(p.av?.c) ? p.av.c : Math.max(0, db.pessoas.indexOf(p)) % 4, k: avIlusDe(p).includes(p.av?.k) ? p.av.k : avIlusDe(p)[0], d: p.av?.d || ''};
   dialog(`<h2>Foto ${id==='eu'?'do seu perfil':'de '+esc(p.nome)}</h2><p class="muted" style="margin:2px 0 16px">Escolha as iniciais numa cor, um avatar ilustrado ou uma foto.</p><div class="av-ed" id="avEd"></div>`, () => desenharAv());
 }
 function desenharAv(){
@@ -2867,11 +2874,11 @@ function desenharAv(){
   const prev = {...p, av: r.t==='foto' ? (r.d ? {t:'foto', d:r.d} : {t:'cor', c:r.c}) : {t:r.t, c:r.c, k:r.k}};
   box.innerHTML = `
     <div class="av-prev">${avPessoa(prev,'xl')}</div>
-    <div class="tabs seg" role="tablist" aria-label="Tipo de foto" style="justify-self:center">${[['cor','Iniciais'],['ilu','Avatar'],['foto','Foto']].filter(([t]) => !(t==='ilu' && ehPet(p))).map(([t,l]) =>
+    <div class="tabs seg" role="tablist" aria-label="Tipo de foto" style="justify-self:center">${[['cor','Iniciais'],['ilu','Avatar'],['foto','Foto']].map(([t,l]) =>
       `<button type="button" class="tab ${r.t===t?'active':''}" role="tab" aria-selected="${r.t===t}" onclick="avSet({t:'${t}'})">${l}</button>`).join('')}</div>
     ${r.t==='cor' ? `<div><p class="lbl">Cor do fundo</p><div class="av-cores">${AV_CORES.map((n,i) =>
       `<button type="button" class="fam-av c${i}" aria-label="${n}" aria-pressed="${r.c===i}" onclick="avSet({c:${i}})">${r.c===i?icon('check','sm'):''}</button>`).join('')}</div></div>` : ''}
-    ${r.t==='ilu' ? `<div><p class="lbl">Escolha um avatar</p><div class="av-pick">${AV_ILUS.map(k =>
+    ${r.t==='ilu' ? `<div><p class="lbl">Escolha um avatar</p><div class="av-pick">${avIlusDe(p).map(k =>
       `<button type="button" class="fam-av ilu" aria-label="${AV_NOMES[k]}" aria-pressed="${r.k===k}" onclick="avSet({k:'${k}'})"><img src="assets/avatares/${k}.png" alt="" loading="lazy"></button>`).join('')}</div></div>` : ''}
     ${r.t==='foto' ? `<div class="stack" style="gap:8px"><label class="btn" for="avFile" style="justify-self:start">${icon('upload','sm')}${r.d?'Trocar foto':'Escolher foto'}</label>
       <input type="file" id="avFile" accept="image/*" class="sr-only" onchange="avFoto(this)">
@@ -2967,7 +2974,8 @@ function mountFamilia(){
   const f = document.getElementById('pessoaForm'); if(!f || !f.nome) return;
   f.onsubmit = e => { e.preventDefault(); const d = lerPessoa(f); if(!d) return;
     if(db.pessoas.length >= MAX_PESSOAS){ toast(`O limite é de ${MAX_PESSOAS} pessoas.`); return; }
-    const p = {id: uid(), ...d}; db.pessoas = [...db.pessoas, p]; save(); render();
+    const p = {id: uid(), ...d}; if(ehPet(p)) p.av = {t:'ilu', k: avIlusDe(p)[0], c:0};   // pet já começa com um avatar da espécie
+    db.pessoas = [...db.pessoas, p]; save(); render();
     rastrear('familiar_adicionado', {tipo: ehPet(p)?'pet':'pessoa', ...(ehPet(p)?{especie:p.especie}:{parentesco:p.parentesco}), total_familia: db.pessoas.length - 1});
     toast(`${p.nome} entrou na família.`, {label:'Abrir carteira', run:()=>{ trocarPessoa(p.id,true); go('#/carteira'); }}); };
 }
