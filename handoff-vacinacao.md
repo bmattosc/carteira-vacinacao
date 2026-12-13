@@ -1,10 +1,10 @@
 # Handoff — Carteira de Vacinação Digital
 
-Atualizado em 12/12/2026. Projeto do curso de Vibe Coding (MVP).
+Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 
-> **Para retomar:** leia primeiro **"Mudanças de 12/12/2026"** e **"Opinião com Make"** (o que está pronto e ainda não foi publicado), depois **"Versão com família"**, depois **"Estado do site em 11/12/2026"** e os **Próximos passos**. O resto do arquivo é referência do Figma e histórico de decisões.
+> **Para retomar:** leia **"Site novo no Netlify"** (onde o site está hoje e como publicar), depois os **Próximos passos**. **"Mudanças de 12/12/2026"**, **"Opinião com Make"**, **"Versão com família"** e **"Estado do site em 11/12/2026"** descrevem o que o site tem. O resto do arquivo é referência do Figma e histórico de decisões.
 
-## Site novo no Netlify da conta belizmount (12/12/2026)
+## Site novo no Netlify da conta belizmount (site principal desde 12/12/2026)
 
 **No ar:** https://carteira-vacinacao-fenl.netlify.app, publicado a partir do ramo **`preparacao`**, com tudo de 12/12/2026.
 - **Por quê:** a conta principal do Netlify (time "Beatriz Matos's team") gastou os créditos do ciclo de 21/11 a 20/12 e está com os deploys de produção pausados. 71 dos 211 créditos foram do Agent Runner. O site antigo, https://carteira-vacinacao-fqdh.netlify.app, continua no ar com a versão de 11/12.
@@ -13,29 +13,31 @@ Atualizado em 12/12/2026. Projeto do curso de Vibe Coding (MVP).
 - **Conferido de fora (sem login):** páginas, vídeo, cabeçalhos de segurança e proxy do CNES respondem; `/api/opiniao` está ligada e recusa envio de outro site; `/api/postos` responde "não configurado", como esperado. Visão geral sem erros no console.
 - **Não usar** a tela "Agent run" do Netlify, que aparece depois de importar: ela gasta muitos créditos.
 - **Opinião testada pelo site novo (12/12/2026, 14:41):** nota 5, comentário "Teste do site novo (pode apagar)"; o site mostrou "Obrigada pela sua opinião!" e o histórico do Make registrou a execução com sucesso (3 passos: webhook, planilha, e-mail). A linha pode ser apagada da planilha.
+- **Estatísticas ligadas (12/12/2026, commit `fcc9068`):** GA4 `G-64SQMKWT2L` (conta Google principal da Beatriz, fluxo "Carteira de Vacinação", **métrica otimizada desligada** para não mandar o endereço completo nem interações de formulário) e Amplitude, projeto "default", região us, API Key pública em `ANALISE.amplitude` (conta da Beatriz). Conferido no site publicado: depois do "Pode medir", os dois recebem dados (GA4 `g/collect`, Amplitude 200) e o endereço enviado não leva o nome da vacina. Há eventos de teste no Amplitude (`teste_instalacao`, `teste_instalacao_2`, `teste_site_publicado`).
 - **Supabase (12/12/2026):** `https://carteira-vacinacao-fenl.netlify.app/**` foi acrescentado às Redirect URLs (agora são 3: site antigo, site novo e localhost). A Site URL continua sendo o site antigo. Como o site manda o próprio endereço no cadastro, no reenvio e no "esqueci a senha" (`emailRedirectTo`/`redirectTo` = `location.origin`), os links dos e-mails voltam para o site de onde a pessoa pediu. Se o site novo virar o principal, trocar a Site URL para ele.
-- **Ainda falta:** testar de ponta a ponta um cadastro com e-mail real no site novo; atualizar o link do site no README.
+- **README** aponta para o site novo desde 13/12/2026.
+- **Ainda falta:** testar de ponta a ponta um cadastro com e-mail real no site novo; decidir se o site novo fica como principal (aí trocar a Site URL do Supabase) e o que fazer com o antigo (deixar parado, desligar ou atualizar quando os créditos voltarem em 21/12).
 
-## Mudanças de 12/12/2026 (publicadas no site novo; o site antigo ainda não tem)
+## Mudanças de 12/12/2026 (no ar no site novo; o site antigo não tem)
 
-**Onde está:** no GitHub, no ramo `preparacao` (não no `main`). O Netlify só publica o `main`, então subir para `preparacao` não gasta créditos. **Publicar = juntar `preparacao` no `main`** (merge), uma vez só, quando tudo estiver pronto. Desde 12/12/2026 também estão no GitHub os originais das ilustrações (`Ilustrações/`, `carteira_vacinacao_microorganismos/`), o plano de abertura e o GIF do motion (`motion/`).
+**Onde está:** no GitHub, ramo `preparacao`, que é o que o site novo publica. O `main` ficou na versão de 11/12 (site antigo). Desde 12/12/2026 também estão no GitHub os originais das ilustrações (`Ilustrações/`, `carteira_vacinacao_microorganismos/`), o plano de abertura e o GIF do motion (`motion/`).
 
-Combinado com a Beatriz: terminar tudo e publicar uma vez só no fim, pelo Netlify (o plano grátis tem 300 créditos por mês e cada publicação gasta créditos). Depois ela decide se assina o Netlify pago (US$ 9) ou se o site vai para o Cloudflare Pages.
+Combinado com a Beatriz: juntar as mudanças e publicar poucas vezes (o plano grátis tem 300 créditos por mês e cada publicação gasta créditos). Depois ela decide se assina o Netlify pago (US$ 9) ou se o site vai para o Cloudflare Pages (avaliado em 12/12/2026: daria certo, mas as funções e os cabeçalhos teriam de ser reescritos no formato do Cloudflare).
 
 - **Cores da página inicial:** a primeira seção é lima em todos os tamanhos (antes era azul no computador e lima no celular). Os 3 passos ficaram roxo, laranja e azul, iguais no computador e no celular.
 - **Foto do perfil:** no Perfil (e na foto de cada pessoa em Família), dá para escolher iniciais numa das 8 cores, um dos 14 avatares ilustrados (`assets/avatares/`, recortados e reduzidos para 192 px a partir de `Ilustrações/avatares_imunizacao_segunda_versao/`; já têm fundo roxo e borda, então não usam a cor), ou uma foto (cortada e reduzida para 160 × 160 no aparelho, JPEG de poucos KB). Fica no campo `av` de cada pessoa e vai junto com a carteira (navegador ou Supabase). `okAv()` só aceita o formato esperado. As bolinhas de cor são lisas, sem borda; a escolhida mostra um ✓.
 - **Leitura automática (OCR) em teste:** Tesseract.js 5.1.1 (grátis, roda no navegador; a imagem não sai do aparelho). Na primeira leitura baixa cerca de 4 MB do unpkg (programa + português). Começa sozinha ao enviar a foto; reconhece nomes do catálogo (com apelidos), datas dd/mm/aaaa, "Lote" e, quando escrito, a dose ("1a dose", "reforço", "dose única"). Tudo vira sugestão para revisar; o texto lido aparece em "Ver o texto lido". Letra à mão costuma falhar. Textos de "ainda não conectada" foram trocados.
-- **Estatísticas de uso (GA4 e Amplitude, planos grátis):** código pronto, desligado até a Beatriz criar as contas e colar os IDs em `ANALISE` no `index.html` (não são segredos). Só carregam depois do "Pode medir" no aviso (LGPD); a escolha muda no Perfil. Nenhum dado de saúde é enviado: só o nome da tela e eventos com contagens (`registro_adicionado`, `registros_da_foto`, `leitura_automatica`, `lembrete_criado`, `conta_criada`, `pdf_baixado`, `foto_perfil`). No GA4, `page_location` vai sem o que vem depois do `#` (o endereço pode ter o nome da vacina). **Clarity descartado em 12/12/2026:** ao criar o projeto com o setor Saúde, ele exige aceitar termos que proíbem dados de saúde (informação médica, dados de saúde do consumidor), e ele grava o endereço completo, que traz o nome da vacina (`#/vacina?n=HPV`). Saiu do código, do aviso, do Perfil, da privacidade, do README e da CSP. Nenhum projeto foi criado no Clarity. A política de privacidade foi atualizada (OCR, foto do perfil e estatísticas).
+- **Estatísticas de uso (GA4 e Amplitude, planos grátis):** ligadas (IDs em `ANALISE` no `index.html`, não são segredos; ver "Site novo no Netlify"). Só carregam depois do "Pode medir" no aviso (LGPD); a escolha muda no Perfil. Nenhum dado de saúde é enviado: só o nome da tela e eventos com contagens (`registro_adicionado`, `registros_da_foto`, `leitura_automatica`, `lembrete_criado`, `conta_criada`, `pdf_baixado`, `foto_perfil`). No GA4, `page_location` vai sem o que vem depois do `#` (o endereço pode ter o nome da vacina). **Clarity descartado em 12/12/2026:** ao criar o projeto com o setor Saúde, ele exige aceitar termos que proíbem dados de saúde (informação médica, dados de saúde do consumidor), e ele grava o endereço completo, que traz o nome da vacina (`#/vacina?n=HPV`). Saiu do código, do aviso, do Perfil, da privacidade, do README e da CSP. Nenhum projeto foi criado no Clarity. A política de privacidade foi atualizada (OCR, foto do perfil e estatísticas).
 - **`netlify.toml`:** a CSP passou a aceitar `'wasm-unsafe-eval'`, `worker-src blob:` e `connect-src` unpkg/data: (OCR) e os domínios do Google e da Amplitude (os do Clarity saíram em 12/12/2026).
 - **Tela Ler carteirinha:** em telas até 1100 px, imagem e registros ficam empilhados (antes apertavam lado a lado).
 - **README reescrito** para a entrega (problema, como funciona, telas, regras, stack, segurança, como rodar). O link do pitch ainda está como "_link a preencher_".
 - **Deixe sua opinião (pesquisa de satisfação):** ver a seção "Opinião com Make" logo abaixo.
-- **Ainda falta antes de publicar:** pôr o endereço do Make no Netlify (ver "Opinião com Make"); a Beatriz criar as contas e mandar os 2 IDs (GA4 e Amplitude); testar com uma foto real de carteirinha; publicar (commit + push); conferir no site publicado que o OCR e o aviso funcionam com os cabeçalhos do Netlify.
+- **Conferido no site publicado (12/12/2026):** OCR (imagem de teste digitada, leu vacina, dose, data e lote), PDF, aviso de estatísticas, opinião, CNES, ViaCEP, IBGE, Nominatim e mapa, todos com os cabeçalhos do Netlify. **Ainda falta:** testar o OCR com uma foto real de carteirinha.
 - **Teste com 50 pessoas:** cabe nos planos grátis (Supabase até 50 mil usuários ativos por mês). O gargalo é o e-mail de confirmação do Supabase sem SMTP próprio (poucos e-mails por hora): configurar um SMTP grátis (por exemplo, Resend) antes de chamar as pessoas, ou pedir que testem no modo de teste.
 
-## Opinião com Make (pronto em 12/12/2026, AINDA NÃO publicado no site)
+## Opinião com Make (no ar no site novo desde 12/12/2026)
 
-**Resumo:** a automação no Make já funciona. O formulário do site só vai mandar opiniões depois de publicar e de pôr o endereço do Make no Netlify.
+**Resumo:** funciona de ponta a ponta no site novo: a opinião enviada pelo site chega à planilha e ao e-mail.
 
 **Como funciona, passo a passo:**
 1. A pessoa clica em **"Deixe sua opinião"** (no menu da foto, no Perfil ou no rodapé da página inicial).
@@ -56,20 +58,15 @@ Nada da carteira de vacinação é enviado. A página de Privacidade explica iss
 - Cada opinião gasta 3 créditos do Make. Mesmo 50 pessoas cabem com folga no plano grátis.
 - A conexão do Gmail pede para entrar de novo na conta Google até **10/06/2027**.
 
-**Teste feito em 12/12/2026:** mandei uma opinião de teste direto para o Make. A linha "Teste da automação (pode apagar)" apareceu na planilha e o histórico do Make mostra os 3 passos com sucesso. Ainda não testado: o envio a partir do site publicado.
+**Teste feito em 12/12/2026:** mandei uma opinião de teste direto para o Make. A linha "Teste da automação (pode apagar)" apareceu na planilha e o histórico do Make mostra os 3 passos com sucesso. Depois, também pelo site novo publicado (12/12/2026, 14:41): sucesso nos 3 passos.
 
-**O que falta para funcionar no site:**
-1. Publicar (juntar `preparacao` no `main`).
-2. No Netlify: **Site configuration → Environment variables → Add a variable**, nome `MAKE_OPINIAO_URL`, valor = endereço do webhook do Make (está no Make, em Webhooks, "Carteira de Vacinação - Opinião (CSAT)"). Esse endereço não vai para o código nem para o GitHub.
-3. Mandar uma opinião pelo site publicado e conferir a linha na planilha e o e-mail.
+**Como está ligado:** no Netlify da conta belizmount, a variável `MAKE_OPINIAO_URL` tem o endereço do webhook do Make (no Make, em Webhooks, "Carteira de Vacinação - Opinião (CSAT)"). Esse endereço não vai para o código nem para o GitHub. Num site sem essa variável (como o antigo), o formulário mostra "O envio de opiniões ainda não está ligado neste site."
 
-Enquanto o passo 2 não for feito, o site mostra "O envio de opiniões ainda não está ligado neste site."
-
-**Limpeza:** uma primeira planilha com o mesmo nome, criada à mão na conta Google principal da Beatriz, ficou sem uso e pode ir para a lixeira. A linha de teste da planilha do Make também pode ser apagada.
+**Limpeza:** uma primeira planilha com o mesmo nome, criada à mão na conta Google principal da Beatriz, ficou sem uso e pode ir para a lixeira. As duas linhas de teste da planilha do Make ("Teste da automação" e "Teste do site novo") também podem ser apagadas.
 
 ## Versão com família (no ar desde 11/12/2026 à noite)
 
-**No ar:** a versão de teste foi juntada à `main` pela PR #1 (https://github.com/bmattosc/carteira-vacinacao/pull/1), commit de junção `1def91a`. Conferido no site: faixa da família, busca global e nenhum erro no console. O site principal tem tudo que está abaixo.
+**No ar:** a versão de teste foi juntada à `main` pela PR #1 (https://github.com/bmattosc/carteira-vacinacao/pull/1), commit de junção `1def91a`. Conferido no site: faixa da família, busca global e nenhum erro no console. Os dois sites (antigo e novo) têm tudo que está abaixo.
 
 **Para voltar à versão anterior, se precisar:** no Netlify, em *Deploys*, abrir o deploy do commit `76b17ac` e clicar em "Publish deploy" (volta na hora, sem mexer no código). Ou, no código, desfazer a junção com `git revert -m 1 1def91a` e enviar para a `main`. Só com o OK da Beatriz.
 
@@ -145,7 +142,7 @@ Enquanto o passo 2 não for feito, o site mostra "O envio de opiniões ainda nã
 | Pack final de ilustrações (arquivos) | Feito: 3 cenas da batalha (defesa, ataque, vitória), 12 microrganismos e 6 objetos de interface transparentes (`Ilustrações/ilustracoes_interface_transparentes/`). Os 12 de `ilustracoes_interface_vacinacao/` têm fundo e vêm cortados; não foram usados |
 | `index.html` (HTML/CSS/JS puro) | Feito e testado à mão (desktop e mobile) |
 | README e repositório no GitHub | Feito: https://github.com/bmattosc/carteira-vacinacao (público) |
-| Deploy no Netlify | Feito: https://carteira-vacinacao-fqdh.netlify.app (público) |
+| Deploy no Netlify | Feito: site novo https://carteira-vacinacao-fenl.netlify.app (conta belizmount, ramo `preparacao`); antigo https://carteira-vacinacao-fqdh.netlify.app (conta principal, ramo `main`, parado na versão de 11/12) |
 | Plano de abertura, contas e preset de teste | Feito: `plano-abertura-onboarding.md` |
 | Telas de abertura e contas no Figma (página `41:4`) | Feito (22 telas); faltam algumas versões de celular |
 | Versão expressiva v2 (abertura, criar conta, boas-vindas) | Feito (8 telas, y=9200 na `41:4`). **Beatriz escolheu a v2**; cores vivas e microrganismos aplicados |
@@ -288,19 +285,21 @@ Button, Icon Button, Badge, Checkbox, Text Field, Select, Menu (+ Menu Option), 
 
 - Pasta: `/Users/beatrizmatos/Documents/carteira-vacinacao/` (`index.html`, `assets/`, `netlify.toml`, `netlify/functions/`, `supabase/`, `README.md`, guias `.md`, este handoff).
 - GitHub: https://github.com/bmattosc/carteira-vacinacao (público, branch `main`). Commits com o e-mail noreply.
-- Netlify: https://carteira-vacinacao-fqdh.netlify.app (produção pública).
+- Netlify: site novo https://carteira-vacinacao-fenl.netlify.app (conta belizmount, publica o `preparacao`); site antigo https://carteira-vacinacao-fqdh.netlify.app (conta principal, publica o `main`; deploys pausados até 21/12/2026).
 - Para testar no preview do app: o servidor Python não lê `Documents` (permissão do macOS), então o teste roda numa cópia temporária.
 
-## Próximos passos
+## Próximos passos (atualizado em 13/12/2026)
 
-1. **Beatriz:** criar a própria conta no site com um e-mail real, confirmar pelo link e registrar uma vacina, para testar o salvamento na nuvem (o envio de e-mail do Supabase é limitado a poucos por hora).
-2. **Beatriz:** testar num iPhone de verdade (abrir o site no Safari, criar conta, foto, agenda .ics).
-3. Leitura automática da foto (OCR): ainda não conectada. Precisa escolher o serviço; nunca salvar sem revisão.
-4. **Beatriz:** testar a versão com família no celular, no site principal. Ainda falta: métricas de uso; telas da família, da busca e dos lembretes no Figma.
-5. Pitch de 30 s e colocar o link no README (o motion já está lá). O README também precisa citar contas, Supabase e o PDF.
-6. Opcional: serviço de e-mail próprio no Supabase (SMTP, ex.: Resend) para uso com mais gente; fotos dos comprovantes no Storage do Supabase (hoje só o nome do arquivo é guardado); apagar `assets/illustrations/computador-painel.png` se não for mais usado; desligar o selo "Powered by Netlify", que cobre a barra inferior no celular.
-7. Figma: ainda faltam telas de Agenda única, menu da conta, nova senha, excluir conta com EXCLUIR e as versões de celular listadas abaixo. O site está à frente do Figma nesses pontos.
-8. Antes de uso real com pessoas de verdade: revisão jurídica da política de privacidade (dados de saúde, LGPD).
+1. **Beatriz:** criar uma conta com e-mail real no site novo, confirmar pelo link e registrar uma vacina, para testar o salvamento na nuvem (o envio de e-mail do Supabase é limitado a poucos por hora).
+2. **Beatriz:** testar a leitura automática com uma foto real de carteirinha.
+3. **Beatriz:** testar num iPhone de verdade (Safari: criar conta, foto, agenda .ics, carteiras da família).
+4. Pitch de 30 s e colocar o link no README (onde está "_link a preencher_").
+5. Antes de chamar as 50 pessoas: serviço de e-mail próprio no Supabase (SMTP grátis, ex.: Resend).
+6. Decidir qual site fica como principal (ver "Site novo no Netlify").
+7. Limpeza: linhas de teste da planilha de opiniões, a primeira planilha sem uso e, se quiser, os eventos de teste no Amplitude. No GA4, o nome da propriedade está "Defaut" e o setor "Artes e entretenimento" (cosmético; muda em Administrador → Detalhes da propriedade).
+8. Figma: faltam telas de família, busca, Agenda única, menu da conta, nova senha, excluir conta com EXCLUIR e várias versões de celular. O site está à frente do Figma nesses pontos.
+9. Opcional: desligar o selo "Powered by Netlify", que cobre a barra inferior no celular; fotos dos comprovantes no Storage do Supabase (hoje só o nome do arquivo é guardado); apagar `assets/illustrations/computador-painel.png` se não for mais usado.
+10. Antes de uso real com pessoas de verdade: revisão jurídica da política de privacidade (dados de saúde, LGPD).
 
 ## Histórico: site atualizado a partir do Figma (10/12/2026)
 - Visão geral: indicadores no topo e 3 atalhos coloridos (Adicionar vacina, Ler carteirinha, Próximos lembretes), como em `15:5`. Saiu o banner "Dados fictícios" e a saudação.

@@ -2,14 +2,14 @@
 
 Uma carteira de vacinação no navegador, para quem já perdeu (ou tem medo de perder) a carteirinha de papel. Você registra as doses, elas aparecem em blocos parecidos com os da carteirinha, cria lembretes com as datas que escolher e guarda as carteiras da família numa conta só. Dá para testar sem cadastro, com dados fictícios, ou criar uma conta e abrir a carteira em qualquer aparelho.
 
-**[Ver online](https://carteira-vacinacao-fqdh.netlify.app)** · [Repositório](https://github.com/bmattosc/carteira-vacinacao) · Projeto do curso Vibe Coding (MVP)
+**[Ver online](https://carteira-vacinacao-fenl.netlify.app)** · [Repositório](https://github.com/bmattosc/carteira-vacinacao) · Projeto do curso Vibe Coding (MVP)
 
 ![Minha carteira](assets/illustrations/carteira-vacinacao.png)
 
 ## Pitch e motion
 
 - **Pitch (30 s):** _link a preencher_
-- **Motion (cerca de 39 s):** https://carteira-vacinacao-fqdh.netlify.app/video.html, também embutido na página inicial. O arquivo é o `video.html`, e o prompt usado está em `prompt-motion.md`. Para gravar sem a barrinha de progresso, abra com `?rec`.
+- **Motion (cerca de 39 s):** https://carteira-vacinacao-fenl.netlify.app/video.html, também embutido na página inicial. O arquivo é o `video.html`, e o prompt usado está em `prompt-motion.md`. Para gravar sem a barrinha de progresso, abra com `?rec`.
 
 ## O problema
 
@@ -55,7 +55,7 @@ A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer qu
 - **Leitura automática da foto:** Tesseract.js (gratuito, código aberto), carregado do unpkg com verificação de integridade (SRI). Roda no navegador, então a imagem não é enviada para nenhum servidor.
 - **PDF da carteira:** gerado no próprio aparelho.
 - **Opinião (CSAT) com Make:** o formulário "Deixe sua opinião" manda a nota de 1 a 5 e o comentário para a função `netlify/functions/opiniao.mjs`, que valida e repassa ao Make. O cenário do Make grava numa planilha do Google e manda um e-mail de aviso. O endereço do Make fica só na variável `MAKE_OPINIAO_URL`.
-- **Estatísticas de uso (Google Analytics 4 e Amplitude):** prontas, só carregam depois do consentimento da pessoa e recebem só o nome da tela e contagens. O Microsoft Clarity foi descartado porque os termos dele proíbem dados de saúde.
+- **Estatísticas de uso (Google Analytics 4 e Amplitude, planos grátis):** ligadas, só carregam depois do consentimento da pessoa ("Pode medir") e recebem só o nome da tela, sem o que vem depois do `#`, e eventos com contagens. No GA4, a métrica otimizada fica desligada. O Microsoft Clarity foi descartado porque os termos dele proíbem dados de saúde.
 - **Segurança:** cabeçalhos no `netlify.toml` (CSP com a lista de endereços permitidos, proteção contra o site ser embutido por outros, HSTS) e limpeza de todos os dados que chegam de fora (arquivo importado, nuvem). Mais detalhes em `seguranca.md`.
 - **Design system no Figma:** as cores, espaçamentos e raios do CSS usam os mesmos nomes das variáveis do Figma (`--color-bg-surface`, `--space-lg`, `--radius-md`…). Ilustrações 3D e avatares próprios em `assets/`.
 - **Responsivo e acessível:** no celular, a barra lateral vira uma barra inferior. Navegação por teclado, foco visível, rótulos nos campos e nos botões de ícone, contraste conferido.
@@ -106,7 +106,7 @@ O que precisa do Netlify (busca do CNES, Google Maps e opinião) funciona com `n
 - Testar com três pessoas que não conhecem o projeto e registrar o resultado.
 - Testar a leitura automática com fotos reais de carteirinhas.
 - Configurar um serviço de e-mail próprio no Supabase para os e-mails de confirmação.
-- Ligar as estatísticas (GA4 e Amplitude) e acompanhar onde as pessoas travam.
+- Acompanhar nas estatísticas (GA4 e Amplitude) e nas opiniões (CSAT) onde as pessoas travam.
 
 ## Autora
 
