@@ -9,7 +9,7 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - O ramo `main` foi atualizado com tudo o que estava em `preparacao`. A versão entregue tem a tag `v1.0` e uma release no GitHub chamada "v1.0 · Projeto final", com o MP4 da demonstração anexado.
 - O "Website" do repositório no GitHub (em About) aponta para o site novo.
 - Pela regra do curso (Módulo 4, slide do Projeto final), o formulário recebe dois links: o da app e o do repositório. Os links do pitch e do motion ficam no README, na tabela "Entrega do projeto final".
-- Falta o link do pitch. Ele está como "_link a preencher_" na tabela e na seção "Pitch e motion". O pitch é o vídeo da Beatriz falando, montado no CapCut com `motion/demonstracao-carteira-vacinacao.mp4` por cima.
+- **Pitch entregue (13/12/2026):** https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing (Google Drive, aberto para quem tem o link). Está na tabela de entrega e na seção "Pitch e motion" do README. É o vídeo da Beatriz falando, montado no CapCut com a abertura e a demonstração.
 - **Abertura do pitch (`intro.html`, 8 s):** é o fundo, no mesmo visual da demonstração, para o vídeo vertical da Beatriz falando. Mostra a pergunta "Onde está a sua carteirinha?", os problemas (no papel, espalhada, difícil de acompanhar) e a frase "reúne tudo em um só lugar". A moldura da direita tem 540×960 px, com o centro em x 1420 e y 540, e fica no mesmo lugar do celular da demonstração: um vídeo 1080×1920 cabe com escala de 50%. Termina no fundo escuro vazio, igual ao primeiro quadro da demonstração. O MP4 está em `motion/abertura-pitch-carteira-vacinacao.mp4`.
 - O MP4 foi gravado com Playwright (Chromium) e convertido com ffmpeg, numa pasta temporária. Para gravar de novo, abra `demo.html?rec` em tela cheia e grave com o QuickTime.
 
@@ -95,7 +95,7 @@ Combinado com a Beatriz: juntar as mudanças e publicar poucas vezes (o plano gr
 - **Estatísticas de uso (GA4 e Amplitude, planos grátis):** ligadas (IDs em `ANALISE` no `index.html`, não são segredos; ver "Site novo no Netlify"). Só carregam depois do "Pode medir" no aviso (LGPD); a escolha muda no Perfil. Nenhum dado de saúde é enviado: só o nome da tela e eventos com contagens (`registro_adicionado`, `registros_da_foto`, `leitura_automatica`, `lembrete_criado`, `conta_criada`, `pdf_baixado`, `foto_perfil`). No GA4, `page_location` vai sem o que vem depois do `#` (o endereço pode ter o nome da vacina). **Clarity descartado em 12/12/2026:** ao criar o projeto com o setor Saúde, ele exige aceitar termos que proíbem dados de saúde (informação médica, dados de saúde do consumidor), e ele grava o endereço completo, que traz o nome da vacina (`#/vacina?n=HPV`). Saiu do código, do aviso, do Perfil, da privacidade, do README e da CSP. Nenhum projeto foi criado no Clarity. A política de privacidade foi atualizada (OCR, foto do perfil e estatísticas).
 - **`netlify.toml`:** a CSP passou a aceitar `'wasm-unsafe-eval'`, `worker-src blob:` e `connect-src` unpkg/data: (OCR) e os domínios do Google e da Amplitude (os do Clarity saíram em 12/12/2026).
 - **Tela Ler carteirinha:** em telas até 1100 px, imagem e registros ficam empilhados (antes apertavam lado a lado).
-- **README reescrito** para a entrega (problema, como funciona, telas, regras, stack, segurança, como rodar). O link do pitch ainda está como "_link a preencher_".
+- **README reescrito** para a entrega (problema, como funciona, telas, regras, stack, segurança, como rodar). O link do pitch foi colocado em 13/12/2026.
 - **Deixe sua opinião (pesquisa de satisfação):** ver a seção "Opinião com Make" logo abaixo.
 - **Conferido no site publicado (12/12/2026):** OCR (imagem de teste digitada, leu vacina, dose, data e lote), PDF, aviso de estatísticas, opinião, CNES, ViaCEP, IBGE, Nominatim e mapa, todos com os cabeçalhos do Netlify. **Ainda falta:** testar o OCR com uma foto real de carteirinha.
 - **Teste com 50 pessoas:** cabe nos planos grátis (Supabase até 50 mil usuários ativos por mês). O gargalo é o e-mail de confirmação do Supabase sem SMTP próprio (poucos e-mails por hora): configurar um SMTP grátis (por exemplo, Resend) antes de chamar as pessoas, ou pedir que testem no modo de teste.
@@ -214,7 +214,7 @@ Nada da carteira de vacinação é enviado. A página de Privacidade explica iss
 | Projeto no Supabase | Feito (11/12/2026), projeto `exgweyoisjiytfmfzpct` |
 | Contas, preset e abertura no `index.html` | Feito e publicado (11/12/2026) |
 | Motion (`video.html`) | Feito em 12/12/2026: cerca de 39 s, 7 cenas, no ar em `/video.html` e embutido na página inicial (seção "Veja o app em 40 segundos", depois dos 3 passos; `video.html?embed` toca quando aparece na tela, pausa ao sair e repete; o `netlify.toml` passou a permitir que só o próprio site embuta páginas dele); prompt em `prompt-motion.md`; GIF em `motion/` (fora do GitHub) |
-| Pitch de 30 s | **Pendente** |
+| Pitch de 30 s | **Entregue** (link no README) |
 
 ## Páginas do Figma
 
@@ -358,7 +358,7 @@ Button, Icon Button, Badge, Checkbox, Text Field, Select, Menu (+ Menu Option), 
 1. **Beatriz:** criar uma conta com e-mail real no site novo, confirmar pelo link e registrar uma vacina, para testar o salvamento na nuvem (o envio de e-mail do Supabase é limitado a poucos por hora).
 2. **Beatriz:** testar a leitura automática com uma foto real de carteirinha.
 3. **Beatriz:** testar num iPhone de verdade (Safari: criar conta, foto, agenda .ics, carteiras da família).
-4. Pitch de 30 s e colocar o link no README (onde está "_link a preencher_").
+4. ~~Pitch de 30 s e colocar o link no README.~~ Feito em 13/12/2026.
 5. Antes de chamar as 50 pessoas: serviço de e-mail próprio no Supabase (SMTP grátis, ex.: Resend).
 6. Decidir qual site fica como principal (ver "Site novo no Netlify").
 7. Limpeza: linhas de teste da planilha de opiniões, a primeira planilha sem uso e, se quiser, os eventos de teste no Amplitude. No GA4, o nome da propriedade está "Defaut" e o setor "Artes e entretenimento" (cosmético; muda em Administrador → Detalhes da propriedade).

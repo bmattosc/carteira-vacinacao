@@ -14,7 +14,7 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 |---|---|
 | App online | https://carteira-vacinacao-fenl.netlify.app |
 | Repositório | https://github.com/bmattosc/carteira-vacinacao |
-| Pitch em vídeo (30 s) | _link a preencher_ |
+| Pitch em vídeo (30 s) | [Assistir no Google Drive](https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing) |
 | Motion da app | https://carteira-vacinacao-fenl.netlify.app/video.html |
 | Automação com o Make | [automacao-make.md](automacao-make.md) |
 | Abertura do pitch (8 s, fundo para o vídeo vertical) | [MP4](motion/abertura-pitch-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/intro.html) |
@@ -22,7 +22,7 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 
 ## Pitch e motion
 
-- **Pitch (30 s):** _link a preencher_
+- **Pitch (30 s):** [https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing](https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing). Mostra o problema, a solução e a demonstração do cadastro de uma vacina.
 - **Demonstração do cadastro manual (27 s):** [vídeo MP4](motion/demonstracao-carteira-vacinacao.mp4) · [versão em HTML](https://carteira-vacinacao-fenl.netlify.app/demo.html). É o próprio site, no formato de celular, sendo usado para cadastrar uma vacina à mão. O arquivo é o `demo.html`; para gravar de novo, abra com `?rec`.
 - **Motion (cerca de 39 s):** https://carteira-vacinacao-fenl.netlify.app/video.html, também embutido na página inicial. O arquivo é o `video.html`, e o prompt usado está em `prompt-motion.md`. Para gravar sem a barrinha de progresso, abra com `?rec`.
 
