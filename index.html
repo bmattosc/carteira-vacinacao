@@ -738,12 +738,11 @@ body.pub main{padding:0}
 .fam-av.c4{background:#14171c;color:#fff}.fam-av.c5{background:#e6e9ee}.fam-av.c6{background:#ff8fc7}.fam-av.c7{background:#ffd23f}
 .fam-av{overflow:hidden}
 .av-pet{position:relative;display:inline-flex;flex:none}
-.av-pet .paw{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#fff;color:#14171c;display:grid;place-items:center;box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(20,23,28,.25)}
+.av-pet .paw{position:absolute;left:-3px;top:-3px;width:16px;height:16px;border-radius:50%;background:#14171c;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(20,23,28,.25)}
 .av-pet .paw svg{width:11px;height:11px;stroke-width:2.2}
 .av-pet.lg .paw{width:20px;height:20px}.av-pet.lg .paw svg{width:13px;height:13px}
-.av-pet.xl .paw{width:28px;height:28px;right:0;bottom:0}.av-pet.xl .paw svg{width:18px;height:18px}
-/* No pet, o lápis de editar a foto sobe para o canto de cima: o de baixo é da patinha. */
-.av-edit .av-pet ~ .av-pen{top:calc(14.64% - 12px)}
+.av-pet.xl .paw{width:28px;height:28px;left:0;top:0}.av-pet.xl .paw svg{width:18px;height:18px}
+.tipo-op{display:inline-flex;align-items:center;gap:8px}
 .fam-av img{width:100%;height:100%;object-fit:cover;display:block}
 .fam-av.ilu{background:transparent}
 .fam-av.ilu img{object-fit:contain}
@@ -2847,7 +2846,7 @@ const tituloCarteira = () => ehEu() ? 'Minha carteira' : 'Carteira de ' + pessoa
 const corPessoa = p => 'c' + (Number.isInteger(p.av?.c) ? p.av.c : Math.max(0, db.pessoas.findIndex(x=>x.id===p.id)) % 4);
 const avMiolo = p => p.av?.t==='foto' ? `<img src="${p.av.d}" alt="">` : p.av?.t==='ilu' ? `<img src="assets/avatares/${p.av.k}.png" alt="">` : esc(initials(nomePessoa(p)));
 const avBase = (p, cls='') => `<span class="fam-av ${p.av?.t==='foto'||p.av?.t==='ilu'?'':corPessoa(p)} ${p.av?.t||''} ${cls}" aria-hidden="true">${avMiolo(p)}</span>`;
-/* Pet: patinha no canto de baixo, à direita, da foto do perfil. */
+/* Pet: selo preto com a patinha branca no canto de cima, à esquerda, da foto do perfil. */
 const avPessoa = (p, cls='') => ehPet(p) ? `<span class="av-pet ${cls}">${avBase(p, cls)}<span class="paw" aria-hidden="true">${icon('paw')}</span></span>` : avBase(p, cls);
 const perfilTipo = () => ehEu() ? 'eu' : ehPet(pessoaAtiva()) ? 'pet' : 'familiar';
 const relTxt = p => p.id==='eu' ? 'Titular da conta' : ehPet(p) ? 'Pet · ' + ESPECIES[p.especie] : p.parentesco;
@@ -2925,8 +2924,8 @@ function pessoaForm(p){
   return `<div class="stack" style="gap:12px">
     ${p ? `<input type="hidden" name="tipo" value="${pet?'pet':'pessoa'}">` : `<div class="field"><span style="font-size:13px;font-weight:500" id="f-tipoLbl">Quem você quer adicionar</span>
       <div class="dose-chips" role="radiogroup" aria-labelledby="f-tipoLbl" style="margin-top:8px">
-        <label><input type="radio" name="tipo" value="pessoa" checked onchange="tipoPessoa(this.form)"><span>${icon('users','sm')}Familiar</span></label>
-        <label><input type="radio" name="tipo" value="pet" onchange="tipoPessoa(this.form)"><span>${icon('paw','sm')}Pet</span></label></div></div>`}
+        <label><input type="radio" name="tipo" value="pessoa" checked onchange="tipoPessoa(this.form)"><span class="tipo-op">${icon('users','sm')}Familiar</span></label>
+        <label><input type="radio" name="tipo" value="pet" onchange="tipoPessoa(this.form)"><span class="tipo-op">${icon('paw','sm')}Pet</span></label></div></div>`}
     <div class="field"><label for="f-nome">Nome</label><input class="input" id="f-nome" name="nome" maxlength="60" value="${esc(v.nome)}" autocomplete="off"><span class="err">Informe um nome.</span></div>
     <div class="field" data-tipo="pessoa" ${pet?'hidden':''}><label for="f-par">Quem é para você</label><select class="input" id="f-par" name="parentesco">${PARENTESCOS.map(x=>`<option ${x===v.parentesco?'selected':''}>${x}</option>`).join('')}</select></div>
     <div class="field" data-tipo="pet" ${pet?'':'hidden'}><label for="f-esp">Espécie</label><select class="input" id="f-esp" name="especie">${Object.entries(ESPECIES).map(([k,t])=>`<option value="${k}" ${k===v.especie?'selected':''}>${t}</option>`).join('')}</select>
