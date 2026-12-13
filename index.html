@@ -737,6 +737,13 @@ body.pub main{padding:0}
 /* Foto do perfil personalizada: iniciais na cor escolhida, ilustração ou foto */
 .fam-av.c4{background:#14171c;color:#fff}.fam-av.c5{background:#e6e9ee}.fam-av.c6{background:#ff8fc7}.fam-av.c7{background:#ffd23f}
 .fam-av{overflow:hidden}
+.av-pet{position:relative;display:inline-flex;flex:none}
+.av-pet .paw{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#fff;color:#14171c;display:grid;place-items:center;box-shadow:0 0 0 1.5px #fff,0 1px 3px rgba(20,23,28,.25)}
+.av-pet .paw svg{width:11px;height:11px;stroke-width:2.2}
+.av-pet.lg .paw{width:20px;height:20px}.av-pet.lg .paw svg{width:13px;height:13px}
+.av-pet.xl .paw{width:28px;height:28px;right:0;bottom:0}.av-pet.xl .paw svg{width:18px;height:18px}
+/* No pet, o lápis de editar a foto sobe para o canto de cima: o de baixo é da patinha. */
+.av-edit .av-pet ~ .av-pen{top:calc(14.64% - 12px)}
 .fam-av img{width:100%;height:100%;object-fit:cover;display:block}
 .fam-av.ilu{background:transparent}
 .fam-av.ilu img{object-fit:contain}
@@ -804,6 +811,7 @@ const ICONS = {
   'bell':'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   'map-pin':'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   'user':'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  'paw':'<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
   'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   'panel-left-close':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>',
   'panel-left-open':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="m14 9 3 3-3 3"/>',
@@ -849,7 +857,7 @@ function hydrateIcons(root=document){ root.querySelectorAll('[data-icon]').forEa
 const ILLU_OK = ['hepatite-b','influenza','febre-amarela','covid','difteria','hpv','meningite','coqueluche','tetano','pneumococo','poliomielite','tuberculose',
   'chikungunya','dengue','febre-tifoide','hepatite-a','herpes-zoster','mpox','raiva','rotavirus','sarampo','varicela','vsr'];
 const normV = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
-function vacEntry(nome){ const n = normV(nome).trim(); return VACINAS.find(v=>normV(v.n)===n) || VACINAS.find(v=>v.a.some(a=>normV(a)===n)); }
+function vacEntry(nome){ const n = normV(nome).trim(), L = catalogo(); return L.find(v=>normV(v.n)===n) || L.find(v=>v.a.some(a=>normV(a)===n)); }
 function diseaseKey(nome){
   const e = vacEntry(nome); if(e) return e.k;
   const n = normV(nome);
@@ -877,7 +885,7 @@ const VIRUS = ['hepatite-b','influenza','febre-amarela','covid','hpv','poliomiel
 const BACT = ['difteria','meningite','coqueluche','tetano','pneumococo','tuberculose','febre-tifoide'];
 const AGENTE = {v:{cor:'purple', t:'Vírus'}, b:{cor:'lime', t:'Bactéria'}, vb:{cor:'orange', t:'Vírus e bactéria'}, x:{cor:'blue', t:'Outra'}};
 function agentOf(nome){
-  const e = vacEntry(nome); if(e && /^(Pentavalente|Hexavalente)$/.test(e.n)) return 'vb';
+  const e = vacEntry(nome); if(e?.ag) return e.ag; if(e && /^(Pentavalente|Hexavalente)$/.test(e.n)) return 'vb';
   const k = diseaseKey(nome); return VIRUS.includes(k) ? 'v' : BACT.includes(k) ? 'b' : 'x';
 }
 const colorOf = nome => AGENTE[agentOf(nome)].cor;
@@ -886,7 +894,7 @@ const colorOf = nome => AGENTE[agentOf(nome)].cor;
 const KEY = 'carteira-vacinacao.v3';
 try { localStorage.removeItem('carteira-vacinacao.v2'); } catch(e){}
 const DOSES = ['1ª dose','2ª dose','3ª dose','Reforço','Dose única','Dose anual','Outra'];
-const DOSE_SETS = {unica:['Dose única','Reforço'], multi:['1ª dose','2ª dose','3ª dose','Reforço'], anual:['Dose anual'], hpv:['Dose única','1ª dose','2ª dose','3ª dose'], covid:['1ª dose','2ª dose','3ª dose','Reforço','Dose anual']};
+const DOSE_SETS = {unica:['Dose única','Reforço'], multi:['1ª dose','2ª dose','3ª dose','Reforço'], anual:['Dose anual'], hpv:['Dose única','1ª dose','2ª dose','3ª dose'], covid:['1ª dose','2ª dose','3ª dose','Reforço','Dose anual'], pet:['1ª dose','2ª dose','3ª dose','Reforço anual']};
 function dosesFor(nome, keep){ const e = vacEntry(nome); const base = e ? DOSE_SETS[e.d] : DOSES.filter(d=>d!=='Outra');
   const out = [...base]; if(keep && !out.includes(keep) && keep!=='Outra') out.push(keep); out.push('Outra'); return out; }
 /* g: 'comum' = mais usadas | 'outra'. k: chave da ilustração (doenca-<k>.png). d: conjunto de nomes de dose.
@@ -926,6 +934,23 @@ const VACINAS = [
   {n:'Mpox', p:'Mpox', k:'mpox', d:'multi', a:['monkeypox','variola dos macacos']}
 ].map(v=>({g:'comum', ...v}));
 VACINAS.filter(v=>['Herpes-zóster','VSR (vírus sincicial respiratório)','Raiva','Chikungunya','Febre tifoide','Mpox'].includes(v.n)).forEach(v=>v.g='outra');
+/* Vacinas de cães e gatos (perfil de pet). Só os nomes que aparecem nas carteirinhas veterinárias, sem dizer quantas doses o animal precisa.
+   g: 'obrig' = obrigatória por lei (antirrábica: leis municipais e estaduais; campanhas do Ministério da Saúde e das prefeituras)
+      'essencial' = vacinas essenciais nas diretrizes da WSAVA (2024). O app não recomenda: a pessoa confirma com o veterinário.
+   ag: agente (cor do bloco), porque as polivalentes não têm ilustração própria. esp: para quais espécies aparece. */
+const VACINAS_PET = [
+  {n:'Antirrábica', p:'Raiva', k:'raiva', d:'pet', a:['raiva','anti rabica','antirabica','vacina da raiva'], esp:['cao','gato'], g:'obrig'},
+  {n:'Polivalente V8', p:'Cinomose, parvovirose, hepatite infecciosa, adenovirose, parainfluenza, coronavirose e leptospirose', k:'', ag:'vb', d:'pet', a:['v8','octupla','multipla'], esp:['cao'], g:'essencial'},
+  {n:'Polivalente V10', p:'As mesmas da V8, com mais tipos de leptospirose', k:'', ag:'vb', d:'pet', a:['v10','decupla'], esp:['cao'], g:'essencial'},
+  {n:'Polivalente V3 (tríplice felina)', p:'Panleucopenia, rinotraqueíte e calicivirose', k:'', ag:'v', d:'pet', a:['v3','triplice felina'], esp:['gato'], g:'essencial'},
+  {n:'Polivalente V4 (quádrupla felina)', p:'As da V3 e clamidiose', k:'', ag:'vb', d:'pet', a:['v4','quadrupla felina'], esp:['gato'], g:'essencial'},
+  {n:'Polivalente V5 (quíntupla felina)', p:'As da V4 e leucemia felina (FeLV)', k:'', ag:'vb', d:'pet', a:['v5','quintupla felina','felv'], esp:['gato'], g:'essencial'}
+];
+const ESPECIES = {cao:'Cão', gato:'Gato'};
+/* Catálogo da carteira aberta: o de pessoas ou o da espécie do pet. */
+const ehPet = p => p?.tipo==='pet';
+const catalogo = () => { const p = typeof db!=='undefined' && db?.pessoas ? pessoaAtiva() : null;
+  return ehPet(p) ? VACINAS_PET.filter(v => v.esp.includes(p.especie)) : VACINAS; };
 const CATALOGO = VACINAS.map(v=>v.n);
 const uid = () => Math.random().toString(36).slice(2,10);
 /* Limpa os dados que chegam de fora (arquivo importado, nuvem ou cópia do aparelho): só os campos
@@ -974,7 +999,9 @@ function cleanPessoas(list){
     const id = okPid(x.id);
     if(id==='eu'){ out[0].nasc = okDate(x.nasc); const av = okAv(x.av); if(av) out[0].av = av; return; }
     if(seen.has(id) || out.length >= MAX_PESSOAS || !okTxt(x.nome,60).trim()) return; seen.add(id);
-    const p = {id, nome: okTxt(x.nome, 60).trim(), parentesco: PARENTESCOS.includes(x.parentesco) ? x.parentesco : 'Outra pessoa', nasc: okDate(x.nasc)};
+    const pet = x.tipo==='pet' && ESPECIES[x.especie];
+    const p = pet ? {id, nome: okTxt(x.nome, 60).trim(), tipo:'pet', especie:x.especie, parentesco:'', nasc: okDate(x.nasc)}
+      : {id, nome: okTxt(x.nome, 60).trim(), parentesco: PARENTESCOS.includes(x.parentesco) ? x.parentesco : 'Outra pessoa', nasc: okDate(x.nasc)};
     const av = okAv(x.av); if(av) p.av = av;
     out.push(p); });
   return out;
@@ -1057,6 +1084,7 @@ const ehEu = () => (db.ui.ativa||'eu')==='eu';
 function trocarPessoa(id, quiet){
   if(!db.pessoas.some(x=>x.id===id) || id===db.ui.ativa) return;
   const full = fullData(); db.ui.ativa = id; splitData(cleanData(full)); save(); render();
+  rastrear('carteira_trocada', {para: id==='eu' ? 'eu' : ehPet(pessoaAtiva()) ? 'pet' : 'familiar'});
   if(!quiet) toast(id==='eu' ? 'Você está vendo a sua carteira.' : `Você está vendo a carteira de ${pessoaAtiva().nome}.`);
 }
 setDb(loadLocal(KEY, seed));
@@ -1126,7 +1154,8 @@ function merge3(base, local, remote){
 let syncing = null;
 /* Busca a nuvem, junta com o aparelho e grava. Usa a data da última gravação como trava:
    se outro aparelho gravou no meio do caminho, junta de novo em vez de passar por cima. */
-function syncCloud(){ if(!syncing) syncing = doSync().finally(() => { syncing = null; }); return syncing; }
+function syncCloud(){ if(!syncing) syncing = doSync().finally(() => { syncing = null;
+  if(syncState==='error' && !syncErroMedido){ syncErroMedido = true; rastrear('salvar_nuvem_erro'); } }); return syncing; }
 async function doSync(){
   if(!sess || !sb) return;
   const id = sess.user.id, key = curKey(), bkey = baseKey(); setSync('saving');
@@ -1163,6 +1192,7 @@ async function doSync(){
   setSync('error');
 }
 const pushCloud = syncCloud;
+let syncErroMedido = false;
 window.addEventListener('online', () => { if(sess) syncCloud(); });
 /* Ao voltar para o site (outra aba ou app), traz o que mudou em outros aparelhos. */
 document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && sess) syncCloud(); });
@@ -1382,7 +1412,7 @@ document.addEventListener('keydown', e => { if(e.key==='Escape'){ closeMenu(); c
 const norm = t => (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[()\-]/g,' ').replace(/\s+/g,' ').trim();
 function vacMatches(q){
   const nq = norm(q), mine = [...new Set(db.records.map(r=>r.vacina))];
-  const pool = [...mine.filter(m=>!vacEntry(m)).map(n=>({n,a:[],p:'',g:'comum'})), ...VACINAS];
+  const pool = [...mine.filter(m=>!vacEntry(m)).map(n=>({n,a:[],p:'',g:'comum'})), ...catalogo()];
   const out = [];
   pool.forEach(v => {
     const nn = norm(v.n); let sc = -1, via = '';
@@ -1415,13 +1445,13 @@ function openVacPicker(btn){
   if(!mobile){ const r = btn.getBoundingClientRect(); pop.style.left = (scrollX + r.left)+'px'; pop.style.top = (scrollY + r.bottom + 6)+'px'; pop.style.width = Math.max(r.width, 360)+'px'; }
   const q = pop.querySelector('.vp-q'), list = pop.querySelector('.vp-list');
   let items = [], act = -1;
-  const GROUPS = {mine:'Na sua carteira', comum:'Mais usadas', outra:'Outras vacinas'};
+  const GROUPS = {mine:'Na carteira', comum:'Mais usadas', outra:'Outras vacinas', obrig:'Obrigatória por lei', essencial:'Essenciais (confirme com o veterinário)'};
   const paint = () => { list.querySelectorAll('[role=option]').forEach((li,i)=>li.setAttribute('aria-selected', i===act));
     if(act>=0){ q.setAttribute('aria-activedescendant','vpo'+act); list.querySelector('#vpo'+act)?.scrollIntoView({block:'nearest'}); } else q.removeAttribute('aria-activedescendant'); };
   const draw = () => {
     const t = q.value.trim(), m = vacMatches(t);
     items = []; let html = '', last = '';
-    const ordered = t ? m : ['mine','comum','outra'].flatMap(g=>m.filter(x=>x.g===g));
+    const ordered = t ? m : ['mine','obrig','essencial','comum','outra'].flatMap(g=>m.filter(x=>x.g===g));
     ordered.forEach(x => { if(!t && x.g!==last){ html += `<li class="vp-g" role="presentation">${GROUPS[x.g]}</li>`; last = x.g; }
       const i = items.push(x.n)-1; const sub = x.via ? 'Também chamada de “'+esc(x.via)+'”' : x.p ? 'Protege contra: '+esc(x.p) : (x.own ? 'Na sua carteira' : '');
       html += `<li role="option" id="vpo${i}" aria-selected="false" class="${hidden.value===x.n?'cur':''}"><span class="av">${dIllu(x.n)}</span><span class="vp-t">${esc(x.n)}<small>${sub}</small></span>${hidden.value===x.n?icon('check','sm'):''}</li>`; });
@@ -1492,7 +1522,7 @@ function gsResults(q){
     /* Outras pessoas da família */
     const f = fullData(), outras = [];
     db.pessoas.filter(p=>p.id!==db.ui.ativa).forEach(p => {
-      if(hit(nomePessoa(p)+' '+(p.parentesco||''))) outras.push({_s:score(nomePessoa(p)), t:p.id==='eu'?'Minha carteira':'Carteira de '+p.nome, s:p.id==='eu'?'Você':p.parentesco, i:'users', run:()=>{ trocarPessoa(p.id,true); go('#/carteira'); }});
+      if(hit(nomePessoa(p)+' '+(p.parentesco||''))) outras.push({_s:score(nomePessoa(p)), t:p.id==='eu'?'Minha carteira':'Carteira de '+p.nome, s:p.id==='eu'?'Você':relTxt(p), i:ehPet(p)?'paw':'users', run:()=>{ trocarPessoa(p.id,true); go('#/carteira'); }});
       [...new Set(f.records.filter(r=>r.pessoa===p.id).map(r=>r.vacina))].filter(n=>hit(vacTxt(n))).forEach(n =>
         outras.push({_s:score(n)+.5, t:n, s:p.id==='eu'?'Na sua carteira':'Na carteira de '+p.nome, img:diseaseKey(n), run:()=>{ trocarPessoa(p.id,true); go('#/vacina?n='+encodeURIComponent(n)); }}));
     });
@@ -1696,6 +1726,12 @@ const pwField = (id, label, ph, hint, auto) => `<div class="field"><label for="$
   ${hint?`<span class="hint" id="${id}-h">${hint}</span>`:''}<span class="err" id="${id}-e"></span></div>`;
 const authNotice = () => `<div class="alert warn" id="authMsg" role="alert" tabindex="-1" hidden style="margin:0">${icon('alert-triangle')}<p><strong>Contas ainda não conectadas</strong>Por enquanto nenhuma conta é criada e nada do que você digitou foi guardado. Você pode experimentar a carteira com dados de teste.</p></div>`;
 const authFail = msg => { const m = document.getElementById('authMsg'); m.innerHTML = `${icon('alert-triangle')}<p><strong>Não deu certo</strong>${esc(msg)}</p>`; m.hidden = false; m.focus(); };
+/* Motivo do erro, para as estatísticas: só a categoria, nunca o e-mail ou a mensagem. */
+function authMotivo(e){
+  const t = String(e?.message || e || '');
+  return /Invalid login credentials/i.test(t) ? 'credenciais' : /Email not confirmed/i.test(t) ? 'email_nao_confirmado' : /already registered|already exists/i.test(t) ? 'ja_existe'
+    : /password/i.test(t) && /(weak|short|least|should)/i.test(t) ? 'senha_fraca' : /rate limit|security purposes|too many/i.test(t) ? 'muitas_tentativas' : /fetch|network|Load failed/i.test(t) ? 'sem_conexao' : 'outro';
+}
 function authErr(e){
   const t = String(e?.message || e || '');
   if(/Invalid login credentials/i.test(t)) return 'E-mail ou senha incorretos.';
@@ -1743,7 +1779,8 @@ async function forgotPw(){
   const f = document.getElementById('authForm'), email = f.email.value.trim(), fd = f.email.closest('.field');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fd.classList.add('invalid'); fd.querySelector('.err').textContent = 'Digite o seu e-mail acima para receber o link.'; f.email.focus(); return; }
   try { await sbClient(); const { error } = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname + '?nova=1'}); if(error) throw error; }
-  catch(e){ authFail(authErr(e)); return; }
+  catch(e){ rastrear('recuperacao_senha_erro', {motivo: authMotivo(e)}); authFail(authErr(e)); return; }
+  rastrear('recuperacao_senha_pedida', {origem:'entrar'});
   document.querySelector('.auth-card').innerHTML = sentCard('envelope-enviado', 'Confira o seu e-mail', `Se houver uma conta com ${esc(email)}, enviamos um link para criar uma senha nova. Abra o link neste aparelho.`, `<a class="btn" style="margin-top:12px" href="#/entrar" onclick="render()">Voltar para entrar</a>`);
 }
 /* Mesma regra configurada no Supabase: pelo menos 8 caracteres, com letras e números. */
@@ -1763,8 +1800,8 @@ function mountNovaSenha(){
   const f = document.getElementById('pwForm'); if(!f) return;
   f.onsubmit = async e => { e.preventDefault(); const pw = f.senha.value, fd = f.senha.closest('.field');
     const fraca = pwWeak(pw); fd.classList.toggle('invalid', !!fraca); if(fraca){ fd.querySelector('.err').textContent = fraca; f.senha.focus(); return; }
-    const { error } = await sb.auth.updateUser({password:pw}); if(error){ authFail(authErr(error)); return; }
-    toast('Senha nova salva.'); go('#/visao-geral'); };
+    const { error } = await sb.auth.updateUser({password:pw}); if(error){ rastrear('senha_nova_erro', {motivo: authMotivo(error)}); authFail(authErr(error)); return; }
+    rastrear('senha_redefinida'); toast('Senha nova salva.'); go('#/visao-geral'); };
 }
 function mountAuth(){
   const f = document.getElementById('authForm'); if(!f) return;
@@ -1794,8 +1831,9 @@ function mountAuth(){
           `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-email="${esc(email)}" onclick="resendConfirm(this.dataset.email)">Enviar de novo</button><a class="btn ghost" href="#/entrar">Já confirmei, entrar</a></div>`);
       } else {
         const { error } = await sb.auth.signInWithPassword({email, password:pw}); if(error) throw error;
+        rastrear('login_feito');
       }
-    } catch(e){ authFail(authErr(e)); f.senha.value = ''; }
+    } catch(e){ rastrear(signup ? 'cadastro_erro' : 'login_erro', {motivo: authMotivo(e)}); authFail(authErr(e)); f.senha.value = ''; }
     finally { if(document.body.contains(btn)){ btn.disabled = false; btn.textContent = label; } }
   };
 }
@@ -2113,7 +2151,7 @@ pages['adicionar'] = () => {
       <hr class="div">
       <h2>Informações opcionais</h2><p class="muted" style="margin:2px 0 16px">Ajudam a encontrar e comprovar o registro depois.</p>
       <div class="form-grid">
-        <div class="field"><label for="f-uni">Unidade de saúde</label><input class="input" id="f-uni" name="unidade" value="${esc(v.unidade)}" placeholder="Ex.: UBS Centro"></div>
+        <div class="field"><label for="f-uni">${ehPet(pessoaAtiva())?'Clínica ou local':'Unidade de saúde'}</label><input class="input" id="f-uni" name="unidade" value="${esc(v.unidade)}" placeholder="${ehPet(pessoaAtiva())?'Ex.: Clínica Veterinária Centro':'Ex.: UBS Centro'}"></div>
         <div class="field"><label for="f-fab">Fabricante</label><input class="input" id="f-fab" name="fabricante" value="${esc(v.fabricante)}" placeholder="Ex.: Butantan"></div>
         <div class="field"><label for="f-lote">Lote</label><input class="input" id="f-lote" name="lote" value="${esc(v.lote)}" placeholder="Ex.: AB1234"></div>
         <div class="field"><label for="f-obs">Observações</label><input class="input" id="f-obs" name="obs" value="${esc(v.obs)}" placeholder="Ex.: aplicada em campanha"></div>
@@ -2131,6 +2169,7 @@ pages['adicionar'] = () => {
     </form>
     <aside class="stack">
       <div class="alert" style="margin:0">${icon('info')}<p><strong>Antes de salvar</strong>Você verá um resumo para confirmar. Nada é salvo sem a sua confirmação.</p></div>
+      ${ehPet(pessoaAtiva()) ? `<div class="alert" style="margin:0">${icon('paw')}<p><strong>Vacinas de ${ESPECIES[pessoaAtiva().especie].toLowerCase()==='cão'?'cães':'gatos'}</strong>A antirrábica é obrigatória por lei (leis municipais e estaduais). As polivalentes são as essenciais nas diretrizes veterinárias da WSAVA. O app não diz quais vacinas o seu pet precisa nem quando: confirme com o veterinário.</p></div>` : ''}
       <details class="card help"><summary>${icon('help','sm')}Como ler a carteirinha de papel</summary>
         <ul class="small">
           <li><b>Vacina:</b> o nome ou a sigla fica no carimbo ou na etiqueta, como “HB” (hepatite B) ou “SCR” (tríplice viral).</li>
@@ -2199,7 +2238,8 @@ function mountAdicionar(){
     const mark = (name, bad) => { const fld = f.querySelector(`[data-field=${name}]`); fld.classList.toggle('invalid', bad); if(bad && ok){ fld.querySelector('button.vp-btn,input:not([type=hidden]),select')?.focus(); } if(bad) ok = false; };
     mark('vacina', !d.vacina); mark('data', !d.data || (fut ? d.data < today() : d.data > today())); mark('dose', !d.dose);
     if(comProx) mark('pdata', !pdata || pdata < today());
-    if(!ok) return;
+    if(!ok){ const campos = [...f.querySelectorAll('[data-field].invalid')].map(x=>x.dataset.field);
+      rastrear('vacina_erro', {motivo:'campos_obrigatorios', campos: campos.join(','), modo: fut?'futuro':'tomada', perfil: perfilTipo()}); return; }
     const lemb = (dose, data) => ({id:uid(), titulo:`Tomar ${dose==='Outra'?'a próxima dose':dose} de ${d.vacina}`, data, vacina:d.vacina, dose:dose==='Outra'?'':dose, obs:'', done:false});
     if(fut){
       dialog(`${illu('lembrete-sino')}<h2>Criar lembrete</h2><p class="lead" style="font-size:15px">${esc(d.vacina)} entra na carteira com a dose planejada. Quando tomar, é só registrar a dose pelo lembrete.</p>
@@ -2207,6 +2247,7 @@ function mountAdicionar(){
         <p class="xs muted" style="margin:12px 0 0">A data é a que você escolheu. O app não calcula datas nem diz quais vacinas tomar.</p>
         <div class="actions"><button class="btn" data-close>Voltar e editar</button><button class="btn primary" id="okRem" autofocus>${icon('bell','sm')}Criar lembrete</button></div>`,
         ov => ov.querySelector('#okRem').onclick = () => { db.reminders.push(lemb(d.dose, d.data)); save(); formDirty = false; closeDialog();
+          rastrear('lembrete_criado', {origem:'adicionar_vacina', perfil: perfilTipo()});
           toast(`Lembrete criado para ${fmt(d.data)}.`); go('#/carteira?hl='+encodeURIComponent(d.vacina)); });
       return;
     }
@@ -2221,7 +2262,9 @@ function mountAdicionar(){
       ov => {
         const doSave = () => {
           if(rec){ Object.assign(rec, d, {comprovante:comp}); if(rec.status==='conferir') rec.status='registrado'; }
-          else { db.records.push({id:uid(), ...d, comprovante:comp, origem:'digitado', status:'registrado', criadoEm:Date.now()}); rastrear('registro_adicionado', {origem:'digitado'}); }
+          else { db.records.push({id:uid(), ...d, comprovante:comp, origem:'digitado', status:'registrado', criadoEm:Date.now()});
+            rastrear('vacina_adicionada', {origem:'digitado', perfil: perfilTipo(), do_catalogo: !!vacEntry(d.vacina), dose_repetida: !!dup, com_lembrete: comProx, com_comprovante: !!comp, de_lembrete: !!remId}); }
+          if(rec) rastrear('vacina_editada', {perfil: perfilTipo()});
           if(comProx) db.reminders.push(lemb(pdose, pdata));
           /* Veio de um lembrete ("Registrar dose"): o lembrete fica como concluído. */
           const rm = remId && db.reminders.find(x=>x.id===remId); if(rm && !rm.done){ rm.done = true; rm.doneAt = today(); }
@@ -2385,20 +2428,20 @@ async function lerFotoOCR(){
         const el = document.getElementById('ocrSt'); if(el) el.textContent = foto.ocr.msg; } });
     const { data } = await worker.recognize(img);
     if(foto.img!==img) return;   // a pessoa trocou ou removeu a imagem no meio
-    const sugs = ocrSugestoes(data.text || '');
+    const sugs = ocrSugestoes(data.text || '').map(x => ({...x, orig:{vacina:x.vacina, data:x.data, dose:x.dose, lote:x.lote}}));
     const intocado = foto.sugs.length===1 && !foto.sugs[0].vacina && !foto.sugs[0].data && !foto.sugs[0].lote;
     if(sugs.length) foto.sugs = intocado ? sugs : [...foto.sugs, ...sugs];
-    foto.ocr = {st:'ok', texto:(data.text||'').trim(), n:sugs.length}; rastrear('leitura_automatica', {sugeridos: sugs.length});
+    foto.ocr = {st:'ok', texto:(data.text||'').trim(), n:sugs.length}; rastrear('leitura_automatica', {sugeridos: sugs.length, achou_texto: !!(data.text||'').trim(), perfil: perfilTipo()});
     render();
   } catch(e){
-    if(foto.img===img){ foto.ocr = {st:'erro', msg: navigator.onLine ? '' : 'sem internet'}; ocrPinta(); }
+    if(foto.img===img){ foto.ocr = {st:'erro', msg: navigator.onLine ? '' : 'sem internet'}; ocrPinta(); rastrear('leitura_automatica_erro', {motivo: navigator.onLine ? 'falha' : 'sem_conexao'}); }
   } finally { worker?.terminate(); }
 }
 /* Procura, linha a linha, nomes de vacinas do catálogo, datas (dd/mm/aaaa) e lotes.
    Data ou lote numa linha sem vacina vão para a vacina da linha anterior. */
 function ocrSugestoes(texto){
   const termos = [];
-  VACINAS.forEach(v => [v.n, v.n.replace(/\s*\(.*\)/,''), (v.n.match(/\((.*)\)/)||[])[1]||'', ...v.a].forEach((t,i) => { const n = norm(t).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); if(n.length>=3) termos.push({n, v:v.n, nome: i<3}); }));
+  catalogo().forEach(v => [v.n, v.n.replace(/\s*\(.*\)/,''), (v.n.match(/\((.*)\)/)||[])[1]||'', ...v.a].forEach((t,i) => { const n = norm(t).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); if(n.length>=3) termos.push({n, v:v.n, nome: i<3}); }));
   termos.sort((a,b) => b.n.length - a.n.length || b.nome - a.nome);   // empate: o nome da vacina ganha do apelido
   const out = []; let ult = null;
   texto.split(/\n+/).forEach(linha => {
@@ -2496,7 +2539,14 @@ function mountFoto(){
       ov => ov.querySelector('#okFoto').onclick = () => {
         on.forEach(s => db.records.push({id:uid(), vacina:s.vacina.trim(), dose:s.dose, data:s.data, lote:s.lote.trim(), unidade:'', fabricante:'', obs:s.data?'':'Data ilegível na foto',
           origem:'foto', status:s.data?'registrado':'conferir', comprovante:foto.nome, criadoEm:Date.now()}));
-        rastrear('registros_da_foto', {quantidade: on.length, leitura_automatica: !!foto.ocr?.n});
+        rastrear('registros_da_foto', {quantidade: on.length, leitura_automatica: !!foto.ocr?.n, perfil: perfilTipo()});
+        /* Acerto da leitura: compara o que o OCR sugeriu com o que a pessoa salvou. Só contagens, sem os valores. */
+        if(foto.ocr?.n){ const lidos = foto.sugs.filter(x=>x.orig), salvos = lidos.filter(x=>x.on), C = ['vacina','data','dose','lote'];
+          const mudou = (x,k) => String(x[k]||'').trim() !== String(x.orig[k]||'').trim();
+          const corr = Object.fromEntries(C.map(k => ['corrigiu_'+k, salvos.filter(x=>mudou(x,k)).length]));
+          const certos = salvos.filter(x => C.every(k=>!mudou(x,k))).length;
+          rastrear('ocr_resultado', {sugeridos: foto.ocr.n, salvos_sem_mudar: certos, salvos_corrigidos: salvos.length - certos, descartados: foto.ocr.n - salvos.length,
+            adicionados_a_mao: on.length - salvos.length, acerto_pct: Math.round(100*certos/foto.ocr.n), ...corr}); }
         save(); closeDialog(); const n = on.length; resetFoto(true); toast(`${n} ${n===1?'registro salvo':'registros salvos'} na carteira.`); go('#/carteira?hl='+encodeURIComponent(on[0].vacina.trim()));
       });
   };
@@ -2796,7 +2846,11 @@ const slugNome = n => normV(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') |
 const tituloCarteira = () => ehEu() ? 'Minha carteira' : 'Carteira de ' + pessoaAtiva().nome;
 const corPessoa = p => 'c' + (Number.isInteger(p.av?.c) ? p.av.c : Math.max(0, db.pessoas.findIndex(x=>x.id===p.id)) % 4);
 const avMiolo = p => p.av?.t==='foto' ? `<img src="${p.av.d}" alt="">` : p.av?.t==='ilu' ? `<img src="assets/avatares/${p.av.k}.png" alt="">` : esc(initials(nomePessoa(p)));
-const avPessoa = (p, cls='') => `<span class="fam-av ${p.av?.t==='foto'||p.av?.t==='ilu'?'':corPessoa(p)} ${p.av?.t||''} ${cls}" aria-hidden="true">${avMiolo(p)}</span>`;
+const avBase = (p, cls='') => `<span class="fam-av ${p.av?.t==='foto'||p.av?.t==='ilu'?'':corPessoa(p)} ${p.av?.t||''} ${cls}" aria-hidden="true">${avMiolo(p)}</span>`;
+/* Pet: patinha no canto de baixo, à direita, da foto do perfil. */
+const avPessoa = (p, cls='') => ehPet(p) ? `<span class="av-pet ${cls}">${avBase(p, cls)}<span class="paw" aria-hidden="true">${icon('paw')}</span></span>` : avBase(p, cls);
+const perfilTipo = () => ehEu() ? 'eu' : ehPet(pessoaAtiva()) ? 'pet' : 'familiar';
+const relTxt = p => p.id==='eu' ? 'Titular da conta' : ehPet(p) ? 'Pet · ' + ESPECIES[p.especie] : p.parentesco;
 const avBotao = (p, cls='lg') => `<button type="button" class="av-edit" onclick="editarAvatar('${p.id}')" aria-label="Personalizar a foto ${p.id==='eu'?'do seu perfil':'de '+esc(p.nome)}">${avPessoa(p, cls)}<span class="av-pen">${icon('pencil','sm')}</span></button>`;
 const eu = () => db.pessoas.find(x=>x.id==='eu') || {id:'eu'};
 
@@ -2814,7 +2868,7 @@ function desenharAv(){
   const prev = {...p, av: r.t==='foto' ? (r.d ? {t:'foto', d:r.d} : {t:'cor', c:r.c}) : {t:r.t, c:r.c, k:r.k}};
   box.innerHTML = `
     <div class="av-prev">${avPessoa(prev,'xl')}</div>
-    <div class="tabs seg" role="tablist" aria-label="Tipo de foto" style="justify-self:center">${[['cor','Iniciais'],['ilu','Avatar'],['foto','Foto']].map(([t,l]) =>
+    <div class="tabs seg" role="tablist" aria-label="Tipo de foto" style="justify-self:center">${[['cor','Iniciais'],['ilu','Avatar'],['foto','Foto']].filter(([t]) => !(t==='ilu' && ehPet(p))).map(([t,l]) =>
       `<button type="button" class="tab ${r.t===t?'active':''}" role="tab" aria-selected="${r.t===t}" onclick="avSet({t:'${t}'})">${l}</button>`).join('')}</div>
     ${r.t==='cor' ? `<div><p class="lbl">Cor do fundo</p><div class="av-cores">${AV_CORES.map((n,i) =>
       `<button type="button" class="fam-av c${i}" aria-label="${n}" aria-pressed="${r.c===i}" onclick="avSet({c:${i}})">${r.c===i?icon('check','sm'):''}</button>`).join('')}</div></div>` : ''}
@@ -2867,29 +2921,37 @@ function famBar(){
 const famNote = () => db.pessoas.length < 2 ? '' : `<p class="fam-note">${avPessoa(pessoaAtiva())}<span>Registrando na carteira de <strong>${ehEu()?'você':esc(pessoaAtiva().nome)}</strong></span></p>`;
 const contaPessoa = id => { const f = fullData(); return {doses: f.records.filter(r=>r.pessoa===id).length, lembr: f.reminders.filter(r=>r.pessoa===id && !r.done).length}; };
 function pessoaForm(p){
-  const v = p || {nome:'', parentesco:'Filha', nasc:''};
+  const v = p || {nome:'', parentesco:'Filha', nasc:''}, pet = ehPet(v);
   return `<div class="stack" style="gap:12px">
+    ${p ? `<input type="hidden" name="tipo" value="${pet?'pet':'pessoa'}">` : `<div class="field"><span style="font-size:13px;font-weight:500" id="f-tipoLbl">Quem você quer adicionar</span>
+      <div class="dose-chips" role="radiogroup" aria-labelledby="f-tipoLbl" style="margin-top:8px">
+        <label><input type="radio" name="tipo" value="pessoa" checked onchange="tipoPessoa(this.form)"><span>${icon('users','sm')}Familiar</span></label>
+        <label><input type="radio" name="tipo" value="pet" onchange="tipoPessoa(this.form)"><span>${icon('paw','sm')}Pet</span></label></div></div>`}
     <div class="field"><label for="f-nome">Nome</label><input class="input" id="f-nome" name="nome" maxlength="60" value="${esc(v.nome)}" autocomplete="off"><span class="err">Informe um nome.</span></div>
-    <div class="field"><label for="f-par">Quem é para você</label><select class="input" id="f-par" name="parentesco">${PARENTESCOS.map(x=>`<option ${x===v.parentesco?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="field" data-tipo="pessoa" ${pet?'hidden':''}><label for="f-par">Quem é para você</label><select class="input" id="f-par" name="parentesco">${PARENTESCOS.map(x=>`<option ${x===v.parentesco?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div class="field" data-tipo="pet" ${pet?'':'hidden'}><label for="f-esp">Espécie</label><select class="input" id="f-esp" name="especie">${Object.entries(ESPECIES).map(([k,t])=>`<option value="${k}" ${k===v.especie?'selected':''}>${t}</option>`).join('')}</select>
+      <span class="hint">Por enquanto, a carteira de pets tem as vacinas de cães e gatos.</span></div>
     <div class="field"><label for="f-nasc">Data de nascimento <span class="muted">(opcional)</span></label><input class="input" type="date" id="f-nasc" name="nasc" value="${esc(v.nasc)}" max="${today()}"></div></div>`;
 }
+function tipoPessoa(f){ const pet = f.querySelector('input[name=tipo]:checked')?.value==='pet';
+  f.querySelectorAll('[data-tipo]').forEach(el => el.hidden = (el.dataset.tipo==='pet') !== pet); }
 pages['familia'] = () => {
   const P = db.pessoas, cheio = P.length >= MAX_PESSOAS;
   return `
-  <div class="page-head"><div><h1>Carteiras da família</h1><p class="lead">Guarde também as vacinas de quem você cuida, como filhos ou pais. Elas não precisam ter conta: tudo fica na sua.</p></div></div>
+  <div class="page-head"><div><h1>Carteiras da família</h1><p class="lead">Guarde também as vacinas de quem você cuida, como filhos, pais ou o seu cão e o seu gato. Eles não precisam ter conta: tudo fica na sua.</p></div></div>
   <div class="grid-2">
     <section class="fam-list" aria-label="Pessoas">
       ${P.map(p => { const c = contaPessoa(p.id), id = idadeTxt(p.nasc);
         return `<div class="card fam-item">${avBotao(p)}
           <div class="body"><h3>${p.id==='eu'?esc(userName())+' <span class="badge">Você</span>':esc(p.nome)}</h3>
-            <p class="small muted" style="margin:2px 0 0">${[p.id==='eu'?'Titular da conta':p.parentesco, id].filter(Boolean).map(esc).join(' · ')}</p>
+            <p class="small muted" style="margin:2px 0 0">${[relTxt(p), id].filter(Boolean).map(esc).join(' · ')}</p>
             <p class="xs muted" style="margin:4px 0 0">${c.doses} ${c.doses===1?'dose registrada':'doses registradas'} · ${c.lembr} ${c.lembr===1?'lembrete pendente':'lembretes pendentes'}</p></div>
           <div class="row">${p.id===db.ui.ativa?'<span class="badge accent">Aberta agora</span>':`<button class="btn sm primary" onclick="trocarPessoa('${p.id}',true);go('#/carteira')">Abrir carteira</button>`}
             ${p.id==='eu'?'':`<button class="btn sm" onclick="editarPessoa('${p.id}')">${icon('pencil','sm')}Editar</button><button class="btn sm" aria-label="Remover ${esc(p.nome)}" onclick="removerPessoa('${p.id}')">${icon('trash','sm')}</button>`}</div></div>`; }).join('')}
     </section>
     <aside class="stack">
-      <form class="card" id="pessoaForm" novalidate><h2>Adicionar pessoa</h2>
-        ${cheio ? `<p class="muted">Você chegou ao limite de ${MAX_PESSOAS} pessoas nesta conta.</p>` : `<p class="muted" style="margin:2px 0 16px">Ela ganha uma carteira própria, com vacinas e lembretes separados.</p>
+      <form class="card" id="pessoaForm" novalidate><h2>Adicionar familiar ou pet</h2>
+        ${cheio ? `<p class="muted">Você chegou ao limite de ${MAX_PESSOAS} pessoas nesta conta.</p>` : `<p class="muted" style="margin:2px 0 16px">Cada um ganha uma carteira própria, com vacinas e lembretes separados.</p>
         ${pessoaForm()}<button class="btn primary" type="submit" style="margin-top:16px">${icon('plus','sm')}Adicionar</button>`}</form>
       <div class="alert">${icon('info')}<p><strong>Dados de outras pessoas</strong>Registre só quem você cuida e com o consentimento da pessoa ou de quem é responsável por ela. ${sess?'Só você, com o seu login, vê essas carteiras.':'No modo de teste, tudo fica só neste navegador.'}</p></div>
     </aside>
@@ -2898,13 +2960,16 @@ pages['familia'] = () => {
 function lerPessoa(f){
   const nome = f.nome.value.trim(); f.nome.closest('.field').classList.toggle('invalid', !nome);
   if(!nome){ f.nome.focus(); return null; }
-  return {nome: nome.slice(0,60), parentesco: f.parentesco.value, nasc: okDate(f.nasc.value)};
+  const pet = (f.querySelector('input[name=tipo]:checked') || f.tipo)?.value==='pet';
+  return pet ? {nome: nome.slice(0,60), tipo:'pet', especie: ESPECIES[f.especie.value] ? f.especie.value : 'cao', parentesco:'', nasc: okDate(f.nasc.value)}
+    : {nome: nome.slice(0,60), parentesco: f.parentesco.value, nasc: okDate(f.nasc.value)};
 }
 function mountFamilia(){
   const f = document.getElementById('pessoaForm'); if(!f || !f.nome) return;
   f.onsubmit = e => { e.preventDefault(); const d = lerPessoa(f); if(!d) return;
     if(db.pessoas.length >= MAX_PESSOAS){ toast(`O limite é de ${MAX_PESSOAS} pessoas.`); return; }
     const p = {id: uid(), ...d}; db.pessoas = [...db.pessoas, p]; save(); render();
+    rastrear('familiar_adicionado', {tipo: ehPet(p)?'pet':'pessoa', ...(ehPet(p)?{especie:p.especie}:{parentesco:p.parentesco}), total_familia: db.pessoas.length - 1});
     toast(`${p.nome} entrou na família.`, {label:'Abrir carteira', run:()=>{ trocarPessoa(p.id,true); go('#/carteira'); }}); };
 }
 function editarPessoa(id){
@@ -2912,7 +2977,7 @@ function editarPessoa(id){
   dialog(`<h2>Editar ${esc(p.nome)}</h2><form id="edPessoa" novalidate>${pessoaForm(p)}
     <div class="actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn primary" type="submit">Salvar</button></div></form>`,
     ov => { const f = ov.querySelector('#edPessoa'); f.nome.focus();
-      f.onsubmit = e => { e.preventDefault(); const d = lerPessoa(f); if(!d) return; Object.assign(p, d); db.pessoas = [...db.pessoas]; save(); closeDialog(); render(); toast('Dados atualizados.'); }; });
+      f.onsubmit = e => { e.preventDefault(); const d = lerPessoa(f); if(!d) return; if(!d.tipo){ delete p.tipo; delete p.especie; } Object.assign(p, d); db.pessoas = [...db.pessoas]; save(); closeDialog(); render(); toast('Dados atualizados.'); }; });
 }
 function removerPessoa(id){
   const p = db.pessoas.find(x=>x.id===id); if(!p || id==='eu') return;
@@ -2920,6 +2985,7 @@ function removerPessoa(id){
   confirmDelete(`Remover ${p.nome} da família?`, `A carteira de ${p.nome} será apagada: ${c.doses} ${c.doses===1?'dose':'doses'} e ${c.lembr} ${c.lembr===1?'lembrete pendente':'lembretes pendentes'}. Se quiser guardar, abra a carteira e baixe o PDF antes.`, () => {
     const keep = {...db.pessoas.find(x=>x.id===id)}, idx = db.pessoas.indexOf(p);
     if(db.ui.ativa===id){ const full = fullData(); db.ui.ativa = 'eu'; splitData(cleanData(full)); }
+    rastrear('familiar_removido', {tipo: ehPet(p)?'pet':'pessoa'});
     removeWithUndo(`Carteira de ${p.nome} removida.`, () => {
       db.pessoas = db.pessoas.filter(x=>x.id!==id);
       db.outros = {records: db.outros.records.filter(r=>r.pessoa!==id), reminders: db.outros.reminders.filter(r=>r.pessoa!==id)};
@@ -2971,6 +3037,7 @@ pages['perfil'] = () => {
 async function changePw(){
   if(!sess){ notYet(); return; }
   const { error } = await sb.auth.resetPasswordForEmail(emailOf(), {redirectTo: location.origin + location.pathname + '?nova=1'});
+  rastrear(error ? 'recuperacao_senha_erro' : 'recuperacao_senha_pedida', error ? {motivo: authMotivo(error), origem:'perfil'} : {origem:'perfil'});
   toast(error ? authErr(error) : `Enviamos o link para ${emailOf()}.`);
 }
 function mountPerfil(){

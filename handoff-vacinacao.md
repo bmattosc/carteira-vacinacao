@@ -2,7 +2,50 @@
 
 Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 
-> **Para retomar:** leia **"Site novo no Netlify"** (onde o site está hoje e como publicar), depois os **Próximos passos**. **"Mudanças de 12/12/2026"**, **"Opinião com Make"**, **"Versão com família"** e **"Estado do site em 11/12/2026"** descrevem o que o site tem. O resto do arquivo é referência do Figma e histórico de decisões.
+> **Para retomar:** leia **"Pets e eventos novos"** e **"Site novo no Netlify"** (onde o site está hoje e como publicar), depois os **Próximos passos**. **"Mudanças de 12/12/2026"**, **"Opinião com Make"**, **"Versão com família"** e **"Estado do site em 11/12/2026"** descrevem o que o site tem. O resto do arquivo é referência do Figma e histórico de decisões.
+
+## Pets e eventos novos (13/12/2026)
+
+**Carteira de pet**
+- Em Carteiras da família, o formulário agora pergunta "Familiar" ou "Pet". Para o pet, pede a espécie (cão ou gato) em vez do parentesco. Os dados ficam em `db.pessoas` com `tipo:'pet'` e `especie:'cao'|'gato'`, validados em `cleanPessoas`.
+- O avatar do pet ganha uma patinha no canto inferior direito. Isso vale em todo lugar onde o avatar aparece: faixa "Carteira de quem?" no topo das páginas, lista da família, aviso do formulário e busca. Na lista da família, o lápis de editar a foto sobe para o canto de cima. O pet não tem a aba "Avatar", porque as ilustrações são de pessoas.
+- O avatar do canto de cima à direita continua sendo o da dona da conta, que nunca é um pet.
+- Com a carteira de um pet aberta, o seletor de vacina e a leitura por foto usam o catálogo `VACINAS_PET`, filtrado pela espécie:
+  - "Obrigatória por lei": Antirrábica, para cães e gatos. É exigida em leis municipais e estaduais, e o Ministério da Saúde diz que é a única obrigatória por lei.
+  - "Essenciais (confirme com o veterinário)": V8 e V10 para cães; V3, V4 e V5 para gatos. São os grupos que a diretriz WSAVA 2024 chama de essenciais.
+  - O app não diz quantas doses o animal precisa nem quando. As doses têm só nomes: 1ª, 2ª, 3ª dose e Reforço anual.
+- No formulário de vacina do pet, o campo "Unidade de saúde" vira "Clínica ou local", e aparece um aviso com as fontes.
+- Fontes: [Prefeitura de SP: vacinação contra a raiva](https://prefeitura.sp.gov.br/web/saude/w/vigilancia_em_saude/controle_de_zoonoses/vacinacao_raiva), [Instituto Pasteur (SES-SP): informe técnico](https://www.saude.sp.gov.br/resources/instituto-pasteur/pdf/nota-tecnica/informetecnicoip01_vacinacaoantirrabicaparacaes-gatos.pdf), [Diretrizes WSAVA 2024 (PT)](https://wsava.org/wp-content/uploads/2024/07/WSAVA-VC-Guidelines-2024-Portuguese.pdf).
+- Ainda não tem: outras espécies, ilustração própria para as polivalentes (usam a ilustração padrão), e a seção "Sobre a vacina" das vacinas de pet.
+
+**Eventos (GA4 e Amplitude, só depois do consentimento)**
+
+Nenhum evento leva o nome da vacina, datas, lote, nomes ou e-mail. Só categorias e contagens.
+
+| Evento | Quando | Propriedades |
+|---|---|---|
+| `tela_vista` | troca de tela | tela |
+| `vacina_adicionada` | vacina digitada e salva | origem, perfil (eu/familiar/pet), do_catalogo, dose_repetida, com_lembrete, com_comprovante, de_lembrete |
+| `vacina_erro` | tentou salvar com campo faltando ou inválido | motivo, campos, modo, perfil |
+| `vacina_editada` | editou um registro | perfil |
+| `registros_da_foto` | salvou registros lidos da foto | quantidade, leitura_automatica, perfil |
+| `leitura_automatica` | o OCR terminou | sugeridos, achou_texto, perfil |
+| `leitura_automatica_erro` | o OCR falhou | motivo (falha/sem_conexao) |
+| `ocr_resultado` | salvou depois de uma leitura automática | sugeridos, salvos_sem_mudar, salvos_corrigidos, descartados, adicionados_a_mao, acerto_pct, corrigiu_vacina, corrigiu_data, corrigiu_dose, corrigiu_lote |
+| `lembrete_criado` | criou lembrete (na Agenda ou em "Ainda vou tomar") | origem, perfil |
+| `familiar_adicionado` | adicionou familiar ou pet | tipo (pessoa/pet), parentesco ou especie, total_familia |
+| `familiar_removido` | removeu da família | tipo |
+| `carteira_trocada` | abriu a carteira de outra pessoa | para (eu/familiar/pet) |
+| `conta_criada` / `cadastro_erro` | criar conta | motivo no erro |
+| `login_feito` / `login_erro` | entrar | motivo no erro (credenciais, email_nao_confirmado, sem_conexao…) |
+| `recuperacao_senha_pedida` / `recuperacao_senha_erro` | "Esqueceu a senha?" (entrar) ou "Trocar senha" (perfil) | origem, motivo no erro |
+| `senha_redefinida` / `senha_nova_erro` | salvou a senha nova pelo link | motivo no erro |
+| `salvar_nuvem_erro` | a sincronização com o Supabase falhou (uma vez por visita) | — |
+| `pdf_baixado`, `opiniao_enviada` (nota), `foto_perfil` (tipo) | já existiam | — |
+
+- Acerto do OCR: no Amplitude, a média de `acerto_pct` em `ocr_resultado`. Os campos `corrigiu_*` mostram qual campo o OCR mais erra.
+- Pessoas que adicionam familiares: usuários únicos com `familiar_adicionado`, separados por `tipo`.
+- Recuperar senha já existia: o link "Esqueceu a senha?" fica na tela Entrar, e a pessoa precisa digitar o e-mail antes. Em Perfil há "Trocar senha".
 
 ## Site novo no Netlify da conta belizmount (site principal desde 12/12/2026)
 
