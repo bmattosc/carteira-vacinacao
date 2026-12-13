@@ -17,6 +17,7 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 | Pitch em vídeo (30 s) | [Assistir no Google Drive](https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing) |
 | Motion da app | https://carteira-vacinacao-fenl.netlify.app/video.html |
 | Testes e estatísticas | Seções "Testes com pessoas" e "Estatísticas de uso" abaixo |
+| Documentação do produto (Notion) | [Documentação mestre](https://www.notion.so/43128f5733c6811f9e96d23f1afeb327) |
 | Automação com o Make | [automacao-make.md](automacao-make.md) |
 | Abertura do pitch (8 s, fundo para o vídeo vertical) | [MP4](motion/abertura-pitch-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/intro.html) |
 | Demonstração do cadastro | [MP4](motion/demonstracao-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/demo.html) |
@@ -26,6 +27,30 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 - **Pitch (30 s):** [https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing](https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing). Mostra o problema, a solução e a demonstração do cadastro de uma vacina.
 - **Demonstração do cadastro manual (27 s):** [vídeo MP4](motion/demonstracao-carteira-vacinacao.mp4) · [versão em HTML](https://carteira-vacinacao-fenl.netlify.app/demo.html). É o próprio site, no formato de celular, sendo usado para cadastrar uma vacina à mão. O arquivo é o `demo.html`; para gravar de novo, abra com `?rec`.
 - **Motion (cerca de 39 s):** https://carteira-vacinacao-fenl.netlify.app/video.html, também embutido na página inicial. O arquivo é o `video.html`, e o prompt usado está em `prompt-motion.md`. Para gravar sem a barrinha de progresso, abra com `?rec`.
+
+## Um projeto teste para um prontuário digital
+
+A carteira de vacinação é o **primeiro módulo de teste** de uma ideia maior: um **prontuário digital de pacientes**, em que cada pessoa reúne e controla num só lugar as informações da sua saúde, com a origem de cada dado identificada, privacidade e portabilidade.
+
+A vacinação foi escolhida para começar porque é um recorte pequeno e concreto. Ele testa as partes de que um prontuário vai precisar:
+
+- conta e dados protegidos por pessoa;
+- cadastro digitado e leitura de documentos por foto, sempre com revisão antes de salvar;
+- histórico organizado e lembretes;
+- perfis da família e dependentes;
+- origem de cada registro, deixando claro que o dado pessoal não é um registro oficial.
+
+**Como pode evoluir** (detalhes no Notion):
+
+| Fase | O que entra |
+|---|---|
+| 1 · MVP (este projeto) | Carteira de vacinação pessoal, cadastro manual e por foto, histórico, lembretes, unidades de saúde |
+| 2 · Integrações e família | Carteiras de dependentes com permissões; avaliar acesso formal à RNDS / Meu SUS Digital, só com autorização e validação jurídica |
+| 3 · Prontuário | Exames, medicamentos, alergias, consultas e procedimentos, reaproveitando a conta, a segurança e o modelo de origem dos dados |
+
+A expansão para o prontuário só faz sentido depois de validar o módulo de vacinação, reforçar a segurança (dados de saúde são dados sensíveis pela LGPD) e comprovar que as pessoas confiam no produto.
+
+**Documentação completa do produto no Notion:** [Documentação mestre — Carteira de Vacinação Digital](https://www.notion.so/43128f5733c6811f9e96d23f1afeb327). Ela tem o problema, o público, os fluxos, as regras, o modelo de dados, as fontes oficiais, os riscos, o roadmap e a visão de prontuário.
 
 ## O problema
 
