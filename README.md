@@ -26,16 +26,16 @@ A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer qu
 | Tela | O que faz |
 |---|---|
 | Página inicial | Apresentação, motion, como funciona e privacidade |
-| Criar conta / Entrar | Conta com e-mail e senha (Supabase), confirmação por e-mail e "esqueci a senha". Também há o modo de teste, sem cadastro |
+| Criar conta / Entrar | Conta com e-mail e senha (Supabase), confirmação por e-mail com tela azul de boas-vindas e "esqueci a senha". Também há o modo de teste, sem cadastro |
 | Visão geral | Resumo das doses, próximos lembretes e atalhos |
 | Minha carteira | Blocos por vacina e visão em lista, com busca e filtro de situação |
 | Detalhes da vacina | Doses registradas e "Sobre a vacina", com fonte |
 | Adicionar / editar vacina | Formulário com validação e confirmação antes de salvar |
 | Ler carteirinha por foto | Leitura automática (em teste) que sugere os registros para revisar |
 | Agenda | Lembretes em lista ou mês, pendentes e concluídos, e envio para a agenda do celular (.ics) |
-| Família | Carteiras de até 10 pessoas na mesma conta |
+| Família | Carteiras de até 10 familiares ou pets (cães e gatos) na mesma conta. O pet tem avatar ilustrado, selo de patinha e as vacinas de cães e gatos: antirrábica (obrigatória por lei) e polivalentes (essenciais pela WSAVA) |
 | Unidades de saúde | Busca por município, CEP ou localização, nos dados abertos do CNES e, quando configurado, no Google Maps |
-| Perfil | Nome, foto do perfil (iniciais, avatar ou foto), senha, PDF, cópia de segurança, estatísticas e exclusão da conta |
+| Perfil | Nome, foto do perfil (iniciais, avatar ou foto), senha, PDF, cópia de segurança, estatísticas e exclusão da conta com todos os dados (também no menu da conta) |
 
 ## Regras do produto
 
@@ -97,7 +97,7 @@ O que precisa do Netlify (busca do CNES, Google Maps e opinião) funciona com `n
 
 ## Testes e próximos passos
 
-**Testes funcionais (à mão, no computador e no celular):** cadastro com validação (campos obrigatórios e data futura), confirmação antes de salvar, edição, exclusão com desfazer, filtros e busca da carteira, leitura da foto com sugestões e registros sem data (ficam como "Precisa conferir"), lembretes em lista e mês, envio para a agenda, carteiras da família, PDF, cópia de segurança, foto do perfil, busca de unidades e login.
+**Testes funcionais (à mão, no computador e no celular):** cadastro com validação (campos obrigatórios e data futura), confirmação antes de salvar, edição, exclusão com desfazer, filtros e busca da carteira, leitura da foto com sugestões e registros sem data (ficam como "Precisa conferir"), lembretes em lista e mês, envio para a agenda, carteiras da família e de pets, PDF, cópia de segurança, foto do perfil, busca de unidades e login.
 
 **Testes não funcionais:** avaliação pelas 10 heurísticas de Nielsen, Gestalt, UX writing e acessibilidade (WCAG 2.1 AA), registrada em `analise-ux-site.md`, com as correções aplicadas. Revisão de segurança em `seguranca.md`.
 
