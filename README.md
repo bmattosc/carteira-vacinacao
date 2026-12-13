@@ -17,7 +17,7 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 | Pitch em vídeo (30 s) | [Assistir no Google Drive](https://drive.google.com/file/d/1ePHTmFk_IG_RZHNkEcqJsN6-7AXmRGW_/view?usp=sharing) |
 | Motion da app | https://carteira-vacinacao-fenl.netlify.app/video.html |
 | Testes e estatísticas | Seções "Testes com pessoas" e "Estatísticas de uso" abaixo |
-| Documentação do produto (Notion) | [Documentação mestre](https://www.notion.so/43128f5733c6811f9e96d23f1afeb327) |
+| Documentação do produto (Notion) | [Projeto - Prontuário - vacinação](https://app.notion.com/p/projetos-beatrizmatos/Projeto-Prontu-rio-vacina-o-42d28f5733c6801f9398d84047f0e2ef) |
 | Automação com o Make | [automacao-make.md](automacao-make.md) |
 | Abertura do pitch (8 s, fundo para o vídeo vertical) | [MP4](motion/abertura-pitch-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/intro.html) |
 | Demonstração do cadastro | [MP4](motion/demonstracao-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/demo.html) |
@@ -50,7 +50,7 @@ A vacinação foi escolhida para começar porque é um recorte pequeno e concret
 
 A expansão para o prontuário só faz sentido depois de validar o módulo de vacinação, reforçar a segurança (dados de saúde são dados sensíveis pela LGPD) e comprovar que as pessoas confiam no produto.
 
-**Documentação completa do produto no Notion:** [Documentação mestre — Carteira de Vacinação Digital](https://www.notion.so/43128f5733c6811f9e96d23f1afeb327). Ela tem o problema, o público, os fluxos, as regras, o modelo de dados, as fontes oficiais, os riscos, o roadmap e a visão de prontuário.
+**Documentação completa do produto no Notion:** [Projeto - Prontuário - vacinação](https://app.notion.com/p/projetos-beatrizmatos/Projeto-Prontu-rio-vacina-o-42d28f5733c6801f9398d84047f0e2ef). Lá estão a Documentação mestre, o plano de construção do MVP e o guia das ilustrações, com o problema, o público, os fluxos, as regras, o modelo de dados, as fontes oficiais, os riscos, o roadmap e a visão de prontuário.
 
 ## O problema
 

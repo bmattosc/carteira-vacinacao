@@ -15,9 +15,9 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 
 ## Notion e visão de prontuário no README (13/12/2026)
 
-- O README ganhou a seção "Um projeto teste para um prontuário digital" e uma linha na tabela de entrega com o link da "Documentação mestre" no Notion (https://www.notion.so/43128f5733c6811f9e96d23f1afeb327).
+- O README ganhou a seção "Um projeto teste para um prontuário digital" e uma linha na tabela de entrega com o link público da página "Projeto - Prontuário - vacinação" no Notion (https://app.notion.com/p/projetos-beatrizmatos/Projeto-Prontu-rio-vacina-o-42d28f5733c6801f9398d84047f0e2ef), que reúne a Documentação mestre, o plano do MVP e o guia das ilustrações.
 - As fases vieram do roadmap da própria Documentação mestre (MVP, integrações e família, prontuário).
-- Para o professor abrir sem login, a página do Notion precisa estar publicada na web (Compartilhar → Publicar). Se o endereço público for outro (notion.site), trocar no README.
+- A Beatriz mandou esse link em 13/12/2026 como o link público.
 
 ## Testes com pessoas e estatísticas no README (13/12/2026)
 
