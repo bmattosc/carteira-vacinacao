@@ -12,7 +12,7 @@
      e este roteiro clica e digita nele. Antes de começar, guarda os dados do modo de teste deste navegador e, no fim, devolve.
      Movimentos inspirados no prompt "Showreel de estúdio digital" (SuperHumano Motion): grelha desenhada por um cursor,
      guias e medidas por instantes, microinterações, easing e alternância claro/escuro.
-     O canto inferior esquerdo fica livre para o vídeo do rosto. Abra com ?guia para ver onde ele entra.
+     O canto inferior esquerdo fica livre para o vídeo do rosto.
      Para gravar: ?rec (sem barra de progresso). R ou clique recomeça; espaço pausa. -->
 <style>
 :root{--bg:#f4f5f7;--ink:#14171c;--ink-2:#4b5361;--brand:#1f4bf2}
@@ -63,9 +63,6 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smooth
 #dotsF{opacity:0}
 .dot{position:absolute;width:56px;height:56px;border-radius:14px;left:932px;top:247px}
 
-#face{position:absolute;left:80px;top:620px;width:380px;height:380px;border-radius:50%;border:4px dashed rgba(255,255,255,.85);
-  display:none;place-items:center;text-align:center;font:700 26px Inter;color:#fff;background:rgba(0,0,0,.35);z-index:60}
-body.guia #face{display:grid}
 #bar{position:absolute;left:0;bottom:0;height:5px;background:var(--brand);width:0;z-index:50;opacity:.7}
 body.rec #bar,body.rec #nl-badge-frame{display:none !important}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:#9aa2ad;font:600 22px Inter;z-index:70}
@@ -119,7 +116,6 @@ body.rec #bar,body.rec #nl-badge-frame{display:none !important}
 
   <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#14171c" stroke-width="1.6" stroke-linejoin="round"/></svg>
   <div class="tap" id="tap"></div>
-  <div id="face">Seu rosto<br>aqui</div>
   <div id="bar"></div>
   <div id="load">Carregando…</div>
 </div>
@@ -132,7 +128,6 @@ function fit(){ S = Math.min(innerWidth/1920, innerHeight/1080); stage.style.tra
 addEventListener('resize', fit); fit();
 const Q = new URLSearchParams(location.search);
 if(Q.has('rec')) document.body.classList.add('rec');
-if(Q.has('guia')) document.body.classList.add('guia');
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const VEL = +Q.get('vel') || 1;
 const wait = ms => new Promise(r => setTimeout(r, ms / VEL));

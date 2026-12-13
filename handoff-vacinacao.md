@@ -27,7 +27,7 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 **Demonstração para o pitch (`demo.html`)**
 - Tem uns 30 s, em 1920×1080. O próprio site (`index.html`) roda num iframe dentro de um celular, no modo de teste, e o roteiro clica e digita nele. O roteiro mostra a Visão geral (família e pet), a Carteira e o cadastro manual: Hepatite A, 10/03/2026, 1ª dose, revisar e salvar. Depois a dose aparece destacada na carteira, e o vídeo termina com a assinatura em azul.
 - Antes de começar, a página guarda os dados do modo de teste e a escolha de estatísticas do navegador e devolve tudo no fim. Durante a demonstração, a escolha de estatísticas fica em "não medir", então nada é medido.
-- O canto inferior esquerdo fica livre para o rosto. Os parâmetros do endereço são: `?guia` mostra onde o rosto entra, `?rec` grava sem a barra de progresso e `?vel=1.2` deixa mais rápido.
+- O canto inferior esquerdo fica livre para o rosto. Os parâmetros do endereço são: `?rec` grava sem a barra de progresso e `?vel=1.2` deixa mais rápido.
 - Movimentos inspirados no prompt "Showreel de estúdio digital" do SuperHumano Motion.
 
 **Eventos (GA4 e Amplitude, só depois do consentimento)**
