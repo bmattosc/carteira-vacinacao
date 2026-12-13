@@ -17,6 +17,7 @@ Curso Vibe Coding, projeto final, entregue em 13/12/2026 (versão `v1.0`).
 | Pitch em vídeo (30 s) | _link a preencher_ |
 | Motion da app | https://carteira-vacinacao-fenl.netlify.app/video.html |
 | Automação com o Make | [automacao-make.md](automacao-make.md) |
+| Abertura do pitch (8 s, fundo para o vídeo vertical) | [MP4](motion/abertura-pitch-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/intro.html) |
 | Demonstração do cadastro | [MP4](motion/demonstracao-carteira-vacinacao.mp4) · [HTML](https://carteira-vacinacao-fenl.netlify.app/demo.html) |
 
 ## Pitch e motion

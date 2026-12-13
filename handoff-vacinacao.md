@@ -10,6 +10,7 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - O "Website" do repositório no GitHub (em About) aponta para o site novo.
 - Pela regra do curso (Módulo 4, slide do Projeto final), o formulário recebe dois links: o da app e o do repositório. Os links do pitch e do motion ficam no README, na tabela "Entrega do projeto final".
 - Falta o link do pitch. Ele está como "_link a preencher_" na tabela e na seção "Pitch e motion". O pitch é o vídeo da Beatriz falando, montado no CapCut com `motion/demonstracao-carteira-vacinacao.mp4` por cima.
+- **Abertura do pitch (`intro.html`, 8 s):** é o fundo, no mesmo visual da demonstração, para o vídeo vertical da Beatriz falando. Mostra a pergunta "Onde está a sua carteirinha?", os problemas (no papel, espalhada, difícil de acompanhar) e a frase "reúne tudo em um só lugar". A moldura da direita tem 540×960 px, com o centro em x 1420 e y 540, e fica no mesmo lugar do celular da demonstração: um vídeo 1080×1920 cabe com escala de 50%. Termina no fundo escuro vazio, igual ao primeiro quadro da demonstração. O MP4 está em `motion/abertura-pitch-carteira-vacinacao.mp4`.
 - O MP4 foi gravado com Playwright (Chromium) e convertido com ffmpeg, numa pasta temporária. Para gravar de novo, abra `demo.html?rec` em tela cheia e grave com o QuickTime.
 
 ## Pets, eventos novos, excluir conta e boas-vindas (13/12/2026)

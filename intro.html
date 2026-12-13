@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abertura do pitch · Carteira de Vacinação Digital</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@600&display=swap">
+<!-- Fundo de 8 s (1920×1080) para a abertura do pitch, antes da demonstração (demo.html).
+     Mesmo visual da demonstração. O vídeo vertical da Beatriz entra por cima, dentro da moldura da direita,
+     no mesmo lugar onde depois aparece o celular. A moldura tem 540×960 px e o centro em x 1420, y 540:
+     um vídeo vertical 1080×1920 cabe com escala de 50%.
+     Termina no fundo escuro vazio, igual ao primeiro quadro da demonstração, para a troca ficar contínua.
+     Para gravar: ?rec (sem barra de progresso). R ou clique recomeça. -->
+<style>
+:root{--bg:#f4f5f7;--ink:#14171c;--ink-2:#4b5361;--brand:#1f4bf2;--purple:#8b3cf6;--lime:#b4f01e;--orange:#ff7a1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0c0f;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--ink);color:#fff}
+
+.gline{position:absolute;background:var(--brand);opacity:.35}
+.tag{position:absolute;left:112px;font-size:20px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9aa2ad;opacity:0}
+.tag b{color:#6f8cff}
+.ttl{position:absolute;left:110px;font-weight:900;letter-spacing:-.045em;line-height:.95;white-space:nowrap;font-size:96px;opacity:0}
+.ttl .ch{display:inline-block;will-change:transform}
+.ttl .mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em 0 .1em;margin-top:-.16em}
+.ttl em{font-style:normal;color:#6f8cff}
+
+/* Problemas */
+.prob{position:absolute;left:112px;display:flex;align-items:center;gap:14px;height:66px;padding:0 28px 0 12px;border-radius:999px;background:#2a2e36;font:700 27px Inter;opacity:0}
+.prob i{width:44px;height:44px;border-radius:50%;background:#d23c3c;display:grid;place-items:center;font:800 22px Inter;font-style:normal}
+
+/* Carteirinhas de papel espalhadas */
+.pp{position:absolute;width:330px;height:206px;background:#f3e8c9;border-radius:12px;box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 0 50px rgba(150,110,40,.2);overflow:hidden;opacity:0;color:#5b4a26}
+.pp .ph{position:absolute;left:18px;top:14px;font:700 16px Inter}
+.pp .row{position:absolute;left:18px;right:18px;height:1.5px;background:#c8b48a}
+.pp .hand{position:absolute;left:22px;font:600 20px Caveat;color:#2b3a8c}
+.pp .st{position:absolute;right:22px;top:70px;width:64px;height:64px;border:3px solid rgba(190,40,60,.5);border-radius:50%;transform:rotate(-14deg)}
+
+/* A virada: a solução */
+.sol{position:absolute;left:112px;font:500 34px Inter;color:#c9cfd8;width:900px;line-height:1.35;opacity:0}
+.sol b{color:#fff;font-weight:800}
+.blks{position:absolute;left:112px;top:820px;display:flex;gap:12px;opacity:0}
+.blks span{width:74px;height:74px;border-radius:16px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+
+/* Moldura do vídeo vertical (o vídeo entra por cima, na edição) */
+#slot{position:absolute;left:1150px;top:60px;width:540px;height:960px;border-radius:44px;background:#1c1f26;
+  box-shadow:0 0 0 12px #23262d,0 50px 110px rgba(0,0,0,.55);opacity:0;overflow:hidden}
+#slot::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(31,75,242,.28),transparent 60%)}
+.ring{position:absolute;left:1150px;top:60px;width:540px;height:960px;border-radius:44px;border:2px solid rgba(111,140,255,.5);opacity:0}
+
+#bar{position:absolute;left:0;bottom:0;height:5px;background:var(--brand);width:0;z-index:50;opacity:.7}
+body.rec #bar,body.rec #nl-badge-frame{display:none !important}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#9aa2ad;font:600 22px Inter;z-index:70}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+
+  <div class="ring" id="ring"></div>
+  <div id="slot"></div>
+
+  <div class="pp" id="pp1" style="left:560px;top:640px"><div class="ph">CARTÃO DE VACINAÇÃO</div><div class="row" style="top:58px"></div><div class="row" style="top:110px"></div><div class="row" style="top:160px"></div><span class="hand" style="top:66px">Hepatite B · 1ª</span><span class="hand" style="top:118px">Febre amarela</span><span class="st"></span></div>
+  <div class="pp" id="pp2" style="left:760px;top:760px"><div class="ph">CARTÃO DE VACINAÇÃO</div><div class="row" style="top:58px"></div><div class="row" style="top:110px"></div><span class="hand" style="top:66px">dT · reforço</span><span class="st" style="top:96px"></span></div>
+
+  <p class="tag" id="tg" style="top:150px">O problema · <b>Carteira de Vacinação Digital</b></p>
+  <h1 class="ttl" id="t1" style="top:205px">ONDE ESTÁ A SUA<br><em>CARTEIRINHA?</em></h1>
+
+  <div class="prob" id="p1" style="top:440px"><i>?</i>No papel</div>
+  <div class="prob" id="p2" style="top:526px"><i>?</i>Espalhada</div>
+  <div class="prob" id="p3" style="top:612px"><i>?</i>Difícil de acompanhar</div>
+
+  <p class="sol" id="sol" style="top:470px"><b>A Carteira de Vacinação Digital</b><br>reúne tudo em um só lugar.</p>
+  <div class="blks" id="blks"><span style="background:var(--purple)"></span><span style="background:var(--lime)"></span><span style="background:var(--orange)"></span><span style="background:var(--brand)"></span><span style="background:var(--purple)"></span></div>
+
+  <div id="bar"></div>
+  <div id="load">Carregando…</div>
+</div>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script>
+const stage = document.getElementById('stage');
+function fit(){ const s = Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform = `translate(${-960*s}px,${-540*s}px) scale(${s})`; }
+addEventListener('resize', fit); fit();
+const Q = new URLSearchParams(location.search);
+if(Q.has('rec')) document.body.classList.add('rec');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+$$('.ttl').forEach(el => { el.innerHTML = el.innerHTML.split(/(<br>)/).map(p => p==='<br>' ? p : p.replace(/(<em>|<\/em>)|([^<]+)/g, (m, tag, txt) => tag ? tag :
+  [...txt].map(c => c===' ' ? '<span class="ch">&nbsp;</span>' : `<span class="mask"><span class="ch">${c}</span></span>`).join(''))).join(''); });
+
+/* Grelha de 12 colunas, discreta, só no lado esquerdo (a direita é do vídeo) */
+let g = ''; for(let i=0;i<=7;i++) g += `<div class="gline gv" style="left:${110+i*141.6}px;top:80px;width:2px;height:920px"></div>`;
+for(let j=0;j<=6;j++) g += `<div class="gline gh" style="left:110px;top:${80+j*153}px;width:${7*141.6}px;height:2px"></div>`;
+$('#grid').innerHTML = g;
+
+function build(){
+  gsap.set('.ttl .ch', {yPercent:110});
+  gsap.set('.gv', {scaleY:0, transformOrigin:'50% 0'}); gsap.set('.gh', {scaleX:0, transformOrigin:'0 50%'});
+  const tl = gsap.timeline({defaults:{ease:'power3.out'}, onUpdate(){ $('#bar').style.width = (tl.progress()*100)+'%'; }});
+
+  /* 0 – 1 s: grelha e moldura do vídeo */
+  tl.to('.gv', {scaleY:1, duration:.7, stagger:.04, ease:'power2.inOut'}, 0)
+    .to('.gh', {scaleX:1, duration:.7, stagger:.05, ease:'power2.inOut'}, .1)
+    .to('.gline', {opacity:.12, duration:.6}, .9);
+  tl.fromTo('#slot', {opacity:0, scale:.6, rotation:-4}, {opacity:1, scale:1, rotation:0, duration:.8, ease:'back.out(1.3)'}, .15)
+    .fromTo('#ring', {opacity:.9, scale:1}, {opacity:0, scale:1.06, duration:.9, ease:'power2.out'}, .75);
+
+  /* 0,4 – 3,6 s: a pergunta */
+  tl.to('#tg', {opacity:1, duration:.4}, .4).set('#t1', {opacity:1}, .5)
+    .to('#t1 .ch', {yPercent:0, duration:.6, stagger:.03, ease:'expo.out'}, .5);
+
+  /* 2,4 – 5,6 s: o problema, com carteirinhas de papel caindo */
+  tl.fromTo('#pp1', {opacity:0, y:-500, rotation:-30}, {opacity:1, y:0, rotation:-9, duration:.9, ease:'bounce.out'}, 2.3)
+    .fromTo('#pp2', {opacity:0, y:-500, rotation:24}, {opacity:1, y:0, rotation:7, duration:.9, ease:'bounce.out'}, 2.55);
+  ['#p1','#p2','#p3'].forEach((id, i) => tl.fromTo(id, {opacity:0, x:-60, scale:.9}, {opacity:1, x:0, scale:1, duration:.45, ease:'back.out(2)'}, 2.7 + i*.35));
+  tl.to('#pp1, #pp2', {y:'+=14', rotation:'+=2', duration:1.6, ease:'sine.inOut', yoyo:true, repeat:1}, 3.3);
+
+  /* 5,4 – 7,3 s: a virada */
+  tl.to(['#p1','#p2','#p3'], {opacity:0, x:-40, duration:.35, stagger:.06, ease:'power2.in'}, 5.3)
+    .to('#pp1, #pp2', {opacity:0, scale:.4, x:-200, y:200, rotation:0, duration:.5, ease:'power3.in'}, 5.35)
+    .fromTo('#sol', {opacity:0, y:30}, {opacity:1, y:0, duration:.55}, 5.75)
+    .set('#blks', {opacity:1}, 5.95)
+    .from('#blks span', {y:80, opacity:0, rotation:() => gsap.utils.random(-30,30), duration:.5, stagger:.07, ease:'back.out(1.8)'}, 5.95);
+
+  /* 7,3 – 8 s: tudo sai e fica o fundo escuro, igual ao começo da demonstração */
+  tl.to(['#tg','#t1','#sol','#blks','.gline'], {opacity:0, y:-20, duration:.4, ease:'power2.in'}, 7.3)
+    .to({}, {duration:.2}, 7.8);
+  tl.timeScale(+Q.get('vel') || 1);
+}
+addEventListener('click', () => location.reload());
+addEventListener('keydown', e => { if(e.key==='r' || e.key==='R') location.reload(); });
+document.fonts.ready.then(() => setTimeout(() => { $('#load').remove(); build(); }, 200));
+</script>
+</body>
+</html>
