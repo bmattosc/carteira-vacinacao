@@ -2389,7 +2389,7 @@ function abrirOpiniao(){
 const ANALISE = {
   ga4: 'G-64SQMKWT2L',   // Google Analytics → Admin → Data streams → Measurement ID (métrica otimizada desligada no fluxo)
   amplitude: 'bf127b08f284ca2945afea887280cb19',    // Amplitude → Settings → Projects → API Key (projeto default, região us)
-  clarity: ''      // Clarity → Settings → Overview → Project ID. Vazio = Clarity desligado.
+  clarity: 'zt07qijwbl'      // Clarity → Settings → Overview → Project ID. Vazio = Clarity desligado.
 };
 const FERRAMENTAS = () => [ANALISE.clarity && 'Microsoft Clarity', ANALISE.ga4 && 'Google Analytics', ANALISE.amplitude && 'Amplitude'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1');
 const CONSENT_KEY = 'carteira-vacinacao.consentimento';
