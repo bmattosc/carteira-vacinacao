@@ -13,6 +13,13 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - **Abertura do pitch (`intro.html`, 8 s):** é o fundo, no mesmo visual da demonstração, para o vídeo vertical da Beatriz falando. Mostra a pergunta "Onde está a sua carteirinha?", os problemas (no papel, espalhada, difícil de acompanhar) e a frase "reúne tudo em um só lugar". A moldura da direita tem 540×960 px, com o centro em x 1420 e y 540, e fica no mesmo lugar do celular da demonstração: um vídeo 1080×1920 cabe com escala de 50%. Termina no fundo escuro vazio, igual ao primeiro quadro da demonstração. O MP4 está em `motion/abertura-pitch-carteira-vacinacao.mp4`.
 - O MP4 foi gravado com Playwright (Chromium) e convertido com ffmpeg, numa pasta temporária. Para gravar de novo, abra `demo.html?rec` em tela cheia e grave com o QuickTime.
 
+## Publicação pausada no Netlify até 12/01/2027 (14/12/2026)
+
+- Os créditos da conta belizmount acabaram: o Netlify pausou as publicações de produção. O site continua no ar, no mesmo link, com a versão de 13/12/2026.
+- **Não estão no ar** (só no GitHub): eventos de funil do cadastro, endereços sem nome de vacina e o Clarity.
+- O ciclo atual vai de 12/12/2026 a 11/01/2027. A Beatriz decidiu **esperar os créditos renovarem**, sem upgrade.
+- **Em 12/01/2027:** no Netlify, abrir o app carteira-vacinacao-fenl → Deploys → Trigger deploy (ou fazer um push no `preparacao`). Depois conferir se o site tem `zt07qijwbl` e `revisao_aberta` no código e testar o Clarity com "Pode medir".
+
 ## Endereços sem nome de vacina e volta do Clarity (14/12/2026)
 
 - **Endereços com código:** `#/vacina?n=`, `#/adicionar?vacina=&dose=`, `#/carteira?hl=` e as buscas (`q`) não levam mais o valor escrito. A função `cod()` troca o valor por um código aleatório de 6 letras e guarda a tabela em `sessionStorage` (chave `carteira-vacinacao.nav`, só na aba aberta, até 300 itens). O `qs()` devolve os valores já traduzidos; `qsBruto()` lê o endereço como está; `semNome(p)` é usado sempre que o código reescreve o endereço. Links antigos com o nome escrito continuam abrindo.
