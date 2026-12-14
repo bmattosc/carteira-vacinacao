@@ -13,6 +13,13 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - **Abertura do pitch (`intro.html`, 8 s):** é o fundo, no mesmo visual da demonstração, para o vídeo vertical da Beatriz falando. Mostra a pergunta "Onde está a sua carteirinha?", os problemas (no papel, espalhada, difícil de acompanhar) e a frase "reúne tudo em um só lugar". A moldura da direita tem 540×960 px, com o centro em x 1420 e y 540, e fica no mesmo lugar do celular da demonstração: um vídeo 1080×1920 cabe com escala de 50%. Termina no fundo escuro vazio, igual ao primeiro quadro da demonstração. O MP4 está em `motion/abertura-pitch-carteira-vacinacao.mp4`.
 - O MP4 foi gravado com Playwright (Chromium) e convertido com ffmpeg, numa pasta temporária. Para gravar de novo, abra `demo.html?rec` em tela cheia e grave com o QuickTime.
 
+## Endereços sem nome de vacina e volta do Clarity (14/12/2026)
+
+- **Endereços com código:** `#/vacina?n=`, `#/adicionar?vacina=&dose=`, `#/carteira?hl=` e as buscas (`q`) não levam mais o valor escrito. A função `cod()` troca o valor por um código aleatório de 6 letras e guarda a tabela em `sessionStorage` (chave `carteira-vacinacao.nav`, só na aba aberta, até 300 itens). O `qs()` devolve os valores já traduzidos; `qsBruto()` lê o endereço como está; `semNome(p)` é usado sempre que o código reescreve o endereço. Links antigos com o nome escrito continuam abrindo.
+- Testado no navegador local: detalhes da vacina, recarregar a página, "Adicionar dose" com a dose preenchida, busca da carteira, link antigo (`#/vacina?n=Hepatite%20B`) e Privacidade. Sem erros no console.
+- **Clarity:** o código voltou (`ANALISE.clarity`), só carrega depois do "Pode medir" e marca o `body` com `data-clarity-mask` (todos os textos como ***). Os textos do aviso, do Perfil e da Privacidade citam o Clarity só quando o ID está preenchido (`FERRAMENTAS()`). A CSP do `netlify.toml` voltou a aceitar `*.clarity.ms` e `c.bing.com`.
+- **Falta:** a Beatriz aceitar os termos adicionais do Clarity (setor Saúde e Bem-estar) e criar o projeto; depois, pôr o Project ID em `ANALISE.clarity`, ligar o mascaramento "Estrito" no painel e publicar.
+
 ## Eventos de funil do cadastro (14/12/2026)
 
 - Novos eventos: `adicionar_aberto` (abriu o "+", em `openAddSheet`), `adicionar_escolha` (forma: digitar, foto ou planejar, pela função `escolhaAdd`) e `revisao_aberta` (modo novo ou edição, perfil e dose repetida, antes do diálogo "Confirmar registro").

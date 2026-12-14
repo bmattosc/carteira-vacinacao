@@ -1261,7 +1261,25 @@ const fmt = iso => { if(!iso) return ''; const [y,m,d] = iso.split('-'); return 
 const today = () => { const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); };
 const chip = iso => { if(!iso) return '<div class="date-chip"><b>—</b></div>'; const [,m,d] = iso.split('-'); return `<div class="date-chip" aria-hidden="true"><b>${d}</b><span>${MES[+m-1]}</span></div>`; };
 const go = h => { location.hash = h; };
-const qs = () => new URLSearchParams((location.hash.split('?')[1]||''));
+/* Privacidade desde a concepção: o endereço da página nunca leva o nome da vacina, a dose nem o texto buscado.
+   Esses valores viram um código aleatório (ex.: #/vacina?n=k3f9qa) e a tabela código → valor fica só nesta aba
+   (sessionStorage). Assim ferramentas de estatística que gravam o endereço não recebem dado de saúde.
+   Links antigos com o nome escrito continuam funcionando. */
+const NAV_KEY = 'carteira-vacinacao.nav', NAV_SENS = ['n','vacina','dose','hl','q'];
+function navTab(){ try{ return JSON.parse(sessionStorage.getItem(NAV_KEY)||'{}') || {}; }catch(e){ return {}; } }
+function cod(v){
+  v = String(v ?? ''); if(!v) return '';
+  const t = navTab(); for(const k in t) if(t[k]===v) return k;
+  let k; do{ k = Math.random().toString(36).slice(2,8); }while(!k || t[k]);
+  t[k] = v; const ks = Object.keys(t); if(ks.length>300) delete t[ks[0]];
+  try{ sessionStorage.setItem(NAV_KEY, JSON.stringify(t)); }catch(e){}
+  return k;
+}
+const qsBruto = () => new URLSearchParams((location.hash.split('?')[1]||''));
+/* Parâmetros já traduzidos de volta (código → valor), para as telas usarem. */
+const qs = () => { const p = qsBruto(), t = navTab(); for(const k of NAV_SENS){ const v = p.get(k); if(v && t[v]!==undefined) p.set(k, t[v]); } return p; };
+/* Para escrever no endereço: troca os valores sensíveis pelo código. */
+const semNome = p => { const o = new URLSearchParams(p); for(const k of NAV_SENS){ const v = o.get(k); if(v) o.set(k, cod(v)); } return o; };
 const statusBadge = r => r.status==='conferir' ? '<span class="badge warn">Precisa conferir</span>'
   : r.comprovante ? '<span class="badge accent">Com comprovante</span>' : '<span class="badge">Registrado</span>';
 const origemTxt = r => r.origem==='foto' ? 'Lido da foto' : 'Digitado por você';
@@ -1544,7 +1562,7 @@ function gsResults(q){
   /* Vacinas da carteira aberta (inclusive as só planejadas) */
   const mine = vaccinesGrouped(db.records);
   pending().forEach(x => { if(x.vacina && !mine.some(g=>g.nome===x.vacina)) mine.push({nome:x.vacina, recs:[]}); });
-  const vm = mine.filter(g => hit(vacTxt(g.nome))).map(g => ({_s:score(g.nome), t:g.nome, s:[g.recs.length ? `${g.recs.length} ${g.recs.length===1?'dose':'doses'}` : 'Planejada', vacEntry(g.nome)?.p].filter(Boolean).join(' · '), img:diseaseKey(g.nome), h:'#/vacina?n='+encodeURIComponent(g.nome)})).sort(by);
+  const vm = mine.filter(g => hit(vacTxt(g.nome))).map(g => ({_s:score(g.nome), t:g.nome, s:[g.recs.length ? `${g.recs.length} ${g.recs.length===1?'dose':'doses'}` : 'Planejada', vacEntry(g.nome)?.p].filter(Boolean).join(' · '), img:diseaseKey(g.nome), h:'#/vacina?n='+cod(g.nome)})).sort(by);
   if(vm.length) groups.push({h: ehEu() ? 'Na sua carteira' : 'Na carteira de '+pessoaAtiva().nome, l: vm.slice(0, nq?6:4)});
   if(nq){
     /* Outras pessoas da família */
@@ -1552,7 +1570,7 @@ function gsResults(q){
     db.pessoas.filter(p=>p.id!==db.ui.ativa).forEach(p => {
       if(hit(nomePessoa(p)+' '+(p.parentesco||''))) outras.push({_s:score(nomePessoa(p)), t:p.id==='eu'?'Minha carteira':'Carteira de '+p.nome, s:p.id==='eu'?'Você':relTxt(p), i:ehPet(p)?'paw':'users', run:()=>{ trocarPessoa(p.id,true); go('#/carteira'); }});
       [...new Set(f.records.filter(r=>r.pessoa===p.id).map(r=>r.vacina))].filter(n=>hit(vacTxt(n))).forEach(n =>
-        outras.push({_s:score(n)+.5, t:n, s:p.id==='eu'?'Na sua carteira':'Na carteira de '+p.nome, img:diseaseKey(n), run:()=>{ trocarPessoa(p.id,true); go('#/vacina?n='+encodeURIComponent(n)); }}));
+        outras.push({_s:score(n)+.5, t:n, s:p.id==='eu'?'Na sua carteira':'Na carteira de '+p.nome, img:diseaseKey(n), run:()=>{ trocarPessoa(p.id,true); go('#/vacina?n='+cod(n)); }}));
     });
     if(outras.length) groups.push({h:'Família', l: outras.sort(by).slice(0,5)});
     /* Lembretes */
@@ -1563,7 +1581,7 @@ function gsResults(q){
   const fn = FUNCOES().filter(x => hit(x.t+' '+x.s+' '+x.k)).map(x => ({...x, _s:score(x.t+' '+x.k)})).sort(by);
   if(fn.length) groups.push({h:'Funções', l: fn.slice(0, nq?6:5)});
   /* Catálogo: vacinas que ainda não estão na carteira aberta */
-  if(nq){ const cat = VACINAS.filter(v => !mine.some(g=>g.nome===v.n) && hit(vacTxt(v.n))).map(v => ({_s:score(v.n)+.2, t:'Adicionar '+v.n, s:'Protege contra: '+v.p, img:v.k, h:'#/adicionar?vacina='+encodeURIComponent(v.n)})).sort(by);
+  if(nq){ const cat = VACINAS.filter(v => !mine.some(g=>g.nome===v.n) && hit(vacTxt(v.n))).map(v => ({_s:score(v.n)+.2, t:'Adicionar '+v.n, s:'Protege contra: '+v.p, img:v.k, h:'#/adicionar?vacina='+cod(v.n)})).sort(by);
     if(cat.length) groups.push({h:'Adicionar à carteira', l: cat.slice(0,4)}); }
   /* O grupo com o resultado mais parecido com o que foi digitado vem primeiro (o Enter abre ele). */
   if(nq) groups.forEach((g,i) => g._o = Math.min(...g.l.map(x=>x._s)) * 10 + i), groups.sort((a,b)=>a._o-b._o);
@@ -1728,7 +1746,7 @@ pages['privacidade'] = () => `
     <h2>Opinião</h2>
     <p>Em “Deixe sua opinião”, a nota de 1 a 5, o comentário (se você escrever), a tela onde você estava, o tipo de aparelho e se está no modo de teste ou com conta passam pelo servidor do site e vão para o Make, um serviço de automação, que grava numa planilha do Google da autora do projeto e manda um e-mail de aviso. Nada da sua carteira é enviado. E-mails e números longos escritos no comentário são escondidos antes do envio.</p>
     <h2>Estatísticas de uso</h2>
-    <p>Durante os testes, o app pode usar Google Analytics 4 e Amplitude para entender quais telas ajudam e onde as pessoas travam. Essas ferramentas só são carregadas se você tocar em “Pode medir” no aviso, e você pode mudar a escolha no Perfil. Elas recebem o nome da tela visitada, tipo de aparelho e eventos como “lembrete criado”, sem vacina, data, lote, nome, e-mail ou o que você digita. Nenhuma das duas grava a tela. Cada ferramenta guarda esses dados nos servidores da própria empresa, com as regras de privacidade dela.</p>
+    <p>Durante os testes, o app pode usar ${FERRAMENTAS()} para entender quais telas ajudam e onde as pessoas travam. Essas ferramentas só são carregadas se você tocar em “Pode medir” no aviso, e você pode mudar a escolha no Perfil. Elas recebem o nome da tela visitada, tipo de aparelho e eventos como “lembrete criado”, sem vacina, data, lote, nome, e-mail ou o que você digita. ${ANALISE.clarity ? 'O Microsoft Clarity grava como a tela é usada (cliques e rolagem), mas com todos os textos escondidos, que aparecem como ***, e o endereço das páginas não leva o nome da vacina.' : 'Nenhuma delas grava a tela.'} Cada ferramenta guarda esses dados nos servidores da própria empresa, com as regras de privacidade dela.</p>
     <h2>Localização e mapa</h2>
     <p>A localização só é pedida quando você toca em “Usar minha localização”. Com a sua permissão, as coordenadas são enviadas ao serviço Nominatim, do OpenStreetMap, só para descobrir o seu município. O mapa é carregado do OpenStreetMap. A localização não é salva.</p>
     <p>Na aba “Google Maps” da busca de unidades, o município e a sua localização aproximada (arredondada para cerca de 1 km) passam pelo servidor do site e vão para o Google, só para fazer a busca. Nada disso é guardado pelo site.</p>
@@ -1892,7 +1910,7 @@ pages['visao-geral'] = () => {
     </section>
     <section class="card">
       <div class="card-head"><div><h2>Unidades de saúde</h2><p class="muted">Encontre uma unidade perto de você</p></div><a class="btn ghost sm" href="#/unidades">Buscar</a></div>
-      <form class="input-icon" style="margin-bottom:12px" onsubmit="event.preventDefault();go('#/unidades?q='+encodeURIComponent(this.q.value))">
+      <form class="input-icon" style="margin-bottom:12px" onsubmit="event.preventDefault();go('#/unidades?q='+cod(this.q.value))">
         ${icon('search','sm')}<label class="sr-only" for="dq">Município ou CEP</label><input class="input" id="dq" name="q" placeholder="Município ou CEP"></form>
       ${mapBox()}
       <p class="xs muted" style="margin:10px 0 0">A localização só é usada com a sua permissão e não é salva.</p>
@@ -1980,7 +1998,7 @@ function confirmDelete(title, text, ok){
 }
 function rowGo(e, el){ if(e.target.closest('button,a,input,label')) return; go(el.dataset.href); }
 function recordsTable(list){
-  const href = r => '#/vacina?n='+encodeURIComponent(r.vacina);
+  const href = r => '#/vacina?n='+cod(r.vacina);
   return `<div class="table-wrap rec-table"><table>
     <thead><tr><th>Vacina</th><th>Aplicação</th><th>Dose</th><th class="hide-m">Origem</th><th>Status</th><th><span class="sr-only">Ações</span></th></tr></thead>
     <tbody>${list.map(r=>`<tr class="rowlink" data-href="${esc(href(r))}" onclick="rowGo(event,this)">
@@ -2056,7 +2074,7 @@ function blockHTML(g, n, link=true){
   const inner = `<span class="bc nm"><span class="av">${dIllu(g.nome)}</span><span>${esc(shortName(g.nome, mob))}</span></span>${cells.map(cell).join('')}`;
   const st = `--c:${cells.length+1};--bc:${bg};--bt:${fg}`;
   const hl = link && qs().get('hl')===g.nome ? ' hl' : '';
-  return link ? `<a class="blk${hl}" href="#/vacina?n=${encodeURIComponent(g.nome)}" style="${st}" aria-label="${esc(label)}">${inner}</a>`
+  return link ? `<a class="blk${hl}" href="#/vacina?n=${cod(g.nome)}" style="${st}" aria-label="${esc(label)}">${inner}</a>`
               : `<div class="blk" style="${st}" role="img" aria-label="${esc(label.replace('. Ver detalhes',''))}">${inner}</div>`;
 }
 function pile(groups){
@@ -2110,11 +2128,11 @@ pages['vacina'] = () => {
       <div class="dose-top"><span class="ok-dot next">${icon('clock','sm')}</span><h3>${esc(x.dose||x.titulo)}</h3><span class="spacer"></span><span class="badge accent">Lembrete</span></div>
       <dl class="dose-f"><div><dt>Data do lembrete</dt><dd>${fmt(x.data)}</dd></div><div style="grid-column:span 2"><dt>Lembrete</dt><dd>${esc(x.titulo)}</dd></div></dl>
       <p class="xs muted" style="margin:0 0 14px">Data escolhida por você. O app não calcula a próxima dose.</p>
-      <div class="row"><a class="btn sm primary" href="#/adicionar?vacina=${encodeURIComponent(nome)}&dose=${encodeURIComponent(x.dose||'')}&rem=${x.id}">${icon('check','sm')}Registrar dose</a><a class="btn sm" href="#/agenda?edit=${x.id}">Editar lembrete</a></div></article>`;
+      <div class="row"><a class="btn sm primary" href="#/adicionar?vacina=${cod(nome)}&dose=${cod(x.dose||'')}&rem=${x.id}">${icon('check','sm')}Registrar dose</a><a class="btn sm" href="#/agenda?edit=${x.id}">Editar lembrete</a></div></article>`;
   return `
   <div class="page-head top"><div class="ph-back"><a class="icon-btn outline" href="#/carteira" aria-label="Voltar para ${esc(tituloCarteira())}" title="Voltar para ${esc(tituloCarteira())}">${icon('chevron-left')}</a>
     <div><h1>${esc(nome)}</h1><p class="lead">${info?info.sub+' · ':''}${recs.length?'registrada por você':'planejada por você, ainda sem dose registrada'}</p></div></div>
-    <div class="row"><a class="btn" href="#/adicionar?vacina=${encodeURIComponent(nome)}">${icon('plus','sm')}Adicionar dose</a><button class="btn ghost" onclick="delVac()">${icon('trash','sm')}Excluir</button></div></div>
+    <div class="row"><a class="btn" href="#/adicionar?vacina=${cod(nome)}">${icon('plus','sm')}Adicionar dose</a><button class="btn ghost" onclick="delVac()">${icon('trash','sm')}Excluir</button></div></div>
   <section class="card sum">${blockHTML({nome,recs}, ({s:4,m:5,l:9})[bp()], false)}
     <div class="nums"><div><b>${recs.length}</b><span>${recs.length===1?'dose registrada':'doses registradas'}</span></div>
       <div><b>${rems.length}</b><span>${rems.length===1?'lembrete ativo':'lembretes ativos'}</span></div>
@@ -2125,7 +2143,7 @@ pages['vacina'] = () => {
     <p class="src">Fonte: <a href="${info.fonte[1]}" target="_blank" rel="noopener">${info.fonte[0]}</a>. ${info.extra}</p></div></section>`:''}
   <div class="grid-2">
     <section><h2 style="margin-bottom:12px">Doses</h2>${recs.map(doseCard).join('')}${rems.map(remCard).join('')}
-      <a class="btn ghost" style="margin-top:12px" href="#/adicionar?vacina=${encodeURIComponent(nome)}">${icon('plus','sm')}Adicionar outra dose</a></section>
+      <a class="btn ghost" style="margin-top:12px" href="#/adicionar?vacina=${cod(nome)}">${icon('plus','sm')}Adicionar outra dose</a></section>
     <aside class="stack">
       <section class="card"><h3 style="margin-bottom:12px">Histórico do registro</h3>${hist.length?'':'<p class="small muted" style="margin:0">Nenhuma dose registrada ainda.</p>'}${hist.map(r=>`<div class="ev"><span class="xs">${dia(r.criadoEm)}</span><p>${esc(r.dose)} ${r.origem==='foto'?'lida da foto, revisada por você':'registrada por você'}</p></div>`).join('')}</section>
       <div class="alert" style="margin:0">${icon('info')}<p><strong>Registro feito por você</strong>Não é um registro oficial e não substitui a carteirinha. Na dúvida, confirme numa unidade de saúde.</p></div>
@@ -2137,11 +2155,11 @@ function delVac(){
   const nome = qs().get('n'), n = db.records.filter(r=>r.vacina===nome).length, nl = remsOf(nome).length;
   removeWithUndo(`${nome} excluída (${[n?n+' '+(n===1?'dose':'doses'):'', nl?nl+' '+(nl===1?'lembrete':'lembretes'):''].filter(Boolean).join(' e ')}).`, () => { db.records = db.records.filter(r=>r.vacina!==nome); db.reminders = db.reminders.filter(r=>r.done || r.vacina!==nome); }, () => go('#/carteira'));
 }
-function setView(v){ walletView = v; const p = qs(); p.set('view', v); history.replaceState(null,'','#/carteira?'+p); render(); }
+function setView(v){ walletView = v; const p = qs(); p.set('view', v); history.replaceState(null,'','#/carteira?'+semNome(p)); render(); }
 let filterTimer;
 function setFilter(k,v){
   const p = qs(); v ? p.set(k,v) : p.delete(k); if(k==='status' && v==='todos') p.delete(k);
-  history.replaceState(null,'','#/carteira'+(p.toString()?'?'+p:''));
+  const ps = semNome(p).toString(); history.replaceState(null,'','#/carteira'+(ps?'?'+ps:''));
   clearTimeout(filterTimer);
   filterTimer = setTimeout(()=>{ const pos = document.activeElement?.id; render(); if(pos){ const el = document.getElementById(pos); el?.focus(); if(el?.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length);} }, k==='q'?250:0);
 }
@@ -2279,7 +2297,7 @@ function mountAdicionar(){
         <div class="actions"><button class="btn" data-close>Voltar e editar</button><button class="btn primary" id="okRem" autofocus>${icon('bell','sm')}Criar lembrete</button></div>`,
         ov => ov.querySelector('#okRem').onclick = () => { db.reminders.push(lemb(d.dose, d.data)); save(); formDirty = false; closeDialog();
           rastrear('lembrete_criado', {origem:'adicionar_vacina', perfil: perfilTipo()});
-          toast(`Lembrete criado para ${fmt(d.data)}.`); go('#/carteira?hl='+encodeURIComponent(d.vacina)); });
+          toast(`Lembrete criado para ${fmt(d.data)}.`); go('#/carteira?hl='+cod(d.vacina)); });
       return;
     }
     const remId = qs().get('rem');
@@ -2302,9 +2320,9 @@ function mountAdicionar(){
           const rm = remId && db.reminders.find(x=>x.id===remId); if(rm && !rm.done){ rm.done = true; rm.doneAt = today(); }
           save(); formDirty = false; closeDialog();
         };
-        ov.querySelector('#okSave').onclick = () => { doSave(); toast(rec?'Registro atualizado.':comProx?'Vacina adicionada e lembrete da próxima dose criado.':'Vacina adicionada à carteira.'); go('#/carteira?hl='+encodeURIComponent(d.vacina)); };
+        ov.querySelector('#okSave').onclick = () => { doSave(); toast(rec?'Registro atualizado.':comProx?'Vacina adicionada e lembrete da próxima dose criado.':'Vacina adicionada à carteira.'); go('#/carteira?hl='+cod(d.vacina)); };
         ov.querySelector('#okMore')?.addEventListener('click', () => { doSave(); toast(`${d.dose} de ${d.vacina} salva. Agora a próxima.`);
-          const h = '#/adicionar?vacina='+encodeURIComponent(d.vacina); if(location.hash===h) render(); else go(h); });
+          const h = '#/adicionar?vacina='+cod(d.vacina); if(location.hash===h) render(); else go(h); });
       });
   };
   f.addEventListener('input', () => formDirty = true);
@@ -2365,12 +2383,15 @@ function abrirOpiniao(){
    de qualquer forma). Com o ID vazio, a ferramenta não é carregada.
    Regra do app: nenhum dado de saúde vai para essas ferramentas. Só o nome da tela (sem nada depois do "?")
    e alguns eventos com contagens.
-   O Microsoft Clarity saiu em 12/12/2026: os termos dele proíbem dados de saúde e ele gravaria o endereço
-   completo das páginas, que traz o nome da vacina (ex.: #/vacina?n=HPV). */
+   Microsoft Clarity (voltou em 14/12/2026): grava cliques e rolagem. Para não receber dado de saúde,
+   todos os textos ficam mascarados (aparecem como *** nas gravações) e o endereço das páginas não leva
+   mais o nome da vacina (ver cod/qs). No painel do Clarity, use o mascaramento "Estrito". */
 const ANALISE = {
   ga4: 'G-64SQMKWT2L',   // Google Analytics → Admin → Data streams → Measurement ID (métrica otimizada desligada no fluxo)
-  amplitude: 'bf127b08f284ca2945afea887280cb19'    // Amplitude → Settings → Projects → API Key (projeto default, região us)
+  amplitude: 'bf127b08f284ca2945afea887280cb19',    // Amplitude → Settings → Projects → API Key (projeto default, região us)
+  clarity: ''      // Clarity → Settings → Overview → Project ID. Vazio = Clarity desligado.
 };
+const FERRAMENTAS = () => [ANALISE.clarity && 'Microsoft Clarity', ANALISE.ga4 && 'Google Analytics', ANALISE.amplitude && 'Amplitude'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1');
 const CONSENT_KEY = 'carteira-vacinacao.consentimento';
 const analiseLigada = () => Object.values(ANALISE).some(Boolean);
 const consentimento = () => { try{ return localStorage.getItem(CONSENT_KEY); }catch(e){ return null; } };
@@ -2392,6 +2413,11 @@ function iniciarAnalise(){
       onload: () => { window.amplitude?.init(ANALISE.amplitude, {defaultTracking:{pageViews:false, sessions:true, formInteractions:false, fileDownloads:false, attribution:false}, autocapture:false});
         rastrearTela(); } });
   }
+  if(ANALISE.clarity){
+    document.body.setAttribute('data-clarity-mask', 'True');   // textos e campos aparecem como *** nas gravações
+    window.clarity = window.clarity || function(){ (window.clarity.q = window.clarity.q || []).push(arguments); };
+    addScript('https://www.clarity.ms/tag/' + encodeURIComponent(ANALISE.clarity));
+  }
   rastrearTela();
 }
 let ultimaTela = '';
@@ -2402,17 +2428,19 @@ function rastrearTela(forcar){
   const props = {tela, modo: sess ? 'conta' : 'teste'};
   if(window.gtag && ANALISE.ga4) gtag('event', 'page_view', {page_title: tela, page_location: location.origin + location.pathname + '#/' + tela});
   window.amplitude?.track?.('tela_vista', props);
+  window.clarity?.('set', 'tela', tela);
 }
 /* Eventos: só nomes e contagens, nunca vacina, data, lote, nome ou e-mail. */
 function rastrear(evento, props={}){
   if(!analiseOn) return;
   if(window.gtag && ANALISE.ga4) gtag('event', evento, props);
   window.amplitude?.track?.(evento, props);
+  window.clarity?.('event', evento);
 }
 function avisoConsentimento(){
   if(!analiseLigada() || consentimento() || document.getElementById('consent')) return;
   document.body.insertAdjacentHTML('beforeend', `<div class="consent" id="consent" role="region" aria-label="Estatísticas de uso">
-    <p><strong>Podemos medir como o app é usado?</strong>Estamos em teste e queremos saber quais telas ajudam e onde as pessoas travam. Usamos Google Analytics e Amplitude. Nenhum dado de saúde é enviado: só o nome das telas visitadas e algumas ações, sem o que você digita. <a href="#/privacidade">Saiba mais</a></p>
+    <p><strong>Podemos medir como o app é usado?</strong>Estamos em teste e queremos saber quais telas ajudam e onde as pessoas travam. Usamos ${FERRAMENTAS()}. Nenhum dado de saúde é enviado: só o nome das telas visitadas e algumas ações${ANALISE.clarity?', e cliques com todos os textos escondidos':', sem o que você digita'}. <a href="#/privacidade">Saiba mais</a></p>
     <div class="row"><button class="btn" onclick="definirConsentimento('nao')">Não permitir</button><button class="btn primary" onclick="definirConsentimento('sim')">Pode medir</button></div></div>`);
 }
 function definirConsentimento(v){
@@ -2579,7 +2607,7 @@ function mountFoto(){
           const certos = salvos.filter(x => C.every(k=>!mudou(x,k))).length;
           rastrear('ocr_resultado', {sugeridos: foto.ocr.n, salvos_sem_mudar: certos, salvos_corrigidos: salvos.length - certos, descartados: foto.ocr.n - salvos.length,
             adicionados_a_mao: on.length - salvos.length, acerto_pct: Math.round(100*certos/foto.ocr.n), ...corr}); }
-        save(); closeDialog(); const n = on.length; resetFoto(true); toast(`${n} ${n===1?'registro salvo':'registros salvos'} na carteira.`); go('#/carteira?hl='+encodeURIComponent(on[0].vacina.trim()));
+        save(); closeDialog(); const n = on.length; resetFoto(true); toast(`${n} ${n===1?'registro salvo':'registros salvos'} na carteira.`); go('#/carteira?hl='+cod(on[0].vacina.trim()));
       });
   };
 }
@@ -2608,11 +2636,11 @@ function monthGrid(){
   for(let i=0;i<lead;i++) cells.push('<div class="mc out" aria-hidden="true"></div>');
   for(let d=1; d<=days; d++){
     const k = key(d), rr = rems.filter(r=>r.data===k), dd = doses.filter(r=>r.data===k);
-    const items = [...rr.map(r=>`<a class="ev-chip ${r.done?'done':'rem'}" tabindex="-1" href="#/agenda?edit=${r.id}">${esc(r.titulo)}</a>`), ...dd.map(r=>`<a class="ev-chip dose" tabindex="-1" href="#/vacina?n=${encodeURIComponent(r.vacina)}">${esc(r.vacina)} · ${esc(r.dose)}</a>`)];
+    const items = [...rr.map(r=>`<a class="ev-chip ${r.done?'done':'rem'}" tabindex="-1" href="#/agenda?edit=${r.id}">${esc(r.titulo)}</a>`), ...dd.map(r=>`<a class="ev-chip dose" tabindex="-1" href="#/vacina?n=${cod(r.vacina)}">${esc(r.vacina)} · ${esc(r.dose)}</a>`)];
     cells.push(`<div class="mc ${k===today()?'today':''} ${items.length?'has':''}"><span class="dn">${d}</span>${items.join('')}</div>`);
   }
   const shift = n => { const t = new Date(y, m-1+n, 1); return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}`; };
-  const listM = [...rems.map(r=>({d:r.data, h:remItem(r)})), ...doses.map(r=>({d:r.data, h:`<a class="rem" href="#/vacina?n=${encodeURIComponent(r.vacina)}" style="color:inherit">${chip(r.data)}<div class="body"><div class="t">${esc(r.vacina)} · ${esc(r.dose)}</div><div class="s">Dose registrada por você</div></div><span class="badge hide-m">Registrado</span></a>`}))].sort((a,b)=>a.d.localeCompare(b.d));
+  const listM = [...rems.map(r=>({d:r.data, h:remItem(r)})), ...doses.map(r=>({d:r.data, h:`<a class="rem" href="#/vacina?n=${cod(r.vacina)}" style="color:inherit">${chip(r.data)}<div class="body"><div class="t">${esc(r.vacina)} · ${esc(r.dose)}</div><div class="s">Dose registrada por você</div></div><span class="badge hide-m">Registrado</span></a>`}))].sort((a,b)=>a.d.localeCompare(b.d));
   return `<section class="card month">
     <div class="month-h"><button class="icon-btn" aria-label="Mês anterior" onclick="agMes='${shift(-1)}';render()">${icon('chevron-left')}</button>
       <h2 aria-live="polite">${MESES[m-1]} de ${y}</h2>
@@ -2844,7 +2872,7 @@ async function buscarPerto(){
     const r = await getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${geoPos.lat.toFixed(5)}&lon=${geoPos.lon.toFixed(5)}&zoom=10&addressdetails=1&accept-language=pt-BR`);
     const a = r.address || {}, nome = a.city || a.town || a.municipality || a.village || a.county, uf = (a['ISO3166-2-lvl4']||'').replace('BR-','');
     if(a.country_code!=='br' || !nome || !UFS.includes(uf)) throw {user:'Não achamos um município brasileiro na sua localização. Busque pelo CEP ou pelo nome do município.'};
-    const h = `#/unidades?q=${encodeURIComponent(nome)}&uf=${uf}&perto=1`;
+    const h = `#/unidades?q=${cod(nome)}&uf=${uf}&perto=1`;
     if(location.hash===h) buscarUnidades(nome, uf); else go(h);
   }catch(err){ uni.status = 'error'; uni.net = !err.user; uni.msg = err.user || 'Não foi possível descobrir o seu município agora. Busque pelo CEP ou pelo nome do município.'; render(); }
 }
@@ -2866,7 +2894,7 @@ function mountUnidades(){
   if(gooOk === null) gooProbe().then(ok => { if(ok && routeName()==='unidades') render(); });
   if(uniSrc==='google' && gooOk) buscarGoogle(); else drawUniMap();
   const f = document.getElementById('uniForm'); if(!f) return;
-  f.onsubmit = e => { e.preventDefault(); const p = new URLSearchParams(); if(f.q.value.trim()) p.set('q',f.q.value.trim()); if(f.uf.value) p.set('uf',f.uf.value);
+  f.onsubmit = e => { e.preventDefault(); const p = new URLSearchParams(); if(f.q.value.trim()) p.set('q',cod(f.q.value.trim())); if(f.uf.value) p.set('uf',f.uf.value);
     const h = '#/unidades'+(p.toString()?'?'+p:''); if(location.hash===h) buscarUnidades(f.q.value.trim(), f.uf.value); else go(h); };
   const p = qs(), q = (p.get('q')||'').trim(), uf = p.get('uf')||'';
   if((q||uf) && uni.key !== q+'|'+uf) buscarUnidades(q, uf);
@@ -3058,7 +3086,7 @@ pages['perfil'] = () => {
       : `<section class="card stack"><div class="card-ill">${illu('frasco-teste')}<div><h3>Dados de teste</h3><p class="small muted" style="margin:4px 0 0">Útil para apresentar o protótipo do zero.</p></div></div>
         <button class="btn" onclick="resetDemo()">${icon('rotate','sm')}Restaurar dados de exemplo</button>
         <button class="btn" onclick="clearAll()">${icon('trash','sm')}Apagar todos os dados</button></section>`}
-      ${analiseLigada() ? `<section class="card"><h3>Estatísticas de uso</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Google Analytics e Amplitude medem as telas visitadas e algumas ações, sem dados de saúde. ${consentimento()==='sim'?'Você permitiu a medição.':consentimento()==='nao'?'Você não permitiu a medição.':'Você ainda não escolheu.'}</p>
+      ${analiseLigada() ? `<section class="card"><h3>Estatísticas de uso</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">${FERRAMENTAS()} medem as telas visitadas e algumas ações, sem dados de saúde. ${consentimento()==='sim'?'Você permitiu a medição.':consentimento()==='nao'?'Você não permitiu a medição.':'Você ainda não escolheu.'}</p>
         ${consentimento()==='sim' ? '<button class="btn" onclick="definirConsentimento(\'nao\')">Parar de medir</button>' : '<button class="btn" onclick="definirConsentimento(\'sim\')">Permitir a medição</button>'}</section>` : ''}
       <section class="card"><h3>Deixe sua opinião</h3><p class="small" style="color:var(--color-text-secondary);margin:4px 0 12px">Conte em menos de um minuto como está sendo usar a Carteira.</p>
         <button class="btn" onclick="abrirOpiniao()">${icon('mail','sm')}Dar minha opinião</button></section>
@@ -3124,7 +3152,7 @@ function render(){
   document.title = (titles[r]||(pages[r]?'Início':'Página não encontrada')) + ' · Carteira de Vacinação Digital';
   if(r !== lastRoute || r==='adicionar'){ formDirty = false; }
   if(r !== lastRoute){ window.scrollTo(0,0); if(lastRoute) app.focus({preventScroll:true}); lastRoute = r; }
-  if(qs().get('hl')) setTimeout(() => { const p = qs(); if(!p.get('hl')) return; p.delete('hl'); history.replaceState(null,'','#/'+routeName()+(p.toString()?'?'+p:'')); }, 2600);
+  if(qs().get('hl')) setTimeout(() => { const p = qs(); if(!p.get('hl')) return; p.delete('hl'); const ps = semNome(p).toString(); history.replaceState(null,'','#/'+routeName()+(ps?'?'+ps:'')); }, 2600);
   if(r==='carteira' && qs().get('focus')==='busca') document.getElementById('busca')?.focus();
 }
 window.addEventListener('hashchange', () => { if(routeName()!=='agenda') remAberto = false; });

@@ -96,7 +96,8 @@ A carteirinha de papel se perde, molha e rasga, e muita gente não sabe dizer qu
 - **Leitura automática da foto:** Tesseract.js (gratuito, código aberto), carregado do unpkg com verificação de integridade (SRI). Roda no navegador, então a imagem não é enviada para nenhum servidor.
 - **PDF da carteira:** gerado no próprio aparelho.
 - **Opinião (CSAT) com Make:** o formulário "Deixe sua opinião" manda a nota de 1 a 5 e o comentário para a função `netlify/functions/opiniao.mjs`, que valida e repassa ao Make. O cenário do Make grava numa planilha do Google e manda um e-mail de aviso. O endereço do Make fica só na variável `MAKE_OPINIAO_URL`. Detalhes em [automacao-make.md](automacao-make.md).
-- **Estatísticas de uso (Google Analytics 4 e Amplitude, planos grátis):** ligadas, só carregam depois do consentimento da pessoa ("Pode medir") e recebem só o nome da tela, sem o que vem depois do `#`, e eventos com contagens. No GA4, a métrica otimizada fica desligada. O Microsoft Clarity foi descartado porque os termos dele proíbem dados de saúde.
+- **Estatísticas de uso (Google Analytics 4 e Amplitude, planos grátis):** ligadas, só carregam depois do consentimento da pessoa ("Pode medir") e recebem só o nome da tela, sem o que vem depois do `#`, e eventos com contagens. No GA4, a métrica otimizada fica desligada. O **Microsoft Clarity** (mapas de calor e gravação de sessões) entra do mesmo jeito, só depois do consentimento, com todos os textos mascarados.
+- **Privacidade desde a concepção:** o endereço das páginas não leva o nome da vacina, a dose nem o texto buscado. Esses valores viram um código aleatório (ex.: `#/vacina?n=k3f9qa`), e a tabela que traduz o código fica só na aba aberta (`sessionStorage`). Assim nenhuma ferramenta que registra o endereço recebe dado de saúde, o que segue os princípios de necessidade e finalidade da LGPD (dado de saúde é dado sensível).
 - **Segurança:** cabeçalhos no `netlify.toml` (CSP com a lista de endereços permitidos, proteção contra o site ser embutido por outros, HSTS) e limpeza de todos os dados que chegam de fora (arquivo importado, nuvem). Mais detalhes em `seguranca.md`.
 - **Design system no Figma:** as cores, espaçamentos e raios do CSS usam os mesmos nomes das variáveis do Figma (`--color-bg-surface`, `--space-lg`, `--radius-md`…). Ilustrações 3D e avatares próprios em `assets/`.
 - **Responsivo e acessível:** no celular, a barra lateral vira uma barra inferior. Navegação por teclado, foco visível, rótulos nos campos e nos botões de ícone, contraste conferido.
@@ -137,12 +138,13 @@ O que precisa do Netlify (busca do CNES, Google Maps e opinião) funciona com `n
 - `GOOGLE_PLACES_KEY`: busca de unidades no Google Maps.
 - `MAKE_OPINIAO_URL`: endereço do webhook do Make que recebe as opiniões.
 
-## Estatísticas de uso (Google Analytics 4 e Amplitude)
+## Estatísticas de uso (Google Analytics 4, Amplitude e Clarity)
 
-O site mede o uso com o **Google Analytics 4** e o **Amplitude**, nos planos grátis. Os dois só carregam depois que a pessoa aceita no aviso "Pode medir". Quem recusa não é medido.
+O site mede o uso com o **Google Analytics 4**, o **Amplitude** e o **Microsoft Clarity**, nos planos grátis. Os dois só carregam depois que a pessoa aceita no aviso "Pode medir". Quem recusa não é medido.
 
 - **Google Analytics 4:** visitas, telas mais vistas, aparelho e origem do acesso.
 - **Amplitude:** os eventos do produto, para ver onde as pessoas avançam e onde travam.
+- **Microsoft Clarity:** mapas de calor e gravações de sessão (cliques e rolagem), para ver onde as pessoas hesitam. Todos os textos aparecem como `***` e o endereço não leva o nome da vacina.
 
 Eventos principais:
 
