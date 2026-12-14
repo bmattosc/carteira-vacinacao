@@ -13,6 +13,12 @@ Atualizado em 13/12/2026. Projeto do curso de Vibe Coding (MVP).
 - **Abertura do pitch (`intro.html`, 8 s):** é o fundo, no mesmo visual da demonstração, para o vídeo vertical da Beatriz falando. Mostra a pergunta "Onde está a sua carteirinha?", os problemas (no papel, espalhada, difícil de acompanhar) e a frase "reúne tudo em um só lugar". A moldura da direita tem 540×960 px, com o centro em x 1420 e y 540, e fica no mesmo lugar do celular da demonstração: um vídeo 1080×1920 cabe com escala de 50%. Termina no fundo escuro vazio, igual ao primeiro quadro da demonstração. O MP4 está em `motion/abertura-pitch-carteira-vacinacao.mp4`.
 - O MP4 foi gravado com Playwright (Chromium) e convertido com ffmpeg, numa pasta temporária. Para gravar de novo, abra `demo.html?rec` em tela cheia e grave com o QuickTime.
 
+## Eventos de funil do cadastro (14/12/2026)
+
+- Novos eventos: `adicionar_aberto` (abriu o "+", em `openAddSheet`), `adicionar_escolha` (forma: digitar, foto ou planejar, pela função `escolhaAdd`) e `revisao_aberta` (modo novo ou edição, perfil e dose repetida, antes do diálogo "Confirmar registro").
+- Funil do cadastro manual: `adicionar_aberto` → `adicionar_escolha` → `tela_vista` (adicionar) → `revisao_aberta` → `vacina_adicionada`. O README tem a tabela dos funis.
+- Testado no navegador local com o `rastrear` trocado por um registro na página (nada foi enviado ao Amplitude): os 4 eventos saíram na ordem, sem erros no console.
+
 ## Notion e visão de prontuário no README (13/12/2026)
 
 - O README ganhou a seção "Um projeto teste para um prontuário digital" e uma linha na tabela de entrega com o link público da página "Projeto - Prontuário - vacinação" no Notion (https://app.notion.com/p/projetos-beatrizmatos/Projeto-Prontu-rio-vacina-o-42d28f5733c6801f9398d84047f0e2ef), que reúne a Documentação mestre, o plano do MVP e o guia das ilustrações.

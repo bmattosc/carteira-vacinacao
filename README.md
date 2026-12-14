@@ -148,12 +148,24 @@ Eventos principais:
 
 | Parte do app | Eventos |
 |---|---|
-| Cadastro de vacina | `vacina_adicionada` (digitada ou por foto, com ou sem lembrete), `vacina_erro` (quais campos faltaram), `vacina_editada` |
+| Cadastro de vacina | `adicionar_aberto` (abriu o "+"), `adicionar_escolha` (digitar, foto ou planejar), `revisao_aberta` (chegou na tela de revisão), `vacina_adicionada` (digitada ou por foto, com ou sem lembrete), `vacina_erro` (quais campos faltaram), `vacina_editada` |
 | Leitura da foto (OCR) | `leitura_automatica`, `leitura_automatica_erro`, `ocr_resultado` (quantas sugestões foram salvas sem mudar, corrigidas ou descartadas, e a taxa de acerto) |
 | Lembretes | `lembrete_criado` |
 | Família e pets | `familiar_adicionado` (familiar ou pet, e o total da família), `familiar_removido`, `carteira_trocada` |
 | Conta | `login_feito`, `login_erro`, `cadastro_erro`, `email_confirmado`, `recuperacao_senha_pedida`, `senha_redefinida`, `conta_excluida` |
 | Nuvem | `salvar_nuvem_erro` |
+
+**Funis que dá para montar** (no Amplitude, em Funnel Analysis; no GA4, em Explorar → Exploração de funil):
+
+| Funil | Etapas |
+|---|---|
+| Cadastro manual | `adicionar_aberto` → `adicionar_escolha` (forma = digitar) → `tela_vista` (tela = adicionar) → `revisao_aberta` → `vacina_adicionada` |
+| Ativação da conta | `conta_criada` → `email_confirmado` → `login_feito` → `vacina_adicionada` |
+| Leitura por foto | `adicionar_escolha` (forma = foto) → `leitura_automatica` → `registros_da_foto` |
+| Lembrete | `vacina_adicionada` → `lembrete_criado` |
+| Família | `familiar_adicionado` → `carteira_trocada` → `vacina_adicionada` (perfil = familiar ou pet) |
+
+O `vacina_erro` mostra quais campos faltaram quando a pessoa tenta seguir, e ajuda a entender a queda entre a tela de cadastro e a revisão. Os funis só contam quem aceitou "Pode medir".
 
 **Nenhum dado de saúde é enviado:** nem nomes de vacinas, datas, doses, lotes ou nomes de pessoas. Os eventos levam só categorias e contagens, como "digitada ou por foto" e "familiar ou pet". O endereço da tela vai sem o que vem depois do `#`.
 

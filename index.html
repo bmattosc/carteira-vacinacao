@@ -1627,12 +1627,15 @@ const PUBLIC = ['inicio','criar-conta','entrar','privacidade','nova-senha'];
 function activeNav(r){ return ({adicionar:'carteira','ler-foto':'carteira',vacina:'carteira'})[r] || r; }
 function openAddSheet(){
   dialog(`<h2>Adicionar vacina</h2><p class="lead" style="font-size:15px">Como você quer registrar?</p>
-    <div class="stack" style="margin-top:16px"><a class="btn primary wide" href="#/adicionar" onclick="closeDialog()">${icon('pencil','sm')}Digitar os dados</a>
-    <a class="btn wide" href="#/ler-foto" onclick="closeDialog()">${icon('camera','sm')}Ler foto da carteirinha</a>
-    <a class="btn wide" href="#/adicionar?modo=futuro" onclick="closeDialog()">${icon('bell','sm')}Planejar uma vacina que vou tomar</a>
+    <div class="stack" style="margin-top:16px"><a class="btn primary wide" href="#/adicionar" onclick="escolhaAdd('digitar')">${icon('pencil','sm')}Digitar os dados</a>
+    <a class="btn wide" href="#/ler-foto" onclick="escolhaAdd('foto')">${icon('camera','sm')}Ler foto da carteirinha</a>
+    <a class="btn wide" href="#/adicionar?modo=futuro" onclick="escolhaAdd('planejar')">${icon('bell','sm')}Planejar uma vacina que vou tomar</a>
     <button class="btn ghost wide" data-close>Cancelar</button></div>`);
   document.getElementById('overlay').classList.add('sheet');
+  rastrear('adicionar_aberto', {perfil: perfilTipo()});
 }
+/* Funil do cadastro: abriu o "+" → escolheu a forma → (tela adicionar) → revisão → salvou. */
+function escolhaAdd(forma){ rastrear('adicionar_escolha', {forma, perfil: perfilTipo()}); closeDialog(); }
 function renderNav(){
   const r = activeNav(routeName()), n = pending().length, c = db.ui.collapsed;
   const sb = document.getElementById('sidebar');
@@ -2282,6 +2285,7 @@ function mountAdicionar(){
     const remId = qs().get('rem');
     const rows = [['Vacina',d.vacina],['Data de aplicação',fmt(d.data)],['Dose',d.dose],['Unidade',d.unidade],['Fabricante',d.fabricante],['Lote',d.lote],['Observações',d.obs],['Comprovante',comp],['Lembrete da próxima dose', comProx ? `${pdose==='Outra'?'Próxima dose':pdose} em ${fmt(pdata)}` : '']].filter(x=>x[1]);
     const dup = d.dose!=='Outra' && db.records.find(x=>x.vacina===d.vacina && x.dose===d.dose && x.id!==id);
+    rastrear('revisao_aberta', {modo: rec?'edicao':'novo', perfil: perfilTipo(), dose_repetida: !!dup});
     dialog(`${illu('registro-salvo')}<h2>Confirmar registro</h2><p class="lead" style="font-size:15px">Confira os dados antes de salvar na sua carteira.</p>
       ${dup?`<div class="alert warn" style="margin:12px 0 0">${icon('alert-triangle')}<p><strong>Essa dose já está na carteira</strong>Você já registrou ${esc(dup.dose)} de ${esc(dup.vacina)}${dup.data?' em '+fmt(dup.data):''}. Salve de novo só se for outra aplicação.</p></div>`:''}
       <dl class="summary" style="margin-bottom:0">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd style="margin:0;text-align:right">${esc(v)}</dd></div>`).join('')}</dl>
